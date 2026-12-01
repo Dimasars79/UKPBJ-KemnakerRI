@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -31,6 +31,8 @@ export function Header() {
   const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
   const [seenNotifIds, setSeenNotifIds] = useState<string[]>([]);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+  const lastScrollYRef = useRef(0);
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
@@ -39,8 +41,18 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       if (typeof window !== 'undefined') {
-        const scrolled = window.scrollY > 20;
+        const currentY = window.scrollY;
+        const scrolled = currentY > 20;
         setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+
+        if (currentY <= 80) {
+          setIsNavVisible(true);
+        } else if (currentY > lastScrollYRef.current + 6) {
+          setIsNavVisible(false);
+        } else if (currentY < lastScrollYRef.current - 6) {
+          setIsNavVisible(true);
+        }
+        lastScrollYRef.current = currentY;
       }
     };
     handleScroll();
@@ -307,27 +319,64 @@ export function Header() {
     { label: t('nav.about'), href: '/tentang', hasDropdown: true, dropdownType: 'about', icon: <Building2 className="w-4 h-4" /> }
   ];
 
+  const isTransparentNav = pathname === '/' && !isScrolled;
+  const shouldShowNav = isNavVisible || isMobileMenuOpen || isNotificationOpen || isLangMenuOpen || isA11yMenuOpen;
+
   return (
     <>
-      {/* Top Government Bar (High Z-Index Stacking Context - Never overlapped by floating navbar) */}
-      <div className="w-full bg-[#051122] text-white text-xs font-medium tracking-wide shadow-xs border-b border-white/10 py-1.5 px-2 sm:px-6 lg:px-8 relative z-[60]">
-        <div className="container mx-auto flex justify-between items-center gap-1 sm:gap-2">
-          <div className="flex items-center min-w-0 flex-1">
-            <span className="text-[6.5px] min-[340px]:text-[7.5px] min-[380px]:text-[8.5px] sm:text-xs tracking-tight min-[380px]:tracking-normal md:tracking-widest font-semibold text-slate-200 whitespace-nowrap leading-none">
-              {t('nav.gov_title')}
-            </span>
+      <header
+        className={`${pathname === '/' ? 'fixed top-0 left-0 right-0' : 'sticky top-0'} z-50 w-full transition-all duration-300 ${
+          shouldShowNav ? 'translate-y-0' : '-translate-y-full'
+        } ${
+          isTransparentNav
+            ? 'bg-gradient-to-b from-black/70 via-black/35 to-transparent'
+            : isScrolled
+            ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_8px_30px_rgba(4,20,36,0.08)]'
+            : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80'
+        }`}
+      >
+        <div className="w-full px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 lg:gap-8 py-1.5 lg:py-0">
+          {/* LEFT: Spanning Logo Area (PETRONAS JindexNaviLeft Style) */}
+          <div className="flex items-center flex-shrink-0 py-1 lg:py-2.5">
+            <Link href="/" className="flex items-center group">
+              <Image
+                src={isTransparentNav ? '/logo-ukpbj-kemnaker-putih.png' : '/logo-ukpbj-kemnaker-new.png'}
+                alt="Logo UKPBJ"
+                width={170}
+                height={50}
+                className="h-8 sm:h-10 lg:h-11 w-auto object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
           </div>
-          <div className="flex items-center space-x-1 sm:space-x-3 shrink-0">
+
+          {/* RIGHT: 2-Row Stacked Navigation (Top Utility + Hairline Divider + Bottom Main Nav) */}
+          <div className="flex-1 flex flex-col items-end min-w-0">
+            {/* TOP ROW (JindexNaviRightTop) */}
+            <div
+              className={`w-full flex items-center justify-end gap-2 sm:gap-3 py-1.5 lg:py-2 lg:border-b transition-colors ${
+                isTransparentNav ? 'lg:border-white/25' : 'lg:border-slate-200'
+              }`}
+            >
+              <span
+                className={`hidden xl:inline-block text-[11px] font-medium tracking-wider mr-2 truncate ${
+                  isTransparentNav ? 'text-white/80' : 'text-slate-500'
+                }`}
+              >
+                {t('nav.gov_title')}
+              </span>
             {/* Language Dropdown */}
             <div className="relative">
               <button 
                 onClick={() => setIsLangMenuOpen(!isLangMenuOpen)} 
                 onBlur={() => setTimeout(() => setIsLangMenuOpen(false), 200)}
-                className="hover:text-accent-gold transition-colors flex items-center space-x-0.5 sm:space-x-1 cursor-pointer bg-white/10 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-white/20 hover:border-accent-gold hover:shadow-[0_0_10px_rgba(212,175,55,0.4)] relative overflow-hidden group text-[9px] sm:text-xs text-white"
+                className={`transition-colors flex items-center space-x-0.5 sm:space-x-1 cursor-pointer px-2 py-1 rounded-full text-[10px] sm:text-xs ${
+                  isTransparentNav
+                    ? 'text-white/90 hover:text-[#5eead4] hover:bg-white/10'
+                    : 'text-slate-700 hover:text-[#00857F] hover:bg-slate-100'
+                }`}
               >
-                <div className="absolute inset-0 bg-accent-gold/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-                <Globe className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 relative z-10" />
-                <span className="relative z-10 font-bold tracking-wider">{language.toUpperCase()}</span>
+                <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="font-bold tracking-wider">{language.toUpperCase()}</span>
                 <ChevronDown className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 relative z-10 transition-transform duration-300 ${isLangMenuOpen ? 'rotate-180 text-accent-gold' : ''}`} />
               </button>
 
@@ -370,7 +419,11 @@ export function Header() {
             <div className="relative">
               <button 
                 onClick={() => setIsA11yMenuOpen(!isA11yMenuOpen)}
-                className="hover:text-amber-300 transition-colors flex items-center space-x-1 cursor-pointer text-slate-300 hover:text-white px-1 sm:px-1.5 py-0.5 rounded-full hover:bg-white/10 text-[9px] sm:text-xs"
+                className={`transition-colors flex items-center space-x-1 cursor-pointer px-1.5 sm:px-2 py-1 rounded-full text-[9px] sm:text-xs ${
+                  isTransparentNav
+                    ? 'text-slate-200 hover:text-amber-300 hover:bg-white/10'
+                    : 'text-slate-600 hover:text-[#00857F] hover:bg-slate-100'
+                }`}
               >
                 <Eye className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 <span className="hidden xs:inline sm:inline">{t('nav.accessibility')}</span>
@@ -459,42 +512,205 @@ export function Header() {
                 )}
               </AnimatePresence>
             </div>
-          </div>
-        </div>
-      </div>
+            {/* Unified Actions & Toggler (Visible on All Devices) */}
+            <div className="flex items-center space-x-2.5 md:space-x-3.5">
+              {/* Notification Bell */}
+              <div className="relative">
+                <button 
+                  onClick={handleOpenNotifications}
+                  className={`group flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-colors duration-200 relative cursor-pointer ${
+                    isTransparentNav
+                      ? 'text-white/90 hover:text-[#5eead4] hover:bg-white/10'
+                      : 'text-slate-600 hover:text-[#00857F] hover:bg-slate-100'
+                  }`}
+                  title="Notifikasi & Pembaruan Terkini"
+                >
+                  <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5 transform group-hover:scale-110 transition-transform" />
+                  {unreadPublicCount > 0 && (
+                    <span className="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-[18px] bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-sm animate-pulse">
+                      {unreadPublicCount}
+                    </span>
+                  )}
+                </button>
 
-      {/* Main Navigation (Independent Floating Dock Capsule) */}
-      <header className="sticky top-0 z-50 w-full px-3 sm:px-6 lg:px-8 py-2 md:py-2.5 pointer-events-none bg-transparent">
-        <div className={`max-w-7xl mx-auto rounded-2xl md:rounded-full px-4 sm:px-6 py-2 flex justify-between items-center transition-all duration-300 pointer-events-auto bg-white ${
-          isScrolled
-            ? 'border-2 border-slate-300 shadow-[0_14px_40px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/10'
-            : 'border border-slate-200/90 shadow-[0_12px_36px_rgba(0,0,0,0.22)] ring-1 ring-black/5'
-        }`}>
-          
-          {/* Logo Area */}
-          <div className="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
-            <Link href="/" className="flex items-center space-x-2 sm:space-x-3 group">
-              <Image 
-                src="/logo-kemnaker.png" 
-                alt="Logo Kementerian Ketenagakerjaan" 
-                width={44} 
-                height={44} 
-                className="h-9 md:h-11 w-auto object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105" 
-              />
-              <div className="h-6 md:h-7 border-l border-slate-200"></div>
-              <Image 
-                src="/logo-ukpbj-kemnaker-new.png" 
-                alt="Logo UKPBJ" 
-                width={150} 
-                height={45} 
-                className="h-8 md:h-10 w-auto object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105" 
-              />
-            </Link>
+                <AnimatePresence>
+                  {isNotificationOpen && (
+                    <>
+                      {/* Backdrop on mobile for clean focus & click-outside */}
+                      <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setIsNotificationOpen(false)}
+                        className="fixed inset-0 bg-black/40 backdrop-blur-xs z-[1050] sm:hidden"
+                      />
+
+                      <motion.div
+                        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                        transition={{ duration: 0.2 }}
+                        className="fixed inset-x-4 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-96 max-w-sm sm:max-w-none mx-auto bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.18)] rounded-2xl sm:rounded-3xl overflow-hidden z-[1051] flex flex-col max-h-[60vh] sm:max-h-[480px]"
+                      >
+                        {/* Header Panel */}
+                        <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 shrink-0">
+                          <div className="flex items-center gap-1.5 sm:gap-2">
+                            <h3 className="font-bold text-xs sm:text-sm text-primary-navy">Notifikasi & Pembaruan</h3>
+                          </div>
+                          <div className="flex items-center gap-1.5 sm:gap-2">
+                            {unreadPublicCount > 0 && (
+                              <button
+                                type="button"
+                                onClick={markAllPublicNotifsRead}
+                                className="text-[10px] sm:text-[11px] text-primary-blue hover:underline font-bold cursor-pointer"
+                              >
+                                Tandai Dibaca
+                              </button>
+                            )}
+                            <button
+                              onClick={() => setIsNotificationOpen(false)}
+                              className="p-1 -mr-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 text-xs font-bold"
+                              title="Tutup Notifikasi"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        </div>
+                        
+                        {/* Scrollable list of notifications */}
+                        <div className="overflow-y-auto p-2.5 sm:p-3 space-y-2 bg-white flex-1 overscroll-contain">
+                          {cmsNotifications.length > 0 ? (
+                            cmsNotifications.map((item) => {
+                              const isUnread = isLoaded && !seenNotifIds.includes(item.id);
+                              return (
+                                <Link
+                                  key={item.id}
+                                  href={item.href}
+                                  onClick={() => {
+                                    markSinglePublicNotifRead(item.id);
+                                    setIsNotificationOpen(false);
+                                  }}
+                                  className={`p-2.5 sm:p-3 rounded-xl border transition-all flex items-start gap-2.5 sm:gap-3 group cursor-pointer block ${
+                                    isUnread
+                                      ? 'bg-blue-50/80 border-blue-200 hover:bg-blue-100/70 shadow-2xs'
+                                      : 'bg-slate-50/70 border-slate-200/80 hover:bg-white'
+                                  }`}
+                                >
+                                  <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-xl ${item.iconBg} ${item.iconColor} flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform shadow-2xs [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-4 sm:[&>svg]:h-4`}>
+                                    {item.icon}
+                                  </div>
+                                  <div className="min-w-0 flex-1 space-y-0.5 sm:space-y-1">
+                                    <div className="flex items-center justify-between gap-1.5 sm:gap-2">
+                                      <span className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold border max-w-[130px] sm:max-w-[170px] truncate ${
+                                        isUnread
+                                          ? 'bg-white text-blue-700 border-blue-200'
+                                          : 'bg-slate-100 text-slate-600 border-slate-200'
+                                      }`}>
+                                        {item.category}
+                                      </span>
+                                      <div className="flex items-center gap-1.5 shrink-0">
+                                        <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium">
+                                          {item.time}
+                                        </span>
+                                        {isUnread && (
+                                          <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+                                        )}
+                                      </div>
+                                    </div>
+                                    <h4 className={`text-[11px] sm:text-sm leading-snug line-clamp-1 sm:line-clamp-2 transition-colors ${
+                                      isUnread
+                                        ? 'font-extrabold text-primary-blue'
+                                        : 'font-bold text-slate-800 group-hover:text-primary-blue'
+                                    }`}>
+                                      {item.title}
+                                    </h4>
+                                    <p className="text-[10px] sm:text-[11px] text-slate-500 leading-snug line-clamp-1 sm:line-clamp-2">
+                                      {item.desc}
+                                    </p>
+                                  </div>
+                                </Link>
+                              );
+                            })
+                          ) : (
+                            <div className="p-6 sm:p-8 text-center text-slate-400 text-xs bg-white">
+                              Belum ada notifikasi atau pembaruan konten baru.
+                            </div>
+                          )}
+                        </div>
+                        
+                        {/* Bottom Footer Action */}
+                        <div className="p-2.5 sm:p-3 bg-slate-50 border-t border-slate-100 shrink-0">
+                          <Link 
+                            href="/informasi/pembaruan" 
+                            onClick={() => setIsNotificationOpen(false)}
+                            className="w-full py-2 sm:py-2.5 px-3 sm:px-4 text-center text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-primary-navy to-primary-blue rounded-xl shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-98"
+                          >
+                            <span>Lihat Pusat Informasi & Pembaruan</span>
+                            <span className="text-accent-gold">→</span>
+                          </Link>
+                        </div>
+                      </motion.div>
+                    </>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Elegant Search */}
+              <button 
+                onClick={() => setIsSearchOpen(true)}
+                className={`hidden sm:flex group items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full transition-colors duration-200 cursor-pointer ${
+                  isTransparentNav
+                    ? 'text-white/90 hover:text-[#5eead4] hover:bg-white/10'
+                    : 'text-slate-600 hover:text-[#00857F] hover:bg-slate-100'
+                }`}
+                title="Cari (Ctrl+K)"
+              >
+                <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+              </button>
+
+              {/* Mobile Navbar Toggler (Hidden when notification modal is active) */}
+              <button 
+                className={`lg:hidden flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-300 border shadow-xs relative cursor-pointer ${
+                  isNotificationOpen ? 'hidden' : ''
+                } ${
+                  isMobileMenuOpen 
+                    ? 'bg-primary-navy text-white border-primary-navy shadow-lg z-[1001]' 
+                    : isTransparentNav
+                    ? 'bg-white/10 hover:bg-white/20 text-white border-white/20 z-10'
+                    : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 z-10'
+                }`}
+                onClick={() => {
+                  setIsMobileMenuOpen(!isMobileMenuOpen);
+                  if (!isMobileMenuOpen) {
+                    setIsNotificationOpen(false);
+                  }
+                }}
+                aria-label={isMobileMenuOpen ? "Tutup Menu" : "Buka Menu"}
+              >
+                <div className="w-5 h-4 flex flex-col justify-between items-center relative pointer-events-none">
+                  <motion.span
+                    animate={isMobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className={`w-5 h-0.5 rounded-full origin-center ${isMobileMenuOpen || isTransparentNav ? 'bg-white' : 'bg-slate-700'}`}
+                  />
+                  <motion.span
+                    animate={isMobileMenuOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className={`w-5 h-0.5 rounded-full ${isMobileMenuOpen || isTransparentNav ? 'bg-white' : 'bg-slate-700'}`}
+                  />
+                  <motion.span
+                    animate={isMobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className={`w-5 h-0.5 rounded-full origin-center ${isMobileMenuOpen || isTransparentNav ? 'bg-white' : 'bg-slate-700'}`}
+                  />
+                </div>
+              </button>
+            </div>
           </div>
 
-          {/* Desktop Nav Links */}
+          {/* BOTTOM ROW (JindexNaviRightBtm - Main Desktop Nav Links) */}
           <nav 
-            className="hidden lg:flex items-center space-x-1 relative"
+            className="hidden lg:flex items-center justify-end space-x-1 relative py-0.5"
             onMouseLeave={() => setHoveredNav(null)}
           >
             {navLinks.map((item) => {
@@ -523,22 +739,34 @@ export function Header() {
                   >
                     <Link
                       href={item.href}
-                      className="relative px-3.5 py-1.5 text-sm font-semibold rounded-full transition-all duration-200 group flex items-center gap-1.5"
+                      className="relative px-3.5 py-5 text-sm font-semibold transition-colors duration-200 group flex items-center gap-1.5"
                     >
                       <span className={`relative z-10 transition-colors duration-200 ${
-                        isHighlighted
-                          ? 'text-primary-navy font-bold'
-                          : 'text-slate-600 group-hover:text-primary-navy'
+                        isTransparentNav
+                          ? isHighlighted
+                            ? 'text-white font-bold'
+                            : 'text-white/85 group-hover:text-[#5eead4]'
+                          : isHighlighted
+                          ? 'text-[#041424] font-bold'
+                          : 'text-slate-600 group-hover:text-[#00857F]'
                       }`}>
                         {item.label}
                       </span>
-                      <ChevronDown className={`w-3.5 h-3.5 relative z-10 text-slate-500 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180 text-primary-navy' : ''}`} />
+                      <ChevronDown className={`w-3.5 h-3.5 relative z-10 transition-transform duration-200 ${
+                        isTransparentNav
+                          ? `text-white/75 ${isDropdownOpen ? 'rotate-180 text-[#5eead4]' : ''}`
+                          : `text-slate-400 ${isDropdownOpen ? 'rotate-180 text-[#00857F]' : ''}`
+                      }`} />
                       
-                      {/* Sliding active / hover capsule pill */}
+                      {/* Corporate Teal Underline Indicator */}
                       {isHighlighted && (
                         <motion.span 
-                          layoutId="activeNavPill"
-                          className="absolute inset-0 bg-slate-100 border border-slate-300/90 rounded-full -z-0 shadow-2xs pointer-events-none"
+                          layoutId="activeNavUnderline"
+                          className={`absolute bottom-0 inset-x-2 h-[3px] rounded-full pointer-events-none ${
+                            isTransparentNav
+                              ? 'bg-[#38BDF8] shadow-[0_0_10px_rgba(56,189,248,0.6)]'
+                              : 'bg-[#2563EB]'
+                          }`}
                           transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.7 }}
                         />
                       )}
@@ -594,21 +822,29 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   onMouseEnter={() => setHoveredNav(item.href)}
-                  className="relative px-3.5 py-1.5 text-sm font-semibold rounded-full transition-all duration-200 group"
+                  className="relative px-3.5 py-5 text-sm font-semibold transition-colors duration-200 group"
                 >
                   <span className={`relative z-10 transition-colors duration-200 ${
-                    isHighlighted
-                      ? 'text-primary-navy font-bold'
-                      : 'text-slate-600 group-hover:text-primary-navy'
+                    isTransparentNav
+                      ? isHighlighted
+                        ? 'text-white font-bold'
+                        : 'text-white/85 group-hover:text-[#5eead4]'
+                      : isHighlighted
+                      ? 'text-[#041424] font-bold'
+                      : 'text-slate-600 group-hover:text-[#00857F]'
                   }`}>
                     {item.label}
                   </span>
                   
-                  {/* Sliding active / hover capsule pill */}
+                  {/* Corporate Teal Underline Indicator */}
                   {isHighlighted && (
                     <motion.span 
-                      layoutId="activeNavPill"
-                      className="absolute inset-0 bg-slate-100 border border-slate-300/90 rounded-full -z-0 shadow-2xs pointer-events-none"
+                      layoutId="activeNavUnderline"
+                      className={`absolute bottom-0 inset-x-2 h-[3px] rounded-full pointer-events-none ${
+                        isTransparentNav
+                          ? 'bg-[#38BDF8] shadow-[0_0_10px_rgba(56,189,248,0.6)]'
+                          : 'bg-[#2563EB]'
+                      }`}
                       transition={{ type: "spring", stiffness: 450, damping: 32, mass: 0.7 }}
                     />
                   )}
@@ -617,201 +853,10 @@ export function Header() {
             })}
           </nav>
 
-          {/* Unified Actions & Toggler (Visible on All Devices) */}
-          <div className="flex items-center space-x-2.5 md:space-x-3.5">
-            {/* Notification Bell */}
-            <div className="relative">
-              <button 
-                onClick={handleOpenNotifications}
-                className="group flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-slate-50 border border-slate-200 hover:border-accent-gold/50 text-slate-600 hover:text-accent-gold rounded-full transition-all duration-300 shadow-xs hover:shadow-[0_0_15px_rgba(212,175,55,0.3)] relative cursor-pointer"
-                title="Notifikasi & Pembaruan Terkini"
-              >
-                <Bell className="w-4 h-4 sm:w-4.5 sm:h-4.5 transform group-hover:scale-110 transition-transform" />
-                {unreadPublicCount > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 px-1 min-w-[18px] h-[18px] bg-red-500 text-white text-[10px] font-black rounded-full flex items-center justify-center border-2 border-white shadow-sm animate-pulse">
-                    {unreadPublicCount}
-                  </span>
-                )}
-              </button>
 
-              <AnimatePresence>
-                {isNotificationOpen && (
-                  <>
-                    {/* Backdrop on mobile for clean focus & click-outside */}
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      onClick={() => setIsNotificationOpen(false)}
-                      className="fixed inset-0 bg-black/40 backdrop-blur-xs z-[1050] sm:hidden"
-                    />
-
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                      transition={{ duration: 0.2 }}
-                      className="fixed inset-x-4 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-96 max-w-sm sm:max-w-none mx-auto bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.18)] rounded-2xl sm:rounded-3xl overflow-hidden z-[1051] flex flex-col max-h-[60vh] sm:max-h-[480px]"
-                    >
-                      {/* Header Panel */}
-                      <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 shrink-0">
-                        <div className="flex items-center gap-1.5 sm:gap-2">
-                          <h3 className="font-bold text-xs sm:text-sm text-primary-navy">Notifikasi & Pembaruan</h3>
-                        </div>
-                        <div className="flex items-center gap-1.5 sm:gap-2">
-                          {unreadPublicCount > 0 && (
-                            <button
-                              type="button"
-                              onClick={markAllPublicNotifsRead}
-                              className="text-[10px] sm:text-[11px] text-primary-blue hover:underline font-bold cursor-pointer"
-                            >
-                              Tandai Dibaca
-                            </button>
-                          )}
-                          <button
-                            onClick={() => setIsNotificationOpen(false)}
-                            className="p-1 -mr-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 transition-colors cursor-pointer flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 text-xs font-bold"
-                            title="Tutup Notifikasi"
-                          >
-                            ✕
-                          </button>
-                        </div>
-                      </div>
-                      
-                      {/* Scrollable list of notifications */}
-                      <div className="overflow-y-auto p-2.5 sm:p-3 space-y-2 bg-white flex-1 overscroll-contain">
-                        {cmsNotifications.length > 0 ? (
-                          cmsNotifications.map((item) => {
-                            const isUnread = isLoaded && !seenNotifIds.includes(item.id);
-                            return (
-                              <Link
-                                key={item.id}
-                                href={item.href}
-                                onClick={() => {
-                                  markSinglePublicNotifRead(item.id);
-                                  setIsNotificationOpen(false);
-                                }}
-                                className={`p-2.5 sm:p-3 rounded-xl border transition-all flex items-start gap-2.5 sm:gap-3 group cursor-pointer block ${
-                                  isUnread
-                                    ? 'bg-blue-50/80 border-blue-200 hover:bg-blue-100/70 shadow-2xs'
-                                    : 'bg-slate-50/70 border-slate-200/80 hover:bg-white'
-                                }`}
-                              >
-                                <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-xl ${item.iconBg} ${item.iconColor} flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform shadow-2xs [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-4 sm:[&>svg]:h-4`}>
-                                  {item.icon}
-                                </div>
-                                <div className="min-w-0 flex-1 space-y-0.5 sm:space-y-1">
-                                  <div className="flex items-center justify-between gap-1.5 sm:gap-2">
-                                    <span className={`px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold border max-w-[130px] sm:max-w-[170px] truncate ${
-                                      isUnread
-                                        ? 'bg-white text-blue-700 border-blue-200'
-                                        : 'bg-slate-100 text-slate-600 border-slate-200'
-                                    }`}>
-                                      {item.category}
-                                    </span>
-                                    <div className="flex items-center gap-1.5 shrink-0">
-                                      <span className="text-[9px] sm:text-[10px] text-slate-400 font-medium">
-                                        {item.time}
-                                      </span>
-                                      {isUnread && (
-                                        <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-                                      )}
-                                    </div>
-                                  </div>
-                                  <h4 className={`text-[11px] sm:text-sm leading-snug line-clamp-1 sm:line-clamp-2 transition-colors ${
-                                    isUnread
-                                      ? 'font-extrabold text-primary-blue'
-                                      : 'font-bold text-slate-800 group-hover:text-primary-blue'
-                                  }`}>
-                                    {item.title}
-                                  </h4>
-                                  <p className="text-[10px] sm:text-[11px] text-slate-500 leading-snug line-clamp-1 sm:line-clamp-2">
-                                    {item.desc}
-                                  </p>
-                                </div>
-                              </Link>
-                            );
-                          })
-                        ) : (
-                          <div className="p-6 sm:p-8 text-center text-slate-400 text-xs bg-white">
-                            Belum ada notifikasi atau pembaruan konten baru.
-                          </div>
-                        )}
-                      </div>
-                      
-                      {/* Bottom Footer Action */}
-                      <div className="p-2.5 sm:p-3 bg-slate-50 border-t border-slate-100 shrink-0">
-                        <Link 
-                          href="/informasi/pembaruan" 
-                          onClick={() => setIsNotificationOpen(false)}
-                          className="w-full py-2 sm:py-2.5 px-3 sm:px-4 text-center text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-primary-navy to-primary-blue rounded-xl shadow-xs hover:shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-98"
-                        >
-                          <span>Lihat Pusat Informasi & Pembaruan</span>
-                          <span className="text-accent-gold">→</span>
-                        </Link>
-                      </div>
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Elegant Search */}
-            <button 
-              onClick={() => setIsSearchOpen(true)}
-              className="hidden sm:flex group items-center justify-center w-9 h-9 sm:w-10 sm:h-10 bg-slate-50 border border-slate-200 hover:border-accent-gold/50 text-slate-600 hover:text-accent-gold rounded-full transition-all duration-300 shadow-xs hover:shadow-[0_0_15px_rgba(212,175,55,0.3)]"
-              title="Cari (Ctrl+K)"
-            >
-              <Search className="w-4 h-4 sm:w-4.5 sm:h-4.5 transform group-hover:scale-110 transition-transform" />
-            </button>
-            
-            {/* Elegant Login */}
-            <Link
-              href="/login"
-              className="hidden md:flex relative overflow-hidden group items-center space-x-2 bg-gradient-to-r from-primary-navy to-primary-blue text-white px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5"
-            >
-              <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 relative z-10 transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300" />
-              <span className="relative z-10">{t('nav.login')}</span>
-            </Link>
-
-            {/* Mobile Navbar Toggler (Hidden when notification modal is active) */}
-            <button 
-              className={`lg:hidden flex items-center justify-center w-10 h-10 rounded-2xl transition-all duration-300 border shadow-xs relative cursor-pointer ${
-                isNotificationOpen ? 'hidden' : ''
-              } ${
-                isMobileMenuOpen 
-                  ? 'bg-primary-navy text-white border-primary-navy shadow-lg z-[1001]' 
-                  : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200 z-10'
-              }`}
-              onClick={() => {
-                setIsMobileMenuOpen(!isMobileMenuOpen);
-                if (!isMobileMenuOpen) {
-                  setIsNotificationOpen(false);
-                }
-              }}
-              aria-label={isMobileMenuOpen ? "Tutup Menu" : "Buka Menu"}
-            >
-              <div className="w-5 h-4 flex flex-col justify-between items-center relative pointer-events-none">
-                <motion.span
-                  animate={isMobileMenuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className={`w-5 h-0.5 rounded-full origin-center ${isMobileMenuOpen ? 'bg-white' : 'bg-slate-700'}`}
-                />
-                <motion.span
-                  animate={isMobileMenuOpen ? { opacity: 0, scaleX: 0 } : { opacity: 1, scaleX: 1 }}
-                  transition={{ duration: 0.2 }}
-                  className={`w-5 h-0.5 rounded-full ${isMobileMenuOpen ? 'bg-white' : 'bg-slate-700'}`}
-                />
-                <motion.span
-                  animate={isMobileMenuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  className={`w-5 h-0.5 rounded-full origin-center ${isMobileMenuOpen ? 'bg-white' : 'bg-slate-700'}`}
-                />
-              </div>
-            </button>
-          </div>
         </div>
-      </header>
+      </div>
+    </header>
 
       {/* Mobile Navigation Side Drawer */}
       <AnimatePresence>

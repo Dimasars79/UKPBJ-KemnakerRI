@@ -5,20 +5,17 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { 
-  Users, ArrowRight, ShieldCheck, Quote, ShoppingCart, 
+  Users, ArrowRight, ShieldCheck, ShoppingCart, 
   BookOpen, Scale, TrendingUp, Calendar, Globe, FileText,
   Clock, MapPin, Building2, ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { useRouter } from 'next/navigation';
 import { HeroSection } from '@/components/home/HeroSection';
-import { ProcurementStatsOverview } from '@/components/home/ProcurementStatsOverview';
 import { SopHighlightSection } from '@/components/home/SopHighlightSection';
 import { BeritaSection } from '@/components/home/BeritaSection';
 import { FadeIn } from '@/components/animations/FadeIn';
-import { StaggerContainer, StaggerItem } from '@/components/animations/Stagger';
 import { useData } from '@/contexts/DataContext';
 
 import { parseAgendaDateObject, parseAgendaDate, isAgendaExpired } from '@/lib/agendaUtils';
@@ -26,11 +23,7 @@ import { parseAgendaDateObject, parseAgendaDate, isAgendaExpired } from '@/lib/a
 export default function Home() {
   const { t, trans } = useLanguage();
   const { agendaList } = useData();
-  const router = useRouter();
-
-  const handleSelectMethod = (method: string) => {
-    router.push(`/monitoring?metode=${encodeURIComponent(method)}`);
-  };
+  const [isCtaHovered, setIsCtaHovered] = React.useState(false);
 
   // Dynamically sort and find the closest upcoming agenda (Jadwal Terdekat)
   const sortedUpcomingAgendas = React.useMemo(() => {
@@ -69,273 +62,425 @@ export default function Home() {
     <>
       <Header />
       
-      <main className="flex-grow overflow-hidden -mt-[80px] md:-mt-[88px]">
-        {/* 1. Modern 3D Hero Section with Moving Buildings and Procurement Cardboard Box Visual */}
+      <main className="flex-grow overflow-hidden">
+        {/* 1. Full-Bleed Corporate Hero Section (PETRONAS/Pertamina Editorial Style) */}
         <HeroSection />
 
-        {/* Floating Core Values & Navy CTA Banner */}
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-30 -mt-14 sm:-mt-16 lg:-mt-20 mb-2 sm:mb-4">
-          <FadeIn direction="up" delay={0.2}>
-            <div className="bg-white rounded-3xl shadow-[0_20px_50px_rgba(10,35,66,0.12)] border border-slate-100 p-3 sm:p-4 lg:p-4">
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3 lg:gap-0 items-stretch">
-                
-                {/* 1. Transparan */}
-                <Link 
-                  href="/informasi/pemilu" 
-                  className="p-3 sm:p-4 lg:p-5 flex flex-col justify-between group hover:bg-slate-50/80 rounded-2xl transition-all duration-300 border border-slate-100 lg:border-0 lg:border-r lg:border-slate-100 bg-slate-50/30 lg:bg-transparent"
-                >
-                  <div className="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                      <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm lg:text-base group-hover:text-blue-600 transition-colors">
-                        {trans('Transparan', 'Transparent')}
-                      </h4>
-                      <p className="text-slate-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                        {trans('Informasi terbuka dan dapat diakses oleh semua.', 'Open information accessible to everyone.')}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 sm:mt-4 flex items-center text-blue-600">
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                  </div>
-                </Link>
-
-                {/* 2. Profesional */}
-                <Link 
-                  href="/tentang" 
-                  className="p-3 sm:p-4 lg:p-5 flex flex-col justify-between group hover:bg-slate-50/80 rounded-2xl transition-all duration-300 border border-slate-100 lg:border-0 lg:border-r lg:border-slate-100 bg-slate-50/30 lg:bg-transparent"
-                >
-                  <div className="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                      <Users className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm lg:text-base group-hover:text-blue-600 transition-colors">
-                        {trans('Profesional', 'Professional')}
-                      </h4>
-                      <p className="text-slate-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                        {trans('Dikelola oleh SDM yang kompeten dan berdedikasi.', 'Managed by competent and dedicated personnel.')}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 sm:mt-4 flex items-center text-blue-600">
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                  </div>
-                </Link>
-
-                {/* 3. Akuntabel */}
-                <Link 
-                  href="/monitoring" 
-                  className="p-3 sm:p-4 lg:p-5 flex flex-col justify-between group hover:bg-slate-50/80 rounded-2xl transition-all duration-300 border border-slate-100 lg:border-0 lg:border-r lg:border-slate-100 bg-slate-50/30 lg:bg-transparent"
-                >
-                  <div className="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                      <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm lg:text-base group-hover:text-blue-600 transition-colors">
-                        {trans('Akuntabel', 'Accountable')}
-                      </h4>
-                      <p className="text-slate-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                        {trans('Setiap proses dapat dipertanggungjawabkan.', 'Every process is fully accountable.')}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 sm:mt-4 flex items-center text-blue-600">
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                  </div>
-                </Link>
-
-                {/* 4. Berintegritas */}
-                <Link 
-                  href="/tentang#visi-misi" 
-                  className="p-3 sm:p-4 lg:p-5 flex flex-col justify-between group hover:bg-slate-50/80 rounded-2xl transition-all duration-300 border border-slate-100 lg:border-0 lg:border-r lg:border-slate-100 bg-slate-50/30 lg:bg-transparent"
-                >
-                  <div className="flex flex-col sm:flex-row items-start gap-2.5 sm:gap-3.5">
-                    <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 shadow-sm group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
-                      <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-slate-900 text-xs sm:text-sm lg:text-base group-hover:text-blue-600 transition-colors">
-                        {trans('Berintegritas', 'High Integrity')}
-                      </h4>
-                      <p className="text-slate-500 text-[10px] sm:text-xs mt-0.5 sm:mt-1 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                        {trans('Menjunjung tinggi etika, moralitas, dan keadilan.', 'Upholding ethics, morality, and fairness.')}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 sm:mt-4 flex items-center text-blue-600">
-                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1.5 transition-transform duration-300" />
-                  </div>
-                </Link>
-
-                {/* 5. Navy CTA Card */}
-                <Link 
-                  href="/layanan" 
-                  className="col-span-2 lg:col-span-1 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0B1E3D] via-[#091833] to-[#040C1A] p-4 lg:p-5 text-white flex flex-col justify-between shadow-lg group hover:shadow-2xl hover:scale-[1.01] transition-all duration-300"
-                >
-                  <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:16px_16px] pointer-events-none" />
-                  <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-primary-blue/20 rounded-full blur-xl pointer-events-none" />
-                  
-                  <div className="relative z-10">
-                    <div className="w-10 h-0.5 bg-accent-gold rounded-full mb-2 sm:mb-3" />
-                    <p className="font-bold text-xs sm:text-sm text-white leading-snug">
-                      {trans('Dukung Pengadaan yang Lebih Baik untuk Ketenagakerjaan Indonesia', 'Support Better Procurement for Indonesian Manpower')}
-                    </p>
-                  </div>
-
-                  <div className="mt-3 sm:mt-4 flex items-center justify-between relative z-10">
-                    <span className="text-[11px] font-bold text-accent-gold group-hover:underline flex items-center gap-1">
-                      <span>{trans('Jelajahi Layanan', 'Explore Services')}</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
-                    </span>
-                    <div className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-white/80 group-hover:border-accent-gold group-hover:text-accent-gold transition-colors">
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </div>
-                </Link>
-
-              </div>
-            </div>
-          </FadeIn>
-        </section>
-
-        {/* 2. Profil UKPBJ - Minimalist & Clean with Single Direct CTA */}
-        <section className="pt-2 sm:pt-4 md:pt-6 pb-12 sm:pb-16 md:pb-20 relative overflow-hidden bg-gradient-to-br from-white via-slate-50/50 to-white" id="profil">
-          <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:20px_20px] opacity-40 pointer-events-none" />
-          
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl relative z-10">
-            <div className="flex flex-col lg:flex-row items-center gap-8 sm:gap-10 lg:gap-14">
-              
-              {/* Kolom Kiri: Logo Bersih & Elegan */}
-              <FadeIn direction="right" className="w-full lg:w-4/12 flex justify-center">
-                <div className="relative group p-4 sm:p-6 flex items-center justify-center">
-                  <div className="absolute inset-0 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-accent-gold/10 transition-colors duration-500 pointer-events-none" />
-                  <div
-                    className="relative z-10 flex items-center w-52 sm:w-64 md:w-72 lg:w-80 group-hover:scale-105 transition-transform duration-300"
-                    style={{ perspective: 1000 }}
-                  >
-                    {/* Emblem Logo (Berputar 2x menyamping lalu diam) */}
-                    <motion.div
-                      initial={{ rotateY: 0 }}
-                      whileInView={{ rotateY: 720 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 2.8, ease: [0.22, 0.68, 0.2, 1] }}
-                      style={{ transformStyle: 'preserve-3d' }}
-                      className="w-[38.63%] shrink-0"
-                    >
-                      <div className="w-full overflow-hidden">
-                        <Image
-                          src="/logo-ukpbj-kemnaker-new.png"
-                          alt=""
-                          aria-hidden="true"
-                          width={480}
-                          height={160}
-                          className="w-[258.87%] max-w-none h-auto block drop-shadow-sm"
-                        />
-                      </div>
-                    </motion.div>
-                    {/* Teks Logo (Tetap Diam) */}
-                    <div className="w-[61.37%] shrink-0 overflow-hidden">
-                      <Image
-                        src="/logo-ukpbj-kemnaker-new.png"
-                        alt="Logo UKPBJ Kementerian Ketenagakerjaan RI"
-                        width={480}
-                        height={160}
-                        className="w-[162.95%] max-w-none h-auto block drop-shadow-sm"
-                        style={{ marginLeft: '-62.95%' }}
-                      />
-                    </div>
-                  </div>
-                </div>
+        {/* 2. Core Governance Pillars (Clean Editorial Strip) */}
+        <section className="py-12 sm:py-16 lg:py-20 bg-white" id="nilai-utama">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
+              <FadeIn direction="up" className="max-w-2xl">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#00857F] mb-2">
+                  {trans('Nilai Utama UKPBJ', 'UKPBJ Core Values')}
+                </span>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary-navy tracking-tight leading-tight">
+                  {trans('Tata Kelola Pengadaan Berstandar Nasional', 'National-Standard Procurement Governance')}
+                </h2>
               </FadeIn>
-              
-              {/* Kolom Kanan: Narasi, 3 Pilar Bersih & 1 Tombol Aksi */}
-              <div className="w-full lg:w-8/12 text-left">
-                <FadeIn direction="left">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold text-primary-navy tracking-tight mb-2">
-                    {t('home.about_title')}
-                  </h2>
-                  <div className="w-12 h-1 bg-accent-gold mb-6 rounded-full" />
-                  
-                  {/* Quote / Deskripsi Utama */}
-                  <div className="relative p-5 sm:p-6 rounded-2xl bg-white border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)] mb-6 group hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-all duration-300">
-                    <Quote className="absolute top-4 left-4 w-9 h-9 text-accent-gold/15 transform -scale-x-100 group-hover:scale-110 group-hover:-scale-x-110 transition-transform duration-500 pointer-events-none" />
-                    <p className="text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed font-medium relative z-10 pl-4 sm:pl-6 border-l-2 sm:border-l-4 border-accent-gold/60">
-                      {t('home.about_desc')}
-                    </p>
-                  </div>
-                </FadeIn>
-                
-                {/* 3 Pilar Layanan Utama (Clean & Minimal) */}
-                <StaggerContainer className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
-                  {/* Pilar 1 */}
-                  <StaggerItem>
-                    <div className="flex flex-col p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-100 shadow-2xs hover:shadow-md hover:border-slate-200 transition-all duration-300 group transform hover:-translate-y-1 h-full">
-                      <div className="w-10 h-10 rounded-xl bg-blue-50 group-hover:bg-primary-blue flex items-center justify-center mb-3 transition-colors duration-300 shrink-0">
-                        <ShoppingCart className="w-5 h-5 text-primary-blue group-hover:text-white transition-colors duration-300" />
-                      </div>
-                      <h3 className="text-sm font-bold text-primary-navy group-hover:text-primary-blue transition-colors mb-1.5">
-                        {trans('Eksekusi Pengadaan', 'Procurement Execution')}
-                      </h3>
-                      <p className="text-slate-500 text-xs leading-relaxed">
-                        {trans('Menyelenggarakan proses tender dan pemilihan penyedia yang tangkas dan adil.', 'Conducting agile and fair tender and vendor selection processes.')}
-                      </p>
-                    </div>
-                  </StaggerItem>
+              <FadeIn direction="up" delay={0.1}>
+                <Link
+                  href="/tentang"
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary-navy hover:text-[#00857F] transition-colors group"
+                >
+                  <span>{trans('Pelajari Profil UKPBJ', 'Learn About UKPBJ')}</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </FadeIn>
+            </div>
 
-                  {/* Pilar 2 */}
-                  <StaggerItem>
-                    <div className="flex flex-col p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-100 shadow-2xs hover:shadow-md hover:border-slate-200 transition-all duration-300 group transform hover:-translate-y-1 h-full">
-                      <div className="w-10 h-10 rounded-xl bg-amber-50 group-hover:bg-accent-gold flex items-center justify-center mb-3 transition-colors duration-300 shrink-0">
-                        <BookOpen className="w-5 h-5 text-amber-600 group-hover:text-white transition-colors duration-300" />
-                      </div>
-                      <h3 className="text-sm font-bold text-primary-navy group-hover:text-primary-blue transition-colors mb-1.5">
-                        {trans('Pembinaan SDM', 'Human Resource Development')}
-                      </h3>
-                      <p className="text-slate-500 text-xs leading-relaxed">
-                        {trans('Meningkatkan kapasitas dan keahlian Pejabat Pembuat Komitmen (PPK) secara berkelanjutan.', 'Continuously enhancing the capacity and skills of Commitment Making Officers (PPK).')}
-                      </p>
-                    </div>
-                  </StaggerItem>
-
-                  {/* Pilar 3 */}
-                  <StaggerItem>
-                    <div className="flex flex-col p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-100 shadow-2xs hover:shadow-md hover:border-slate-200 transition-all duration-300 group transform hover:-translate-y-1 h-full">
-                      <div className="w-10 h-10 rounded-xl bg-purple-50 group-hover:bg-purple-600 flex items-center justify-center mb-3 transition-colors duration-300 shrink-0">
-                        <Scale className="w-5 h-5 text-purple-600 group-hover:text-white transition-colors duration-300" />
-                      </div>
-                      <h3 className="text-sm font-bold text-primary-navy group-hover:text-primary-blue transition-colors mb-1.5">
-                        {trans('Advokasi & Konsultasi', 'Advocacy & Consultation')}
-                      </h3>
-                      <p className="text-slate-500 text-xs leading-relaxed">
-                        {trans('Memberikan pendampingan hukum dan solusi penyelesaian sengketa pengadaan.', 'Providing legal assistance and procurement dispute resolution solutions.')}
-                      </p>
-                    </div>
-                  </StaggerItem>
-                </StaggerContainer>
-
-                {/* 1 Tombol Aksi Tunggal (Clean & Minimal) */}
-                <FadeIn direction="up" delay={0.2}>
-                  <div className="pt-1 flex justify-end">
-                    <Link 
-                      href="/tentang"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-navy hover:bg-primary-blue text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-300 group"
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                {
+                  href: '/informasi/pemilu',
+                  image: '/pillars/transparan.jpg',
+                  icon: FileText,
+                  title: trans('Transparan', 'Transparent'),
+                  desc: trans('Informasi pengadaan terbuka dan dapat diakses publik secara real-time.', 'Open procurement information accessible to the public in real time.')
+                },
+                {
+                  href: '/tentang',
+                  image: '/pillars/profesional.jpg',
+                  icon: Users,
+                  title: trans('Profesional', 'Professional'),
+                  desc: trans('Dikelola oleh SDM pengadaan bersertifikat, kompeten, dan berdedikasi.', 'Managed by certified, competent, and dedicated procurement personnel.')
+                },
+                {
+                  href: '/monitoring',
+                  image: '/pillars/akuntabel.jpg',
+                  icon: TrendingUp,
+                  title: trans('Akuntabel', 'Accountable'),
+                  desc: trans('Setiap tahapan pengadaan tercatat dan dapat dipertanggungjawabkan.', 'Every procurement stage is recorded and fully accountable.')
+                },
+                {
+                  href: '/tentang#visi-misi',
+                  image: '/pillars/berintegritas.jpg',
+                  icon: ShieldCheck,
+                  title: trans('Berintegritas', 'High Integrity'),
+                  desc: trans('Menjunjung tinggi etika, objektivitas, serta persaingan usaha yang sehat.', 'Upholding ethics, objectivity, and fair business competition.')
+                }
+              ].map((pillar, idx) => {
+                const Icon = pillar.icon;
+                return (
+                  <motion.div
+                    key={idx}
+                    initial={
+                      idx === 0
+                        ? { opacity: 0, x: -48, filter: 'blur(14px)' }
+                        : { opacity: 0, x: -48 }
+                    }
+                    whileInView={
+                      idx === 0
+                        ? { opacity: 1, x: 0, filter: 'blur(0px)' }
+                        : { opacity: 1, x: 0 }
+                    }
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{
+                      duration: idx === 0 ? 0.65 : 0.55,
+                      delay: idx * 0.12,
+                      ease: 'easeOut',
+                    }}
+                  >
+                    <Link
+                      href={pillar.href}
+                      className="group relative aspect-[3/4] min-h-[400px] lg:min-h-[440px] w-full rounded-2xl overflow-hidden bg-[#041424] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-end"
                     >
-                      <span>{trans('Pelajari Profil Selengkapnya', 'Learn More About UKPBJ')}</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300 text-accent-gold" />
-                    </Link>
-                  </div>
-                </FadeIn>
-              </div>
+                    <Image
+                      src={pillar.image}
+                      alt={pillar.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      unoptimized
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/90 via-[#041424]/25 via-30% to-transparent group-hover:from-[#041424]/95 group-hover:via-[#041424]/70 group-hover:via-55% transition-all duration-500" />
+
+                    <div className="relative z-10 p-6 flex flex-col justify-end">
+                      <div className="transform transition-transform duration-300 ease-out group-hover:-translate-y-1">
+                        <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white group-hover:bg-[#00A19C] group-hover:border-[#00A19C] group-hover:text-[#041424] flex items-center justify-center mb-3.5 transition-colors duration-300">
+                          <Icon className="w-4.5 h-4.5" />
+                        </div>
+
+                        <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#5eead4] transition-colors duration-300">
+                          {pillar.title}
+                        </h3>
+                      </div>
+
+                      <div className="grid grid-rows-[0fr] opacity-0 translate-y-3 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 ease-out">
+                        <div className="overflow-hidden">
+                          <p className="text-slate-200/90 text-xs sm:text-sm leading-relaxed pt-2.5">
+                            {pillar.desc}
+                          </p>
+
+                          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-bold text-[#5eead4]">
+                            <span>{trans('Selengkapnya', 'Learn More')}</span>
+                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* 2.5 Ikhtisar Distribusi & Tahapan Pengadaan (Pengganti Dashboard Kinerja) */}
-        <ProcurementStatsOverview onSelectMethod={handleSelectMethod} />
+        {/* Continuous Seamless Gradient Wrapper: Putih -> Biru Kemnaker -> Biru Gelap (#profil + #ekosistem) */}
+        <div
+          className="relative"
+          style={{
+            background:
+              'linear-gradient(to bottom, #ffffff 0%, #eff6ff 18%, #bfdbfe 42%, #3b82f6 68%, #0d3b8e 86%, #041424 100%)',
+          }}
+        >
+        {/* 3. Editorial Spotlight & Ekosistem Layanan */}
+        <section className="py-16 sm:py-24 bg-transparent relative overflow-hidden" id="profil">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+              {/* Left: Editorial Photo Showcase */}
+              <FadeIn direction="right" className="lg:col-span-6">
+                <div className="relative rounded-3xl overflow-hidden shadow-xl border border-white/80 aspect-[16/11] bg-slate-50 group">
+                  <Image
+                    src="/layanan-digital-ukpbj.jpg"
+                    alt="Ruang Layanan Digital dan Monitoring Pengadaan UKPBJ Kemnaker RI"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    unoptimized
+                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                  />
+                </div>
+              </FadeIn>
+
+              {/* Right: Narrative & Clean Directional Service Rows */}
+              <FadeIn direction="left" className="lg:col-span-6">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8] mb-2">
+                  {t('home.about_title')}
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#041424] tracking-tight mb-4 leading-snug">
+                  {trans('Transformasi Digital Layanan Pengadaan Kemnaker', 'Digital Transformation of Kemnaker Procurement Services')}
+                </h2>
+                <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-7">
+                  {t('home.about_desc')}
+                </p>
+
+                <div className="border-t border-blue-900/15 divide-y divide-blue-900/15">
+                  {[
+                    {
+                      icon: ShoppingCart,
+                      title: trans('Eksekusi Pengadaan & Tender', 'Procurement Execution & Tenders'),
+                      sub: trans('Proses pemilihan penyedia yang cepat, adil, dan transparan', 'Fast, fair, and transparent vendor selection'),
+                      href: '/layanan'
+                    },
+                    {
+                      icon: BookOpen,
+                      title: trans('Pembinaan SDM & Sertifikasi PPK', 'HR Development & PPK Certification'),
+                      sub: trans('Peningkatan kompetensi pengelola pengadaan barang/jasa', 'Enhancing procurement officer competency'),
+                      href: '/tentang'
+                    },
+                    {
+                      icon: Scale,
+                      title: trans('Advokasi & Konsultasi Hukum PBJ', 'Procurement Legal Advocacy & Consultation'),
+                      sub: trans('Pendampingan kontrak dan penyelesaian kendala pengadaan', 'Contract guidance and dispute resolution'),
+                      href: '/informasi/peraturan'
+                    },
+                    {
+                      icon: Globe,
+                      title: trans('Monitoring Realisasi Anggaran RUP', 'RUP Budget Realization Monitoring'),
+                      sub: trans('Pantau capaian kontrak 44 Satker secara terbuka', 'Track contract realization across 44 Satkers'),
+                      href: '/monitoring'
+                    }
+                  ].map((item, idx) => {
+                    const Icon = item.icon;
+                    return (
+                      <motion.div
+                        key={idx}
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
+                      >
+                        <Link
+                          href={item.href}
+                          className="relative py-3.5 px-3 -mx-3 rounded-xl flex items-center justify-between gap-4 group hover:bg-white/85 hover:shadow-sm transition-all duration-300 overflow-hidden"
+                        >
+                          {/* Animated Left Blue Accent Bar */}
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-full bg-[#2563EB] scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-300"
+                          />
+
+                          <div className="flex items-center gap-3.5 min-w-0 transition-transform duration-300 group-hover:translate-x-1">
+                            <div className="w-9 h-9 rounded-lg bg-white/90 border border-blue-200/80 text-[#041424] group-hover:bg-[#2563EB] group-hover:border-[#2563EB] group-hover:text-white group-hover:scale-105 flex items-center justify-center shrink-0 transition-all duration-300 shadow-2xs">
+                              <Icon className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <h3 className="text-sm font-bold text-[#041424] group-hover:text-[#1D4ED8] transition-colors truncate">
+                                {item.title}
+                              </h3>
+                              <p className="text-xs text-slate-600 truncate">{item.sub}</p>
+                            </div>
+                          </div>
+                          <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-[#1D4ED8] group-hover:translate-x-1.5 transition-all duration-300 shrink-0" />
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </FadeIn>
+            </div>
+          </div>
+        </section>
+
+        {/* 2.4 Satu Portal, Beragam Layanan (INAPROC-Inspired Role Cards with Real Photos) */}
+        <section className="py-14 sm:py-20 bg-transparent" id="ekosistem">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            {/* Framed Header with Constant-Speed Running Blue Neon Border & Architectural '+' Corners */}
+            {/* Clean Borderless Header Blending Directly with Gradient */}
+            <FadeIn direction="up" className="mb-10 sm:mb-12 text-center">
+              <h2
+                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3 text-transparent bg-clip-text animate-slow-text-shimmer"
+                style={{
+                  backgroundImage:
+                    'linear-gradient(110deg, #020617 0%, #000000 18%, #ffffff 25%, #000000 32%, #020617 50%, #000000 68%, #ffffff 75%, #000000 82%, #020617 100%)',
+                }}
+              >
+                {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
+              </h2>
+              <p className="text-slate-100/90 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                {trans(
+                  'Setiap pemangku kepentingan memiliki kebutuhan informasi pengadaan yang berbeda. Jelajahi layanan UKPBJ Kemnaker sesuai peran Anda.',
+                  'Every stakeholder has distinct procurement information needs. Explore UKPBJ Kemnaker services tailored to your role.'
+                )}
+              </p>
+            </FadeIn>
+
+            {/* 2x2 Role Cards Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+              {[
+                {
+                  href: '/monitoring',
+                  image: '/ekosistem/masyarakat.jpg',
+                  title: trans('Masyarakat', 'General Public'),
+                  desc: trans(
+                    'Lihat bagaimana anggaran negara digunakan dalam pengadaan barang/jasa pemerintah, dan pahami proses yang berjalan di baliknya.',
+                    'See how public funds are utilized in government procurement and understand the transparent processes behind them.'
+                  ),
+                },
+                {
+                  href: '/layanan',
+                  image: '/ekosistem/penyedia.jpg',
+                  title: trans('Calon Penyedia', 'Prospective Vendors'),
+                  desc: trans(
+                    'Temukan peluang usaha, pahami tahapan pengadaan, dan ikuti proses dengan akses informasi yang sama bagi semua peserta.',
+                    'Discover business opportunities, understand procurement stages, and participate with equal access to information.'
+                  ),
+                },
+                {
+                  href: '/informasi/peraturan',
+                  image: '/ekosistem/instansi.jpg',
+                  title: trans('Instansi Pemerintah', 'Government Agencies'),
+                  desc: trans(
+                    'Temukan aplikasi, panduan, dan informasi regulasi yang mendukung setiap tahapan pengadaan di satuan kerja Anda.',
+                    'Access applications, guidelines, and regulatory resources supporting every stage of procurement in your unit.'
+                  ),
+                },
+                {
+                  href: '/berita',
+                  image: '/ekosistem/media.jpg',
+                  title: trans('Media dan Organisasi Masyarakat', 'Media & Civil Society'),
+                  desc: trans(
+                    'Akses data, statistik, dan informasi pengadaan untuk mendukung pemantauan, kajian, serta penyampaian informasi kepada publik.',
+                    'Access procurement data, statistics, and updates to support oversight, research, and public reporting.'
+                  ),
+                },
+              ].map((role, idx) => (
+                <Link
+                  key={idx}
+                  href={role.href}
+                  className="group flex flex-col sm:flex-row items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-white/10 transition-colors duration-300"
+                >
+                  <div className="relative w-full sm:w-36 md:w-40 aspect-square rounded-2xl overflow-hidden shrink-0 bg-slate-900/20 shadow-lg border border-white/15">
+                    <Image
+                      src={role.image}
+                      alt={role.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 160px"
+                      unoptimized
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1 text-center sm:text-left">
+                    <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-[#BAE6FD] transition-colors mb-2">
+                      {role.title}
+                    </h3>
+                    <p className="text-slate-100/90 text-xs sm:text-sm leading-relaxed">
+                      {role.desc}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+        </div>
+
+        {/* 2.5 Full-Bleed Editorial Feature Banner (Pengganti Dashboard) */}
+        <section className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] bg-[#041424] text-white flex items-center overflow-hidden" id="kinerja">
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <Image
+              src="/lapangan-pengadaan.jpg"
+              alt="Tim Pengawasan Lapangan UKPBJ Kementerian Ketenagakerjaan RI"
+              fill
+              sizes="100vw"
+              unoptimized
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#041424]/95 via-[#041424]/75 to-[#041424]/25" />
+            <div className="absolute inset-x-0 top-0 h-36 sm:h-48 bg-gradient-to-b from-[#041424] via-[#041424]/55 to-transparent" />
+          </div>
+
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10 py-14 sm:py-20">
+            <div className="max-w-xl">
+              <motion.h2
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.55, delay: 0.05, ease: 'easeOut' }}
+                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white mb-4"
+              >
+                {trans(
+                  'Mengawal Kualitas Pengadaan dari Perencanaan hingga Realisasi',
+                  'Safeguarding Procurement Quality from Planning to Delivery'
+                )}
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.55, delay: 0.25, ease: 'easeOut' }}
+                className="text-sm sm:text-base text-slate-200/90 leading-relaxed mb-7"
+              >
+                {trans(
+                  'Setiap paket pekerjaan dan pengadaan barang/jasa diawasi secara ketat oleh tim profesional UKPBJ Kementerian Ketenagakerjaan RI untuk memastikan ketepatan mutu, waktu, dan akuntabilitas anggaran.',
+                  'Every procurement package is closely overseen by UKPBJ professionals to ensure quality, timeliness, and budget accountability.'
+                )}
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.5, delay: 0.45, ease: 'easeOut' }}
+              >
+                <Link
+                  href="/monitoring"
+                  onMouseEnter={() => setIsCtaHovered(true)}
+                  onMouseLeave={() => setIsCtaHovered(false)}
+                  className={`relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-xs sm:text-sm font-bold shadow-lg shadow-blue-950/30 border overflow-hidden transition-colors duration-300 ${
+                    isCtaHovered
+                      ? 'text-[#041424] border-blue-200/90'
+                      : 'bg-[#2563EB] text-white border-blue-400/40'
+                  }`}
+                >
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 z-0 transition-opacity duration-300"
+                    style={{
+                      backgroundImage: 'linear-gradient(110deg, #60a5fa, #bae6fd, #ffffff, #93c5fd, #3b82f6)',
+                      backgroundSize: '250% 100%',
+                      opacity: isCtaHovered ? 1 : 0,
+                    }}
+                    animate={
+                      isCtaHovered
+                        ? { backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }
+                        : { backgroundPosition: '0% 50%' }
+                    }
+                    transition={
+                      isCtaHovered
+                        ? { duration: 2.5, repeat: Infinity, ease: 'easeInOut' }
+                        : { duration: 0.2 }
+                    }
+                  />
+                  <span className="relative z-10">
+                    {trans('Lihat Monitoring Pengadaan', 'View Procurement Monitoring')}
+                  </span>
+                  <motion.span
+                    className="relative z-10 inline-flex items-center"
+                    animate={isCtaHovered ? { x: [0, 6, 0] } : { x: 0 }}
+                    transition={
+                      isCtaHovered
+                        ? { duration: 0.9, repeat: Infinity, ease: 'easeInOut' }
+                        : { duration: 0.2 }
+                    }
+                  >
+                    <ArrowRight className="w-4 h-4" />
+                  </motion.span>
+                </Link>
+              </motion.div>
+            </div>
+          </div>
+        </section>
 
         {/* 3. Standar Operasional Prosedur (SOP) Highlight */}
         <SopHighlightSection />

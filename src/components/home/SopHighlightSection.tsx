@@ -2,7 +2,6 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ArrowRight,
   Download,
@@ -85,25 +84,25 @@ export function SopHighlightSection() {
   return (
     <section
       id="sop"
-      className="pt-10 pb-16 sm:py-16 md:py-20 bg-gradient-to-b from-slate-50 via-white to-blue-50/40 border-y border-slate-200/80 relative overflow-hidden"
+      className="pt-10 pb-16 sm:py-16 md:py-20 bg-white border-b border-slate-100 relative overflow-hidden"
     >
-      {/* Subtle Flowing Wave Lines Accent */}
+      {/* Rich Kemnaker Blue Wave Lines Accent */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 320"
         preserveAspectRatio="none"
-        className="absolute bottom-0 left-0 w-full h-28 sm:h-44 pointer-events-none select-none opacity-85 sm:opacity-60"
+        className="absolute bottom-0 left-0 w-full h-36 sm:h-52 pointer-events-none select-none"
       >
         <defs>
           <linearGradient id="sop-wave-blue" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#1e3a8a" stopOpacity="0.06" />
-            <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#1e3a8a" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#0D3B8E" stopOpacity="0.28" />
+            <stop offset="50%" stopColor="#1D4ED8" stopOpacity="0.38" />
+            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.28" />
           </linearGradient>
-          <linearGradient id="sop-wave-gold" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#d4af37" stopOpacity="0.02" />
-            <stop offset="60%" stopColor="#d4af37" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#d4af37" stopOpacity="0.03" />
+          <linearGradient id="sop-wave-blue-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0.55" />
+            <stop offset="50%" stopColor="#2563EB" stopOpacity="0.75" />
+            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.55" />
           </linearGradient>
         </defs>
         <path
@@ -113,33 +112,36 @@ export function SopHighlightSection() {
         <path
           d="M0,248 C300,200 540,280 840,224 C1080,180 1280,152 1440,192"
           fill="none"
-          stroke="url(#sop-wave-blue)"
-          strokeWidth="1.5"
+          stroke="url(#sop-wave-blue-stroke)"
+          strokeWidth="2.5"
         />
         <path
           d="M0,268 C360,216 620,292 920,238 C1140,198 1300,182 1440,212"
           fill="none"
-          stroke="url(#sop-wave-gold)"
-          strokeWidth="1.25"
+          stroke="url(#sop-wave-blue-stroke)"
+          strokeWidth="1.8"
         />
       </svg>
 
-      {/* Subtle Kemnaker RI Logo Watermark */}
+      {/* Kemnaker RI Blue Logo Watermark */}
       <div
         aria-hidden="true"
-        className="absolute right-3 bottom-3 w-36 h-36 sm:right-6 sm:bottom-4 sm:w-[340px] sm:h-[340px] opacity-[0.075] sm:opacity-[0.05] pointer-events-none select-none"
-      >
-        <Image
-          src="/logo-kemnaker.png"
-          alt=""
-          fill
-          className="object-contain grayscale"
-        />
-      </div>
+        className="absolute right-3 bottom-3 w-36 h-36 sm:right-6 sm:bottom-4 sm:w-[340px] sm:h-[340px] opacity-[0.24] sm:opacity-[0.20] pointer-events-none select-none bg-gradient-to-br from-[#004C97] via-[#0066CC] to-[#2563EB]"
+        style={{
+          WebkitMaskImage: "url('/logo-kemnaker.png')",
+          maskImage: "url('/logo-kemnaker.png')",
+          WebkitMaskRepeat: 'no-repeat',
+          maskRepeat: 'no-repeat',
+          WebkitMaskSize: 'contain',
+          maskSize: 'contain',
+          WebkitMaskPosition: 'center',
+          maskPosition: 'center',
+        }}
+      />
 
-      {/* Subtle Background Glow Accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-amber-100/40 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/3" />
+      {/* Kemnaker Blue Background Glow Accents */}
+      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/55 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-200/45 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/3" />
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         {/* Section Header */}

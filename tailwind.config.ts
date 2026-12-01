@@ -36,8 +36,9 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        jakarta: ["var(--font-plus-jakarta)", "sans-serif"],
+        sans: ["var(--font-ibm-plex)", "sans-serif"],
+        heading: ["var(--font-manrope)", "sans-serif"],
+        jakarta: ["var(--font-manrope)", "sans-serif"],
       },
       container: {
         center: true,
