@@ -7,6 +7,7 @@ interface ScrambleDecoderNumberProps {
   delay?: number;
   duration?: number;
   className?: string;
+  replayOnScroll?: boolean;
 }
 
 const GLYPHS = '0123456789';
@@ -15,7 +16,8 @@ export function ScrambleDecoderNumber({
   value,
   delay = 100,
   duration = 2000,
-  className = ""
+  className = "",
+  replayOnScroll = false,
 }: ScrambleDecoderNumberProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
   const [inView, setInView] = useState(false);
@@ -39,15 +41,19 @@ export function ScrambleDecoderNumber({
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
-          observer.disconnect();
+          if (!replayOnScroll) {
+            observer.disconnect();
+          }
+        } else if (replayOnScroll) {
+          setInView(false);
         }
       },
-      { threshold: 0.5, rootMargin: '0px 0px -80px 0px' }
+      { threshold: 0.35, rootMargin: '0px 0px -40px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isMounted]);
+  }, [isMounted, replayOnScroll]);
 
   // Run scramble when inView or value changes - 100% clean without neon artifacts
   useEffect(() => {

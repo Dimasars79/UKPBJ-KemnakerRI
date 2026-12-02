@@ -95,9 +95,9 @@ export function SopHighlightSection() {
       >
         <defs>
           <linearGradient id="sop-wave-blue" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0D3B8E" stopOpacity="0.28" />
-            <stop offset="50%" stopColor="#1D4ED8" stopOpacity="0.38" />
-            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.28" />
+            <stop offset="0%" stopColor="#94A3B8" stopOpacity="0.26" />
+            <stop offset="50%" stopColor="#64748B" stopOpacity="0.32" />
+            <stop offset="100%" stopColor="#94A3B8" stopOpacity="0.26" />
           </linearGradient>
         </defs>
         <path
@@ -232,9 +232,10 @@ export function SopHighlightSection() {
               return (
                 <motion.div
                   key={`${activeFilter}-${sop.id}`}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: -28, filter: 'blur(6px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{ duration: 0.55, delay: idx * 0.16, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div className="h-full bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 hover:border-blue-300 p-3.5 sm:p-5 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group">
                     <div>

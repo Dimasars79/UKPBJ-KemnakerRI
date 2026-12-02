@@ -16,9 +16,11 @@ import { HeroSection } from '@/components/home/HeroSection';
 import { SopHighlightSection } from '@/components/home/SopHighlightSection';
 import { BeritaSection } from '@/components/home/BeritaSection';
 import { FadeIn } from '@/components/animations/FadeIn';
+import { RollingOdometerNumber } from '@/components/animations/RollingOdometerNumber';
 import { useData } from '@/contexts/DataContext';
 
 import { parseAgendaDateObject, parseAgendaDate, isAgendaExpired } from '@/lib/agendaUtils';
+import { INAPROC_TOTAL_PAGU, INAPROC_TOTAL_PACKAGES } from '@/lib/inaprocData';
 
 export default function Home() {
   const { t, trans } = useLanguage();
@@ -67,8 +69,16 @@ export default function Home() {
         {/* 1. Full-Bleed Corporate Hero Section (PETRONAS/Pertamina Editorial Style) */}
         <HeroSection />
 
+        {/* Continuous Soft White-to-Blue-to-White Gradient Wrapper (#nilai-utama + #profil) */}
+        <div
+          className="relative"
+          style={{
+            background:
+              'linear-gradient(to bottom, #ffffff 0%, #dbeafe 20%, #93c5fd 52%, #bfdbfe 78%, #ffffff 100%)',
+          }}
+        >
         {/* 2. Core Governance Pillars (Clean Editorial Strip) */}
-        <section className="py-12 sm:py-16 lg:py-20 bg-white" id="nilai-utama">
+        <section className="py-12 sm:py-16 lg:py-20 bg-transparent" id="nilai-utama">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
               <FadeIn direction="up" className="max-w-2xl">
@@ -213,14 +223,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Continuous Seamless Gradient Wrapper: Putih -> Biru Kemnaker -> Biru Gelap (#profil + #ekosistem) */}
-        <div
-          className="relative"
-          style={{
-            background:
-              'linear-gradient(to bottom, #ffffff 0%, #eff6ff 18%, #bfdbfe 42%, #3b82f6 68%, #154692 86%, #0B2C5D 100%)',
-          }}
-        >
         {/* 3. Editorial Spotlight & Ekosistem Layanan */}
         <section className="py-16 sm:py-24 bg-transparent relative overflow-hidden" id="profil">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
@@ -315,28 +317,39 @@ export default function Home() {
             </div>
           </div>
         </section>
+        </div>
 
         {/* 2.4 Satu Portal, Beragam Layanan (INAPROC-Inspired Role Cards with Real Photos) */}
-        <section className="py-14 sm:py-20 bg-transparent overflow-x-hidden" id="ekosistem">
+        <section className="py-14 sm:py-20 bg-white overflow-x-hidden" id="ekosistem">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-            {/* Framed Header with Constant-Speed Running Blue Neon Border & Architectural '+' Corners */}
-            {/* Clean Borderless Header Blending Directly with Gradient */}
-            <FadeIn direction="up" className="mb-10 sm:mb-12 text-center">
-              <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3 text-transparent bg-clip-text animate-slow-text-shimmer drop-shadow-[0_2px_12px_rgba(11,44,93,0.28)]"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(110deg, #ffffff 0%, #e0f2fe 20%, #7dd3fc 25%, #e0f2fe 30%, #ffffff 50%, #e0f2fe 70%, #7dd3fc 75%, #e0f2fe 80%, #ffffff 100%)',
-                }}
-              >
-                {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
-              </h2>
-              <p className="text-slate-100/90 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-                {trans(
-                  'Setiap pemangku kepentingan memiliki kebutuhan informasi pengadaan yang berbeda. Jelajahi layanan UKPBJ Kemnaker sesuai peran Anda.',
-                  'Every stakeholder has distinct procurement information needs. Explore UKPBJ Kemnaker services tailored to your role.'
-                )}
-              </p>
+            {/* Framed Header with Running Blue-Cyan Neon Border */}
+            <FadeIn direction="up" className="mb-10 sm:mb-12">
+              <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/70 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">
+                {/* Running Neon Beam */}
+                <motion.div
+                  aria-hidden="true"
+                  className="absolute inset-[-150%] pointer-events-none"
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, transparent 0deg, transparent 210deg, #1D4ED8 265deg, #38BDF8 310deg, #60A5FA 342deg, transparent 360deg)',
+                  }}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                />
+
+                {/* Inner Clean White Surface */}
+                <div className="relative z-10 bg-white rounded-[14px] px-6 sm:px-10 py-6 sm:py-7 text-center">
+                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2.5 text-primary-navy">
+                    {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
+                  </h2>
+                  <p className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                    {trans(
+                      'Setiap pemangku kepentingan memiliki kebutuhan informasi pengadaan yang berbeda. Jelajahi layanan UKPBJ Kemnaker sesuai peran Anda.',
+                      'Every stakeholder has distinct procurement information needs. Explore UKPBJ Kemnaker services tailored to your role.'
+                    )}
+                  </p>
+                </div>
+              </div>
             </FadeIn>
 
             {/* 2x2 Role Cards Grid */}
@@ -392,9 +405,9 @@ export default function Home() {
                 >
                   <Link
                     href={role.href}
-                    className="group flex flex-col sm:flex-row items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-white/10 transition-colors duration-300 h-full"
+                    className="group flex flex-col sm:flex-row items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-slate-50 transition-colors duration-300 h-full"
                   >
-                  <div className="relative w-full sm:w-36 md:w-40 aspect-square rounded-2xl overflow-hidden shrink-0 bg-slate-900/20 shadow-lg border border-white/15">
+                  <div className="relative w-full sm:w-36 md:w-40 aspect-square rounded-2xl overflow-hidden shrink-0 bg-slate-100 shadow-md border border-slate-200/80">
                     <Image
                       src={role.image}
                       alt={role.title}
@@ -405,10 +418,10 @@ export default function Home() {
                     />
                   </div>
                   <div className="min-w-0 flex-1 text-center sm:text-left">
-                    <h3 className="text-base sm:text-lg font-extrabold text-white group-hover:text-[#BAE6FD] transition-colors mb-2">
+                    <h3 className="text-base sm:text-lg font-extrabold text-primary-navy group-hover:text-[#1D4ED8] transition-colors mb-2">
                       {role.title}
                     </h3>
-                    <p className="text-slate-100/90 text-xs sm:text-sm leading-relaxed">
+                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
                       {role.desc}
                     </p>
                   </div>
@@ -418,7 +431,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        </div>
 
         {/* 2.5 Full-Bleed Editorial Feature Banner (Pengganti Dashboard) */}
         <section
@@ -434,7 +446,7 @@ export default function Home() {
               unoptimized
               className="object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.06]"
             />
-            <div className="absolute inset-x-0 top-0 h-36 sm:h-44 bg-gradient-to-b from-[#0B2C5D] via-[#0B2C5D]/55 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B2C5D] to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B2C5D]/70 via-[#154692]/25 via-45% to-transparent" />
           </div>
 
@@ -516,6 +528,145 @@ export default function Home() {
                 </Link>
               </motion.div>
             </div>
+          </div>
+        </section>
+
+        {/* 2.6 Borderless / Cardless Editorial APBN Pagu & Realisasi Strip */}
+        <section
+          className="bg-gradient-to-b from-[#0B2C5D] to-[#061A38] text-white py-10 sm:py-12 border-t border-white/10"
+          id="pagu-apbn"
+        >
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <motion.div
+              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-7"
+            >
+              {/* Top Row: Big Editorial Budget Figure (Left) + 3 Divider-Separated KPIs (Right) */}
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+                <div>
+                  <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2">
+                    <TrendingUp className="w-3.5 h-3.5" />
+                    <span>{trans('Alokasi Pagu Induk APBN', 'Main APBN Budget Allocation')}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-300 mb-1">
+                    {trans('Nilai pagu belanja keseluruhan:', 'Total overall procurement budget:')}
+                  </p>
+                  <div className="text-2xl sm:text-4xl lg:text-[2.65rem] font-black tracking-tight text-white tabular-nums leading-none">
+                    <RollingOdometerNumber
+                      value={`Rp ${INAPROC_TOTAL_PAGU.toLocaleString('id-ID')}`}
+                      duration={1800}
+                      delay={150}
+                      replayOnScroll
+                    />
+                  </div>
+                </div>
+
+                {/* Borderless Metrics with Hairline Vertical Dividers */}
+                <div className="grid grid-cols-3 gap-4 sm:gap-8 lg:gap-10 pt-4 lg:pt-0 border-t lg:border-t-0 border-white/10 lg:divide-x lg:divide-white/15">
+                  <div className="lg:pl-8 first:lg:pl-0">
+                    <div className="text-[11px] sm:text-xs text-slate-300 mb-1">
+                      {trans('Jumlah Paket', 'Total Packages')}
+                    </div>
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-white tabular-nums">
+                      <RollingOdometerNumber
+                        value={INAPROC_TOTAL_PACKAGES.toLocaleString('id-ID')}
+                        duration={1400}
+                        delay={2100}
+                        replayOnScroll
+                      />
+                      <span className="text-xs sm:text-sm font-semibold text-[#38BDF8] ml-1.5">
+                        {trans('paket', 'pkgs')}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="lg:pl-8">
+                    <div className="text-[11px] sm:text-xs text-slate-300 mb-1">
+                      {trans('Capaian Pagu', 'Budget Realization')}
+                    </div>
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-[#38BDF8] tabular-nums">
+                      <RollingOdometerNumber
+                        value="48,00%"
+                        duration={1300}
+                        delay={3500}
+                        replayOnScroll
+                      />
+                    </div>
+                  </div>
+
+                  <div className="lg:pl-8">
+                    <div className="text-[11px] sm:text-xs text-slate-300 mb-1">
+                      {trans('Sisa Pagu', 'Remaining')}
+                    </div>
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-200 tabular-nums">
+                      <RollingOdometerNumber
+                        value="52,00%"
+                        duration={1300}
+                        delay={4800}
+                        replayOnScroll
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bottom Row: Slim Progress Line (No Card Box) */}
+              <div className="pt-5 border-t border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-2.5">
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+                    <span className="inline-flex items-center gap-2 font-semibold text-sky-200">
+                      <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#2563EB] to-[#38BDF8]" />
+                      {trans('Realisasi:', 'Realized:')} <strong className="text-white tabular-nums">48,00%</strong>
+                    </span>
+                    <span className="inline-flex items-center gap-2 font-semibold text-slate-300">
+                      <span className="w-2 h-2 rounded-full bg-slate-400/70" />
+                      {trans('Sisa Pagu:', 'Remaining:')} <strong className="text-slate-100 tabular-nums">52,00%</strong>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-300">
+                    <span>
+                      {trans('Target TW3:', 'Q3 Target:')}{' '}
+                      <strong className="text-sky-300 font-semibold tabular-nums">80,00%</strong>
+                    </span>
+                    <span>
+                      {trans('Deviasi:', 'Deviation:')}{' '}
+                      <strong className="text-slate-200 font-semibold tabular-nums">-32,00%</strong>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Formal Blue + Gray Capsule Track */}
+                <div className="relative h-2 w-full rounded-full bg-slate-500/45 overflow-hidden flex">
+                  <motion.div
+                    className="h-full rounded-l-full overflow-hidden"
+                    initial={{ width: '0%' }}
+                    whileInView={{ width: '48%' }}
+                    viewport={{ once: false, amount: 0.35 }}
+                    transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <motion.div
+                      className="h-full w-full"
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(90deg, #1D4ED8 0%, #38BDF8 25%, #1D4ED8 50%, #38BDF8 75%, #1D4ED8 100%)',
+                        backgroundSize: '200% 100%',
+                      }}
+                      animate={{ backgroundPosition: ['100% 0%', '0% 0%'] }}
+                      transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
+                    />
+                  </motion.div>
+                  {/* Target TW3 Marker (80%) */}
+                  <div
+                    className="absolute top-0 bottom-0 w-0.5 bg-white/85 shadow-[0_0_6px_rgba(255,255,255,0.8)]"
+                    style={{ left: '80%' }}
+                    title="Target TW3: 80,00%"
+                  />
+                </div>
+              </div>
+            </motion.div>
           </div>
         </section>
 
@@ -848,6 +999,7 @@ export default function Home() {
             )}
           </div>
         </section>
+
       </main>
 
       <Footer />
