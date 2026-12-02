@@ -40,15 +40,56 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-[100svh] bg-[#041424] text-white flex flex-col justify-end overflow-hidden pt-28 pb-12 sm:pb-14 lg:pb-16 select-none"
+      className="relative min-h-[85svh] sm:min-h-[100svh] bg-[#0B2C5D] text-white flex flex-col justify-end overflow-hidden pt-24 sm:pt-28 pb-10 sm:pb-14 lg:pb-16 select-none"
       aria-label="Hero Section UKPBJ Pengadaan Barang dan Jasa"
     >
-      {/* 1. Full-Bleed Clean Gedung Kemnaker RI Background + Cinematic Zoom-Out + Bottom-Up Scrim */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
+      {/* 1A. Mobile Proportional Full-Building Background (< 640px) */}
+      <div className="sm:hidden absolute inset-0 z-0 pointer-events-none bg-gradient-to-b from-[#155299] via-[#0E3970] to-[#0B2C5D]">
+        {/* Ambient blurred color backdrop matching the building & sky */}
+        <Image
+          src="/gedung-kemnaker.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          unoptimized
+          className="object-cover object-center blur-2xl scale-110 opacity-40"
+        />
+        {/* Full proportional uncropped building photo */}
+        <motion.div
+          initial={{ scale: 1.05, opacity: 0.75 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full pt-16"
+          style={{
+            WebkitMaskImage:
+              'linear-gradient(to bottom, transparent 0%, black 12%, black 80%, transparent 100%)',
+            maskImage:
+              'linear-gradient(to bottom, transparent 0%, black 12%, black 80%, transparent 100%)',
+          }}
+        >
+          <Image
+            src="/gedung-kemnaker.jpg"
+            alt="Gedung Kementerian Ketenagakerjaan Republik Indonesia"
+            width={1920}
+            height={1080}
+            priority
+            sizes="100vw"
+            unoptimized
+            className="w-full h-auto object-contain"
+          />
+        </motion.div>
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0C2D57]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B2C5D] via-[#0B2C5D]/70 via-40% to-transparent" />
+      </div>
+
+      {/* 1B. Desktop/Tablet Full-Bleed Gedung Kemnaker RI Background + Cinematic Zoom-Out */}
+      <div className="hidden sm:block absolute inset-0 z-0 pointer-events-none">
         <motion.div
           initial={{ scale: 1.09, opacity: 0.75 }}
           animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
           <Image
@@ -72,7 +113,7 @@ export function HeroSection() {
               <motion.span
                 initial={{ opacity: 0, y: 22, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.0, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-medium text-white"
               >
                 PORTAL
@@ -83,7 +124,7 @@ export function HeroSection() {
               <motion.span
                 initial={{ opacity: 0, y: 26, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 1.05, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-3xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-black text-[#38BDF8]"
               >
                 UKPBJ KEMNAKER
@@ -95,7 +136,7 @@ export function HeroSection() {
             <motion.p
               initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1.0, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-6 font-normal"
             >
               {trans(
@@ -109,7 +150,7 @@ export function HeroSection() {
             <motion.div
               initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.95, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
             >
               <button
                 type="button"
