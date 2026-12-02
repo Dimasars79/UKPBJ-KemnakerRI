@@ -387,22 +387,22 @@ export default function Home() {
         </div>
 
         {/* 2.5 Full-Bleed Editorial Feature Banner (Pengganti Dashboard) */}
-        <section className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[560px] bg-[#041424] text-white flex items-center overflow-hidden" id="kinerja">
-          <div className="absolute inset-0 z-0 pointer-events-none">
-            <Image
-              src="/lapangan-pengadaan.jpg"
-              alt="Tim Pengawasan Lapangan UKPBJ Kementerian Ketenagakerjaan RI"
-              fill
-              sizes="100vw"
-              unoptimized
-              className="object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#041424]/95 via-[#041424]/75 to-[#041424]/25" />
-            <div className="absolute inset-x-0 top-0 h-36 sm:h-48 bg-gradient-to-b from-[#041424] via-[#041424]/55 to-transparent" />
-          </div>
+        <section className="py-12 sm:py-16 lg:py-20 bg-[#041424] text-white" id="kinerja">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div className="relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px] rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex items-center bg-[#041424]">
+              <div className="absolute inset-0 z-0 pointer-events-none">
+                <Image
+                  src="/lapangan-pengadaan.jpg"
+                  alt="Tim Pengawasan Lapangan UKPBJ Kementerian Ketenagakerjaan RI"
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  unoptimized
+                  className="object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#041424]/95 via-[#041424]/75 to-[#041424]/25" />
+              </div>
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10 py-14 sm:py-20">
-            <div className="max-w-xl">
+              <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-2xl">
               <motion.h2
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -479,6 +479,7 @@ export default function Home() {
                 </Link>
               </motion.div>
             </div>
+          </div>
           </div>
         </section>
 
