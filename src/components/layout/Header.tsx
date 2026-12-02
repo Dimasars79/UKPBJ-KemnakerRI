@@ -358,8 +358,8 @@ export function Header() {
               }`}
             >
               <span
-                className={`hidden xl:inline-block text-[11px] font-medium tracking-wider mr-2 truncate ${
-                  isTransparentNav ? 'text-white/80' : 'text-slate-500'
+                className={`hidden xl:inline-block text-[11px] font-medium tracking-wider mr-2 truncate transition-colors ${
+                  isTransparentNav ? 'text-white/80' : 'text-[#0B2C5D]'
                 }`}
               >
                 {t('nav.gov_title')}
@@ -394,21 +394,38 @@ export function Header() {
                         onClick={() => toggleLanguage('id')}
                         className={`w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center justify-between transition-colors ${language === 'id' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-white/10 text-slate-200'}`}
                       >
-                        <span className="flex items-center space-x-2">
-                          <span className="text-base">🇮🇩</span>
+                        <span className="flex items-center space-x-2.5">
+                          <svg
+                            viewBox="0 0 24 16"
+                            aria-hidden="true"
+                            className="w-5 h-3.5 rounded-[3px] shrink-0 shadow-xs ring-1 ring-white/25"
+                          >
+                            <rect width="24" height="8" fill="#DC2626" />
+                            <rect y="8" width="24" height="8" fill="#FFFFFF" />
+                          </svg>
                           <span>Indonesia</span>
                         </span>
-                        {language === 'id' && <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />}
+                        {language === 'id' && <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />}
                       </button>
                       <button 
                         onClick={() => toggleLanguage('en')}
                         className={`w-full text-left px-3 py-2.5 rounded-lg text-sm flex items-center justify-between transition-colors ${language === 'en' ? 'bg-blue-600 text-white font-bold' : 'hover:bg-white/10 text-slate-200'}`}
                       >
-                        <span className="flex items-center space-x-2">
-                          <span className="text-base">🇬🇧</span>
+                        <span className="flex items-center space-x-2.5">
+                          <svg
+                            viewBox="0 0 60 40"
+                            aria-hidden="true"
+                            className="w-5 h-3.5 rounded-[3px] shrink-0 shadow-xs ring-1 ring-white/25"
+                          >
+                            <rect width="60" height="40" fill="#012169" />
+                            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" strokeWidth="8" />
+                            <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" strokeWidth="4" />
+                            <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" strokeWidth="12" />
+                            <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" strokeWidth="7" />
+                          </svg>
                           <span>English</span>
                         </span>
-                        {language === 'en' && <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />}
+                        {language === 'en' && <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />}
                       </button>
                     </div>
                   </motion.div>
@@ -916,15 +933,15 @@ export function Header() {
                             onClick={() => setIsAccordionOpen(!isAccordionOpen)}
                             className={`w-full py-3 px-2 flex items-center justify-between transition-colors group ${
                               isCurrentActive
-                                ? 'text-primary-navy font-bold'
-                                : 'text-slate-700 font-semibold hover:text-primary-blue'
+                                ? 'text-[#0B2C5D] font-bold'
+                                : 'text-slate-700 font-semibold hover:text-[#1D4ED8]'
                             }`}
                           >
                             <div className="flex items-center gap-3">
                               <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${
                                 isCurrentActive
-                                  ? 'bg-primary-navy text-accent-gold shadow-xs'
-                                  : 'bg-slate-100 text-slate-600 group-hover:bg-primary-navy/10 group-hover:text-primary-navy'
+                                  ? 'bg-gradient-to-br from-[#0B2C5D] to-[#1D4ED8] text-white shadow-sm shadow-blue-900/20'
+                                  : 'bg-slate-100 text-[#0B2C5D]/75 group-hover:bg-blue-50 group-hover:text-[#1D4ED8]'
                               }`}>
                                 {item.icon}
                               </div>
@@ -932,8 +949,8 @@ export function Header() {
                             </div>
                             <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200 ${
                               isAccordionOpen
-                                ? 'bg-primary-navy text-white rotate-90'
-                                : 'bg-primary-navy/10 text-primary-navy'
+                                ? 'bg-[#1D4ED8] text-white rotate-90 shadow-xs'
+                                : 'bg-blue-50 text-[#0B2C5D] group-hover:bg-[#1D4ED8] group-hover:text-white'
                             }`}>
                               <ChevronRight className="w-4 h-4" />
                             </div>
@@ -979,15 +996,15 @@ export function Header() {
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`py-3 px-2 flex items-center justify-between transition-colors group ${
                           pathname === item.href
-                            ? 'text-primary-navy font-bold'
-                            : 'text-slate-700 font-semibold hover:text-primary-blue'
+                            ? 'text-[#0B2C5D] font-bold'
+                            : 'text-slate-700 font-semibold hover:text-[#1D4ED8]'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${
                             pathname === item.href
-                              ? 'bg-primary-navy text-accent-gold shadow-xs'
-                              : 'bg-slate-100 text-slate-600 group-hover:bg-primary-navy/10 group-hover:text-primary-navy'
+                              ? 'bg-gradient-to-br from-[#0B2C5D] to-[#1D4ED8] text-white shadow-sm shadow-blue-900/20'
+                              : 'bg-slate-100 text-[#0B2C5D]/75 group-hover:bg-blue-50 group-hover:text-[#1D4ED8]'
                           }`}>
                             {item.icon}
                           </div>
@@ -995,8 +1012,8 @@ export function Header() {
                         </div>
                         <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all ${
                           pathname === item.href
-                            ? 'bg-primary-navy text-white shadow-xs'
-                            : 'bg-primary-navy/10 text-primary-navy group-hover:bg-primary-navy group-hover:text-white'
+                            ? 'bg-[#1D4ED8] text-white shadow-xs'
+                            : 'bg-blue-50 text-[#0B2C5D] group-hover:bg-[#1D4ED8] group-hover:text-white'
                         }`}>
                           <ChevronRight className="w-4 h-4" />
                         </div>

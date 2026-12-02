@@ -320,8 +320,27 @@ export default function Home() {
         </div>
 
         {/* 2.4 Satu Portal, Beragam Layanan (INAPROC-Inspired Role Cards with Real Photos) */}
-        <section className="py-14 sm:py-20 bg-white overflow-x-hidden" id="ekosistem">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+        <section className="relative py-14 sm:py-20 bg-white overflow-x-hidden" id="ekosistem">
+          {/* Full-Section Subtle Dot Matrix + Soft Blue Tint */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none select-none bg-gradient-to-b from-white via-[#EFF6FF]/75 to-white"
+          >
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage:
+                  'radial-gradient(rgba(29, 78, 216, 0.14) 1.2px, transparent 1.2px)',
+                backgroundSize: '24px 24px',
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
+                maskImage:
+                  'linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%)',
+              }}
+            />
+          </div>
+
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
             {/* Framed Header with Running Blue-Cyan Neon Border */}
             <FadeIn direction="up" className="mb-10 sm:mb-12">
               <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/75 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">

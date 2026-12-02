@@ -127,13 +127,13 @@ export const FloatingContact = () => {
 
         {/* Floating Action Button (with Headset Icon & Expand on Hover) */}
         <div 
-          className="p-1 sm:p-1.5 rounded-full border-[1.5px] sm:border-2 border-dashed border-accent-gold cursor-pointer transition-all duration-300 hover:border-solid hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]"
+          className="p-1 sm:p-1.5 rounded-full border-[1.5px] sm:border-2 border-dashed border-[#38BDF8] cursor-pointer transition-all duration-300 hover:border-solid hover:shadow-[0_0_20px_rgba(56,189,248,0.45)]"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onClick={toggleMenu}
         >
           <motion.div 
-            className="bg-primary-navy text-white rounded-full flex items-center justify-center shadow-lg overflow-hidden h-10 sm:h-14"
+            className="bg-gradient-to-br from-[#0B2C5D] to-[#1D4ED8] text-white rounded-full flex items-center justify-center shadow-lg shadow-blue-950/30 overflow-hidden h-10 sm:h-14"
             animate={{ 
               width: isHovered || isOpen 
                 ? (isMobile ? "128px" : "160px") 

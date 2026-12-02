@@ -1,13 +1,16 @@
 "use client"
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
   Download,
   Building2,
   ListChecks,
-  FileCheck2
+  FileCheck2,
+  ChevronLeft,
+  ChevronRight,
+  Pin
 } from 'lucide-react';
 import { useData, SopItem } from '@/contexts/DataContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -51,6 +54,37 @@ export function SopHighlightSection() {
   const { sopList } = useData();
   const { trans } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<string>('all');
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollSlider = (direction: 'left' | 'right') => {
+    if (!sliderRef.current) return;
+    const container = sliderRef.current;
+    const step = Math.max(260, Math.round(container.clientWidth * 0.52));
+    container.scrollBy({
+      left: direction === 'left' ? -step : step,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleSliderScroll = () => {
+    if (!sliderRef.current) return;
+    const container = sliderRef.current;
+    const step = Math.max(220, Math.round(container.clientWidth * 0.5));
+    const idx = Math.round(container.scrollLeft / step);
+    setActiveSlide(idx);
+  };
+
+  const scrollToSlide = (idx: number) => {
+    if (!sliderRef.current) return;
+    const container = sliderRef.current;
+    const step = Math.max(220, Math.round(container.clientWidth * 0.5));
+    container.scrollTo({
+      left: idx * step,
+      behavior: 'smooth',
+    });
+    setActiveSlide(idx);
+  };
 
   const activeSops = useMemo(() => {
     const synced = sopList.filter((s) => s.syncFrontend !== false);
@@ -129,7 +163,7 @@ export function SopHighlightSection() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
-          <FadeIn direction="left" className="max-w-2xl">
+          <FadeIn direction="up" className="max-w-2xl">
             <div className="flex items-center gap-3 sm:gap-4">
               {/* Custom SOP Emblem Logo (60% opacity) */}
               <div
@@ -173,129 +207,163 @@ export function SopHighlightSection() {
             </div>
           </FadeIn>
 
-          <FadeIn direction="right" className="shrink-0">
+          <FadeIn direction="up" delay={0.08} className="shrink-0">
             <Link
               href="/informasi/sop"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-navy hover:bg-primary-blue text-white text-xs sm:text-sm font-bold shadow-sm hover:shadow-md transition-all duration-200 group"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#0B2C5D] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors group"
             >
-              <span>{trans('Lihat Semua SOP', 'View All SOPs')}</span>
-              <ArrowRight className="w-4 h-4 text-accent-gold group-hover:translate-x-1 transition-transform" />
+              <span className="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center">
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+              </span>
+              <span>{trans('Lihat Semua', 'View all')}</span>
             </Link>
           </FadeIn>
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Pills (Staggered Drop-Down Scroll Reveal) */}
         {availableCategories.length > 0 && (
-          <FadeIn direction="up" delay={0.05} className="flex flex-wrap items-center gap-2 mb-6 sm:mb-8">
-            <button
+          <div className="flex flex-wrap items-center gap-2 mb-6 sm:mb-8">
+            <motion.button
               type="button"
               onClick={() => setActiveFilter('all')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+              initial={{ opacity: 0, y: -26, filter: 'blur(4px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: 0, type: 'spring', stiffness: 260, damping: 20 }}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                 activeFilter === 'all'
                   ? 'bg-primary-navy text-white border-primary-navy shadow-xs'
                   : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-primary-navy'
               }`}
             >
               {trans('Semua Kategori', 'All Categories')}
-            </button>
-            {availableCategories.map((cat) => {
+            </motion.button>
+            {availableCategories.map((cat, idx) => {
               const info = CATEGORY_LABELS[cat];
               return (
-                <button
+                <motion.button
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+                  initial={{ opacity: 0, y: -26, filter: 'blur(4px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: false, amount: 0.25 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: (idx + 1) * 0.08,
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 20,
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                     activeFilter === cat
                       ? 'bg-primary-navy text-white border-primary-navy shadow-xs'
                       : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300 hover:text-primary-navy'
                   }`}
                 >
                   {info ? trans(info.id, info.en) : cat}
-                </button>
+                </motion.button>
               );
             })}
-          </FadeIn>
+          </div>
         )}
 
-        {/* SOP Cards Grid */}
+        {/* SOP Featured Left Card + Right 2-Card Slider (PETRONAS Editorial Style) */}
         {activeSops.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
             {trans('Belum ada dokumen SOP yang tersedia untuk kategori ini.', 'No SOP documents available for this category.')}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-            {activeSops.map((sop, idx) => {
-              const catInfo = sop.kategori ? CATEGORY_LABELS[sop.kategori] : null;
-              const hasDownload = Boolean(sop.fileData || (sop.downloadUrl && sop.downloadUrl !== '#'));
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* LEFT: 1 Tall Featured SOP Card */}
+            {(() => {
+              const featured = activeSops[0];
+              const catInfo = featured.kategori ? CATEGORY_LABELS[featured.kategori] : null;
+              const hasDownload = Boolean(featured.fileData || (featured.downloadUrl && featured.downloadUrl !== '#'));
 
               return (
                 <motion.div
-                  key={`${activeFilter}-${sop.id}`}
+                  key={`${activeFilter}-featured-${featured.id}`}
                   initial={{ opacity: 0, y: -28, filter: 'blur(6px)' }}
                   whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: idx * 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.55, delay: 0, ease: [0.22, 1, 0.36, 1] }}
+                  className={activeSops.length > 1 ? 'lg:col-span-5' : 'lg:col-span-12'}
                 >
-                  <div className="h-full bg-white rounded-xl sm:rounded-2xl border border-slate-200/90 hover:border-blue-300 p-3.5 sm:p-5 shadow-xs hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between group">
-                    <div>
-                      {/* Top Badge Row */}
-                      <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 text-slate-800 font-mono text-[10px] sm:text-[11px] font-bold border border-slate-200">
-                          <FileCheck2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-primary-blue" />
-                          {sop.kode}
-                        </span>
-                        <div className="flex items-center gap-1 sm:gap-1.5">
-                          {catInfo && (
-                            <span className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold border ${catInfo.badgeClass}`}>
-                              {trans(catInfo.id, catInfo.en)}
-                            </span>
-                          )}
-                          <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-slate-50 text-slate-500 border border-slate-200 text-[9px] sm:text-[10px] font-semibold">
-                            {sop.revisi}
-                          </span>
-                        </div>
-                      </div>
+                  <div className="relative h-full min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2C5D] via-[#123D7A] to-[#1D4ED8] text-white shadow-xl border border-blue-300/20 flex flex-col justify-between group">
+                    {/* Subtle Architectural Grid + Watermark Icon */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-[0.12] pointer-events-none"
+                      style={{
+                        backgroundImage:
+                          'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)',
+                        backgroundSize: '20px 20px',
+                      }}
+                    />
+                    <FileCheck2
+                      aria-hidden="true"
+                      className="absolute -right-8 top-12 w-56 h-56 text-white/[0.06] pointer-events-none rotate-[-12deg]"
+                    />
 
-                      {/* Title & Description */}
-                      <h3 className="font-extrabold text-slate-900 text-[13px] sm:text-base leading-snug mb-1.5 sm:mb-2 group-hover:text-primary-blue transition-colors line-clamp-2">
-                        {sop.judul}
-                      </h3>
-                      <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed line-clamp-2 mb-3 sm:mb-4">
-                        {sop.deskripsi || trans('Pedoman standar operasional pelaksanaan pengadaan barang dan jasa pemerintah di lingkungan Kemnaker RI.', 'Standard operating procedure for procurement at the Ministry of Manpower.')}
-                      </p>
+                    {/* Top Bar: Corner "SOP Utama" Badge (Left) + Floating "Lihat Alur" Pill (Right) */}
+                    <div className="relative z-10 flex items-start justify-between pr-4 pt-0">
+                      <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-br-2xl bg-[#061A38]/90 backdrop-blur-sm text-white text-xs font-bold tracking-wide shadow-sm">
+                        <Pin className="w-3.5 h-3.5 text-[#38BDF8]" />
+                        <span>{trans('SOP Utama', 'Featured')}</span>
+                      </span>
+
+                      <Link
+                        href="/informasi/sop"
+                        className="mt-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#38BDF8] hover:text-[#0B2C5D] text-white text-xs font-bold shadow-md transition-all"
+                      >
+                        <span className="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center">
+                          <ArrowRight className="w-3 h-3" />
+                        </span>
+                        <span>{trans('Lihat Alur', 'Read more')}</span>
+                      </Link>
                     </div>
 
-                    <div>
-                      {/* Meta Info */}
-                      <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-slate-500 pt-2.5 sm:pt-3 border-t border-slate-100 mb-2.5 sm:mb-3">
-                        <span className="inline-flex items-center gap-1 truncate max-w-[60%]">
-                          <Building2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-slate-400 shrink-0" />
-                          <span className="truncate font-medium">{sop.unit}</span>
+                    {/* Center Code Pill */}
+                    <div className="relative z-10 px-6 py-4">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-sky-100 font-mono text-xs font-bold">
+                        <FileCheck2 className="w-3.5 h-3.5 text-[#38BDF8]" />
+                        {featured.kode}
+                      </span>
+                    </div>
+
+                    {/* Bottom Editorial Content */}
+                    <div className="relative z-10 p-6 pt-8 bg-gradient-to-t from-[#05142B]/95 via-[#071D3D]/70 to-transparent">
+                      <div className="flex items-center justify-between text-xs text-sky-200/90 mb-2">
+                        <span className="font-semibold">
+                          {catInfo ? trans(catInfo.id, catInfo.en) : trans('Standar Operasional', 'Standard Procedure')}
                         </span>
-                        <span className="inline-flex items-center gap-1 font-bold text-primary-navy shrink-0">
-                          <ListChecks className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600" />
-                          <span>{sop.tahapanCount} {trans('Tahapan', 'Steps')}</span>
+                        <span className="font-medium text-slate-200">
+                          {featured.tahapanCount} {trans('Tahapan', 'Steps')} · {featured.revisi}
                         </span>
                       </div>
 
-                      {/* Actions */}
-                      <div className="flex items-center gap-1.5 sm:gap-2">
-                        <Link
-                          href="/informasi/sop"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl bg-slate-100 hover:bg-primary-navy text-slate-800 hover:text-white text-[11px] sm:text-xs font-bold transition-colors"
-                        >
-                          <span>{trans('Lihat Alur SOP', 'View Workflow')}</span>
-                          <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                        </Link>
+                      <h3 className="font-extrabold text-white text-lg sm:text-xl leading-snug mb-2 line-clamp-2 group-hover:text-[#BAE6FD] transition-colors">
+                        {featured.judul}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-slate-200/85 leading-relaxed line-clamp-2 mb-3">
+                        {featured.deskripsi || trans('Pedoman standar operasional pelaksanaan pengadaan barang dan jasa pemerintah di lingkungan Kemnaker RI.', 'Standard operating procedure for procurement at the Ministry of Manpower.')}
+                      </p>
+
+                      <div className="flex items-center justify-between pt-2.5 border-t border-white/15 text-[11px] text-slate-300">
+                        <span className="inline-flex items-center gap-1.5 truncate max-w-[70%]">
+                          <Building2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                          <span className="truncate">{featured.unit}</span>
+                        </span>
                         {hasDownload && (
                           <button
                             type="button"
-                            onClick={() => handleDownload(sop)}
-                            title={trans('Unduh Dokumen SOP', 'Download SOP Document')}
-                            className="inline-flex items-center justify-center p-1.5 sm:p-2 rounded-lg sm:rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white border border-blue-200 hover:border-blue-600 transition-colors cursor-pointer"
+                            onClick={() => handleDownload(featured)}
+                            className="inline-flex items-center gap-1 text-sky-300 hover:text-white font-bold transition-colors cursor-pointer"
                           >
-                            <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                            <Download className="w-3.5 h-3.5" />
+                            <span>{trans('Unduh', 'Download')}</span>
                           </button>
                         )}
                       </div>
@@ -303,7 +371,135 @@ export function SopHighlightSection() {
                   </div>
                 </motion.div>
               );
-            })}
+            })()}
+
+            {/* RIGHT: 2-Up Slidable Compact Cards + Bottom Controls */}
+            {activeSops.length > 1 && (
+              <div className="lg:col-span-7 flex flex-col justify-between min-w-0">
+                {/* Horizontal Slidable Track */}
+                <div
+                  ref={sliderRef}
+                  onScroll={handleSliderScroll}
+                  className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                  {activeSops.slice(1).map((sop, idx) => {
+                    const catInfo = sop.kategori ? CATEGORY_LABELS[sop.kategori] : null;
+                    const hasDownload = Boolean(sop.fileData || (sop.downloadUrl && sop.downloadUrl !== '#'));
+
+                    return (
+                      <motion.div
+                        key={`${activeFilter}-${sop.id}`}
+                        initial={{ opacity: 0, y: -24, filter: 'blur(6px)' }}
+                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        viewport={{ once: false, amount: 0.15 }}
+                        transition={{ duration: 0.5, delay: (idx + 1) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                        className="w-[82%] sm:w-[calc(50%-8px)] shrink-0 snap-start group"
+                      >
+                        <div className="h-full bg-white rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-xs hover:shadow-md overflow-hidden flex flex-col transition-all duration-300">
+                          {/* Top Visual Blue Panel */}
+                          <div className="relative h-44 sm:h-48 bg-gradient-to-br from-[#0E366D] via-[#154A96] to-[#2563EB] p-4 flex flex-col justify-between">
+                            <FileCheck2
+                              aria-hidden="true"
+                              className="absolute -left-4 -bottom-4 w-32 h-32 text-white/[0.08] pointer-events-none"
+                            />
+
+                            {/* Top-Right Floating Pill */}
+                            <div className="relative z-10 flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-sm text-white font-mono text-[10px] font-bold border border-white/20">
+                                {sop.kode}
+                              </span>
+                              <Link
+                                href="/informasi/sop"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#38BDF8] hover:text-[#0B2C5D] text-white text-[11px] font-bold shadow-sm transition-all"
+                              >
+                                <span className="w-4 h-4 rounded-full border border-white/40 flex items-center justify-center">
+                                  <ArrowRight className="w-2.5 h-2.5" />
+                                </span>
+                                <span>{trans('Lihat Alur', 'Read more')}</span>
+                              </Link>
+                            </div>
+
+                            {/* Bottom Inside Visual Box: Unit & Download */}
+                            <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] text-sky-100/90 pt-2">
+                              <span className="inline-flex items-center gap-1 truncate max-w-[75%]">
+                                <Building2 className="w-3 h-3 text-[#38BDF8] shrink-0" />
+                                <span className="truncate font-medium">{sop.unit}</span>
+                              </span>
+                              {hasDownload && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleDownload(sop)}
+                                  title={trans('Unduh Dokumen SOP', 'Download SOP Document')}
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/15 hover:bg-white text-white hover:text-[#0B2C5D] transition-colors cursor-pointer shrink-0"
+                                >
+                                  <Download className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Card Body Text (Inside White Card) */}
+                          <div className="p-4 flex-1 flex flex-col justify-between bg-white">
+                            <div>
+                              <div className="flex items-center justify-between text-[11px] sm:text-xs mb-1.5">
+                                <span className="font-semibold text-[#1D4ED8]">
+                                  {catInfo ? trans(catInfo.id, catInfo.en) : 'SOP'}
+                                </span>
+                                <span className="text-slate-500 font-medium inline-flex items-center gap-1">
+                                  <ListChecks className="w-3 h-3 text-emerald-600" />
+                                  {sop.tahapanCount} {trans('Tahapan', 'Steps')}
+                                </span>
+                              </div>
+                              <h3 className="font-extrabold text-[#0B2C5D] text-sm sm:text-base leading-snug line-clamp-2 group-hover:text-[#1D4ED8] transition-colors">
+                                {sop.judul}
+                              </h3>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Bottom Controls Bar: Arrows + Dots (Centered) */}
+                <div className="flex items-center justify-center gap-3 pt-5 mt-2">
+                    <button
+                      type="button"
+                      onClick={() => scrollSlider('left')}
+                      aria-label={trans('Geser ke kiri', 'Slide left')}
+                      className="w-10 h-10 rounded-full bg-[#1D4ED8] hover:bg-[#0B2C5D] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+
+                    {/* Dots Indicator */}
+                    <div className="hidden sm:flex items-center gap-1.5 px-1">
+                      {activeSops.slice(1).map((item, dotIdx) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => scrollToSlide(dotIdx)}
+                          aria-label={`Slide ${dotIdx + 1}`}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                            activeSlide === dotIdx
+                              ? 'w-6 bg-[#1D4ED8]'
+                              : 'w-2 bg-slate-300 hover:bg-blue-300'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => scrollSlider('right')}
+                      aria-label={trans('Geser ke kanan', 'Slide right')}
+                      className="w-10 h-10 rounded-full bg-[#1D4ED8] hover:bg-[#0B2C5D] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
