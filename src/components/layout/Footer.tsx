@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, MapPin, Gavel, Globe, Newspaper, Award, ShieldAlert } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 export function Footer() {
@@ -69,62 +69,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Horizontal Compact Middle Row: Layanan (Icon-Only) + Tautan Terkait */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-6">
-          {/* Layanan (Icon Only) */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-slate-400">
-              {t('footer.services')}
-            </h3>
-            <div className="flex items-center gap-2.5">
-              <Link
-                href="/monitoring"
-                title="Tender & Seleksi"
-                aria-label="Tender & Seleksi"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 text-white hover:text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 flex items-center justify-center transition-all duration-200"
-              >
-                <Gavel className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/layanan"
-                title="LPSE Kemnaker"
-                aria-label="LPSE Kemnaker"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 text-white hover:text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 flex items-center justify-center transition-all duration-200"
-              >
-                <Globe className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/berita"
-                title="Layanan Berita PBJ"
-                aria-label="Layanan Berita PBJ"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 text-white hover:text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 flex items-center justify-center transition-all duration-200"
-              >
-                <Newspaper className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/informasi/sertifikat-pbj"
-                title="Sertifikasi & Bimtek"
-                aria-label="Sertifikasi & Bimtek"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 text-white hover:text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 flex items-center justify-center transition-all duration-200"
-              >
-                <Award className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/layanan"
-                title="Layanan Pengaduan"
-                aria-label="Layanan Pengaduan"
-                className="w-9 h-9 rounded-full bg-white/5 border border-white/15 text-white hover:text-[#38BDF8] hover:border-[#38BDF8] hover:bg-[#38BDF8]/15 flex items-center justify-center transition-all duration-200"
-              >
-                <ShieldAlert className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
+        {/* Horizontal Compact Middle Row: Tautan Terkait */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-6 pb-6">
           {/* Tautan Terkait (Compact Brand Logos Row) */}
-          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
-            <h3 className="font-bold text-xs uppercase tracking-wider text-slate-400">
-              {t('footer.links')}
-            </h3>
+          <div className="flex items-center justify-center">
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
               <a
                 href="https://kemnaker.go.id"

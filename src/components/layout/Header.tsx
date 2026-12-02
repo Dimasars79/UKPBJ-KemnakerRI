@@ -329,7 +329,7 @@ export function Header() {
           shouldShowNav ? 'translate-y-0' : '-translate-y-full'
         } ${
           isTransparentNav
-            ? 'bg-gradient-to-b from-black/70 via-black/35 to-transparent'
+            ? 'bg-gradient-to-b from-[#1E56A0]/35 via-[#1E56A0]/10 to-transparent'
             : isScrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_8px_30px_rgba(4,20,36,0.08)]'
             : 'bg-white/95 backdrop-blur-md border-b border-slate-200/80'

@@ -32,18 +32,18 @@ export function FadeIn({
   }
 
   const directions = {
-    up: { y: 12, x: 0 },
-    down: { y: -12, x: 0 },
-    left: { x: 12, y: 0 },
-    right: { x: -12, y: 0 },
+    up: { y: 20, x: 0 },
+    down: { y: -20, x: 0 },
+    left: { x: 24, y: 0 },
+    right: { x: -24, y: 0 },
     none: { x: 0, y: 0 },
   };
 
   return (
     <motion.div
-      initial={{ opacity: 0, ...directions[direction] }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.35, margin: "0px 0px -80px 0px" }}
+      initial={{ opacity: 0, filter: 'blur(8px)', ...directions[direction] }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{
         duration: 0.6,
         delay,

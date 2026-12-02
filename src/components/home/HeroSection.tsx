@@ -43,30 +43,36 @@ export function HeroSection() {
       className="relative min-h-[100svh] bg-[#041424] text-white flex flex-col justify-end overflow-hidden pt-28 pb-12 sm:pb-14 lg:pb-16 select-none"
       aria-label="Hero Section UKPBJ Pengadaan Barang dan Jasa"
     >
-      {/* 1. Full-Bleed Clean Gedung Kemnaker RI Background + Bottom-Up Scrim */}
+      {/* 1. Full-Bleed Clean Gedung Kemnaker RI Background + Cinematic Zoom-Out + Bottom-Up Scrim */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <Image
-          src="/gedung-kemnaker.jpg"
-          alt="Gedung Kementerian Ketenagakerjaan Republik Indonesia"
-          fill
-          priority
-          sizes="100vw"
-          unoptimized
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#041424]/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/95 via-[#041424]/55 via-35% to-transparent" />
+        <motion.div
+          initial={{ scale: 1.09, opacity: 0.75 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0"
+        >
+          <Image
+            src="/gedung-kemnaker.jpg"
+            alt="Gedung Kementerian Ketenagakerjaan Republik Indonesia"
+            fill
+            priority
+            sizes="100vw"
+            unoptimized
+            className="object-cover object-center"
+          />
+        </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#153E75]/75 via-[#153E75]/25 via-30% to-transparent" />
       </div>
 
-      {/* 2. Bottom-Centered Editorial Content (Sequential Scroll Fade Out/In) */}
+      {/* 2. Bottom-Centered Editorial Content (Staggered Slide-Blur + Scroll Fade Out/In) */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-5xl text-center">
         <div className="max-w-3xl mx-auto flex flex-col items-center">
           <h1 className="tracking-tight leading-[1.04] mb-4">
             <motion.span style={{ opacity: portalOpacity, y: portalY }} className="block">
               <motion.span
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
+                initial={{ opacity: 0, y: 22, filter: 'blur(10px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-medium text-white"
               >
                 PORTAL
@@ -75,9 +81,9 @@ export function HeroSection() {
 
             <motion.span style={{ opacity: brandOpacity, y: brandY }} className="block mt-1">
               <motion.span
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08 }}
+                initial={{ opacity: 0, y: 26, filter: 'blur(10px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.7, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-3xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-black text-[#38BDF8]"
               >
                 UKPBJ KEMNAKER
@@ -87,9 +93,9 @@ export function HeroSection() {
 
           <motion.div style={{ opacity: subOpacity, y: subY }}>
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14 }}
+              initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.65, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
               className="text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-6 font-normal"
             >
               {trans(
@@ -101,9 +107,9 @@ export function HeroSection() {
 
           <motion.div style={{ opacity: btnOpacity, y: btnY }}>
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.2 }}
+              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.6, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
               <button
                 type="button"

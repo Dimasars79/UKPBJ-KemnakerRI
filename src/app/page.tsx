@@ -24,6 +24,7 @@ export default function Home() {
   const { t, trans } = useLanguage();
   const { agendaList } = useData();
   const [isCtaHovered, setIsCtaHovered] = React.useState(false);
+  const [isProfileLinkHovered, setIsProfileLinkHovered] = React.useState(false);
 
   // Dynamically sort and find the closest upcoming agenda (Jadwal Terdekat)
   const sortedUpcomingAgendas = React.useMemo(() => {
@@ -71,9 +72,6 @@ export default function Home() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
               <FadeIn direction="up" className="max-w-2xl">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#00857F] mb-2">
-                  {trans('Nilai Utama UKPBJ', 'UKPBJ Core Values')}
-                </span>
                 <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-primary-navy tracking-tight leading-tight">
                   {trans('Tata Kelola Pengadaan Berstandar Nasional', 'National-Standard Procurement Governance')}
                 </h2>
@@ -81,10 +79,38 @@ export default function Home() {
               <FadeIn direction="up" delay={0.1}>
                 <Link
                   href="/tentang"
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary-navy hover:text-[#00857F] transition-colors group"
+                  onMouseEnter={() => setIsProfileLinkHovered(true)}
+                  onMouseLeave={() => setIsProfileLinkHovered(false)}
+                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary-navy transition-colors py-1 group"
                 >
-                  <span>{trans('Pelajari Profil UKPBJ', 'Learn About UKPBJ')}</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <motion.span
+                    className="inline-block"
+                    style={
+                      isProfileLinkHovered
+                        ? {
+                            backgroundImage:
+                              'linear-gradient(90deg, #0A2647 0%, #0A2647 32%, #2563EB 46%, #0EA5E9 52%, #2563EB 58%, #0A2647 72%, #0A2647 100%)',
+                            backgroundSize: '250% 100%',
+                            WebkitBackgroundClip: 'text',
+                            backgroundClip: 'text',
+                            color: 'transparent',
+                          }
+                        : undefined
+                    }
+                    animate={
+                      isProfileLinkHovered
+                        ? { backgroundPosition: ['100% 0%', '0% 0%'] }
+                        : { backgroundPosition: '100% 0%' }
+                    }
+                    transition={
+                      isProfileLinkHovered
+                        ? { duration: 1.1, repeat: Infinity, ease: 'linear' }
+                        : { duration: 0.2 }
+                    }
+                  >
+                    {trans('Pelajari Profil UKPBJ', 'Learn About UKPBJ')}
+                  </motion.span>
+                  <ArrowRight className="w-4 h-4 text-primary-navy group-hover:text-[#2563EB] group-hover:translate-x-1 transition-all" />
                 </Link>
               </FadeIn>
             </div>
@@ -192,7 +218,7 @@ export default function Home() {
           className="relative"
           style={{
             background:
-              'linear-gradient(to bottom, #ffffff 0%, #eff6ff 18%, #bfdbfe 42%, #3b82f6 68%, #0d3b8e 86%, #041424 100%)',
+              'linear-gradient(to bottom, #ffffff 0%, #eff6ff 18%, #bfdbfe 42%, #3b82f6 68%, #154692 86%, #0B2C5D 100%)',
           }}
         >
         {/* 3. Editorial Spotlight & Ekosistem Layanan */}
@@ -215,9 +241,6 @@ export default function Home() {
 
               {/* Right: Narrative & Clean Directional Service Rows */}
               <FadeIn direction="left" className="lg:col-span-6">
-                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#1D4ED8] mb-2">
-                  {t('home.about_title')}
-                </span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#041424] tracking-tight mb-4 leading-snug">
                   {trans('Transformasi Digital Layanan Pengadaan Kemnaker', 'Digital Transformation of Kemnaker Procurement Services')}
                 </h2>
@@ -256,9 +279,9 @@ export default function Home() {
                     return (
                       <motion.div
                         key={idx}
-                        initial={{ opacity: 0, y: 14 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: 0.25 }}
+                        initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
+                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        viewport={{ once: false, amount: 0.25 }}
                         transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
                       >
                         <Link
@@ -294,16 +317,16 @@ export default function Home() {
         </section>
 
         {/* 2.4 Satu Portal, Beragam Layanan (INAPROC-Inspired Role Cards with Real Photos) */}
-        <section className="py-14 sm:py-20 bg-transparent" id="ekosistem">
+        <section className="py-14 sm:py-20 bg-transparent overflow-x-hidden" id="ekosistem">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             {/* Framed Header with Constant-Speed Running Blue Neon Border & Architectural '+' Corners */}
             {/* Clean Borderless Header Blending Directly with Gradient */}
             <FadeIn direction="up" className="mb-10 sm:mb-12 text-center">
               <h2
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3 text-transparent bg-clip-text animate-slow-text-shimmer"
+                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3 text-transparent bg-clip-text animate-slow-text-shimmer drop-shadow-[0_2px_12px_rgba(11,44,93,0.28)]"
                 style={{
                   backgroundImage:
-                    'linear-gradient(110deg, #020617 0%, #000000 18%, #ffffff 25%, #000000 32%, #020617 50%, #000000 68%, #ffffff 75%, #000000 82%, #020617 100%)',
+                    'linear-gradient(110deg, #ffffff 0%, #e0f2fe 20%, #7dd3fc 25%, #e0f2fe 30%, #ffffff 50%, #e0f2fe 70%, #7dd3fc 75%, #e0f2fe 80%, #ffffff 100%)',
                 }}
               >
                 {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
@@ -356,11 +379,21 @@ export default function Home() {
                   ),
                 },
               ].map((role, idx) => (
-                <Link
+                <motion.div
                   key={idx}
-                  href={role.href}
-                  className="group flex flex-col sm:flex-row items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-white/10 transition-colors duration-300"
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -72 : 72, filter: 'blur(8px)' }}
+                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: Math.floor(idx / 2) * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                 >
+                  <Link
+                    href={role.href}
+                    className="group flex flex-col sm:flex-row items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-white/10 transition-colors duration-300 h-full"
+                  >
                   <div className="relative w-full sm:w-36 md:w-40 aspect-square rounded-2xl overflow-hidden shrink-0 bg-slate-900/20 shadow-lg border border-white/15">
                     <Image
                       src={role.image}
@@ -380,6 +413,7 @@ export default function Home() {
                     </p>
                   </div>
                 </Link>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -387,26 +421,29 @@ export default function Home() {
         </div>
 
         {/* 2.5 Full-Bleed Editorial Feature Banner (Pengganti Dashboard) */}
-        <section className="py-12 sm:py-16 lg:py-20 bg-[#041424] text-white" id="kinerja">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-            <div className="relative min-h-[420px] sm:min-h-[480px] lg:min-h-[520px] rounded-3xl overflow-hidden border border-white/15 shadow-2xl flex items-center bg-[#041424]">
-              <div className="absolute inset-0 z-0 pointer-events-none">
-                <Image
-                  src="/lapangan-pengadaan.jpg"
-                  alt="Tim Pengawasan Lapangan UKPBJ Kementerian Ketenagakerjaan RI"
-                  fill
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  unoptimized
-                  className="object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#041424]/95 via-[#041424]/75 to-[#041424]/25" />
-              </div>
+        <section
+          className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex items-center overflow-hidden bg-[#0B2C5D] text-white"
+          id="kinerja"
+        >
+          <div className="absolute inset-0 z-0 pointer-events-none">
+            <Image
+              src="/lapangan-pengadaan.jpg"
+              alt="Tim Pengawasan Lapangan UKPBJ Kementerian Ketenagakerjaan RI"
+              fill
+              sizes="100vw"
+              unoptimized
+              className="object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.06]"
+            />
+            <div className="absolute inset-x-0 top-0 h-36 sm:h-44 bg-gradient-to-b from-[#0B2C5D] via-[#0B2C5D]/55 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B2C5D]/70 via-[#154692]/25 via-45% to-transparent" />
+          </div>
 
-              <div className="relative z-10 p-8 sm:p-12 lg:p-16 max-w-2xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10 py-16 sm:py-20 lg:py-24">
+            <div className="max-w-2xl">
               <motion.h2
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
+                initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: false, amount: 0.35 }}
                 transition={{ duration: 0.55, delay: 0.05, ease: 'easeOut' }}
                 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white mb-4"
               >
@@ -416,9 +453,9 @@ export default function Home() {
                 )}
               </motion.h2>
               <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
+                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: false, amount: 0.35 }}
                 transition={{ duration: 0.55, delay: 0.25, ease: 'easeOut' }}
                 className="text-sm sm:text-base text-slate-200/90 leading-relaxed mb-7"
               >
@@ -428,9 +465,9 @@ export default function Home() {
                 )}
               </motion.p>
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35 }}
+                initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: false, amount: 0.35 }}
                 transition={{ duration: 0.5, delay: 0.45, ease: 'easeOut' }}
               >
                 <Link
@@ -480,7 +517,6 @@ export default function Home() {
               </motion.div>
             </div>
           </div>
-          </div>
         </section>
 
         {/* 3. Standar Operasional Prosedur (SOP) Highlight */}
@@ -490,8 +526,7 @@ export default function Home() {
         <BeritaSection />
 
         {/* 5. Agenda & Poster Kegiatan */}
-        <section className="py-10 sm:py-14 md:py-16 bg-primary-navy text-white relative overflow-hidden" id="agenda">
-          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <section className="py-10 sm:py-14 md:py-16 bg-[#041424] text-white relative overflow-hidden" id="agenda">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl relative z-10">
             {latestAgenda?.imageUrl ? (
               /* ==============================================================
@@ -588,9 +623,9 @@ export default function Home() {
               </div>
             ) : latestAgenda ? (
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35, margin: "0px 0px -80px 0px" }}
+                initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: false, amount: 0.35, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#0C2344] via-[#091C36] to-[#051122] border border-amber-400/30 hover:border-amber-400/60 p-4 sm:p-6 lg:p-7 shadow-xl overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgba(251,191,36,0.1)]"
               >
@@ -761,38 +796,13 @@ export default function Home() {
                  TAMPILAN 3 (OPSI 3): COMPACT MINIMALIST BANNER SAAT AGENDA KOSONG
                  ============================================================== */
               <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.35, margin: "0px 0px -80px 0px" }}
+                initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
+                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                viewport={{ once: false, amount: 0.35, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative rounded-2xl sm:rounded-[20px] bg-gradient-to-r from-[#07192E] via-[#0B2D52] to-[#134A7E] border border-white/15 shadow-xl overflow-hidden"
               >
-                {/* Signature Right Curved Swoop Accent (Matching Kemnaker Banner Reference) */}
-                <svg
-                  className="absolute right-0 top-0 h-full w-40 sm:w-56 md:w-72 pointer-events-none select-none"
-                  viewBox="0 0 280 120"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="agendaSwoopBlue" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#2563EB" stopOpacity="0.65" />
-                      <stop offset="55%" stopColor="#60A5FA" stopOpacity="0.85" />
-                      <stop offset="100%" stopColor="#E0F2FE" stopOpacity="0.95" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M175,120 C205,70 230,30 265,0 L280,0 L280,120 Z"
-                    fill="url(#agendaSwoopBlue)"
-                  />
-                  <path
-                    d="M235,120 C252,85 268,48 280,22 L280,120 Z"
-                    fill="#F8FAFC"
-                    fillOpacity="0.92"
-                  />
-                </svg>
-
-                <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 sm:px-7 py-4 sm:py-5 pr-6 sm:pr-12">
+                <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 sm:px-7 py-4 sm:py-5">
                   <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
                     {/* Emblem Kemnaker */}
                     <div className="shrink-0 flex items-center justify-center">
@@ -823,7 +833,7 @@ export default function Home() {
                   </div>
 
                   {/* CTA Button */}
-                  <div className="shrink-0 sm:mr-6">
+                  <div className="shrink-0">
                     <Link
                       href="/agenda"
                       className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-accent-gold hover:bg-amber-400 text-primary-navy font-extrabold text-xs sm:text-sm shadow-md shadow-black/25 hover:scale-[1.02] transition-all duration-200 whitespace-nowrap"

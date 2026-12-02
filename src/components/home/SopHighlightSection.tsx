@@ -86,7 +86,7 @@ export function SopHighlightSection() {
       id="sop"
       className="pt-10 pb-16 sm:py-16 md:py-20 bg-white border-b border-slate-100 relative overflow-hidden"
     >
-      {/* Rich Kemnaker Blue Wave Lines Accent */}
+      {/* Rich Kemnaker Blue Wave Accent */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 320"
@@ -99,34 +99,17 @@ export function SopHighlightSection() {
             <stop offset="50%" stopColor="#1D4ED8" stopOpacity="0.38" />
             <stop offset="100%" stopColor="#0284C7" stopOpacity="0.28" />
           </linearGradient>
-          <linearGradient id="sop-wave-blue-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0.55" />
-            <stop offset="50%" stopColor="#2563EB" stopOpacity="0.75" />
-            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.55" />
-          </linearGradient>
         </defs>
         <path
           d="M0,224 C240,176 480,260 720,216 C960,172 1200,120 1440,176 L1440,320 L0,320 Z"
           fill="url(#sop-wave-blue)"
-        />
-        <path
-          d="M0,248 C300,200 540,280 840,224 C1080,180 1280,152 1440,192"
-          fill="none"
-          stroke="url(#sop-wave-blue-stroke)"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M0,268 C360,216 620,292 920,238 C1140,198 1300,182 1440,212"
-          fill="none"
-          stroke="url(#sop-wave-blue-stroke)"
-          strokeWidth="1.8"
         />
       </svg>
 
       {/* Kemnaker RI Blue Logo Watermark */}
       <div
         aria-hidden="true"
-        className="absolute right-3 bottom-3 w-36 h-36 sm:right-6 sm:bottom-4 sm:w-[340px] sm:h-[340px] opacity-[0.24] sm:opacity-[0.20] pointer-events-none select-none bg-gradient-to-br from-[#004C97] via-[#0066CC] to-[#2563EB]"
+        className="absolute right-3 bottom-3 w-36 h-36 sm:right-6 sm:bottom-4 sm:w-[340px] sm:h-[340px] opacity-50 pointer-events-none select-none bg-gradient-to-br from-[#004C97] via-[#0066CC] to-[#2563EB]"
         style={{
           WebkitMaskImage: "url('/logo-kemnaker.png')",
           maskImage: "url('/logo-kemnaker.png')",
