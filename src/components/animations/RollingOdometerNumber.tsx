@@ -45,7 +45,7 @@ export function RollingOdometerNumber({
         }
 
         const targetDigit = parseInt(char, 10);
-        const startY = `-${(10 + targetDigit) * 5}%`;
+        const startY = '-50%';
         const endY = `-${targetDigit * 5}%`;
         const currentOrder = digitOrder++;
 

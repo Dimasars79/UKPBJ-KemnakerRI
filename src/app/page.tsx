@@ -324,18 +324,52 @@ export default function Home() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             {/* Framed Header with Running Blue-Cyan Neon Border */}
             <FadeIn direction="up" className="mb-10 sm:mb-12">
-              <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/70 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">
-                {/* Running Neon Beam */}
-                <motion.div
+              <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/75 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">
+                {/* Right-side Running Neon Beam: Bottom-Center -> Right -> Top-Center */}
+                <div
                   aria-hidden="true"
-                  className="absolute inset-[-150%] pointer-events-none"
-                  style={{
-                    background:
-                      'conic-gradient(from 0deg, transparent 0deg, transparent 210deg, #1D4ED8 265deg, #38BDF8 310deg, #60A5FA 342deg, transparent 360deg)',
-                  }}
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
-                />
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ clipPath: 'inset(0 0 0 50%)' }}
+                >
+                  <motion.div
+                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px]"
+                    style={{
+                      background:
+                        'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #1D4ED8 162deg, #38BDF8 180deg, #60A5FA 198deg, transparent 225deg, transparent 360deg)',
+                    }}
+                    animate={{ rotate: [0, -180], opacity: [0.35, 1, 1, 0.25] }}
+                    transition={{
+                      duration: 6.0,
+                      times: [0, 0.12, 0.88, 1],
+                      repeat: Infinity,
+                      repeatDelay: 0.6,
+                      ease: 'easeInOut',
+                    }}
+                  />
+                </div>
+
+                {/* Left-side Running Neon Beam: Bottom-Center -> Left -> Top-Center */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ clipPath: 'inset(0 50% 0 0)' }}
+                >
+                  <motion.div
+                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px]"
+                    style={{
+                      background:
+                        'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #60A5FA 162deg, #38BDF8 180deg, #1D4ED8 198deg, transparent 225deg, transparent 360deg)',
+                    }}
+                    animate={{ rotate: [0, 180], opacity: [0.35, 1, 1, 0.25] }}
+                    transition={{
+                      duration: 6.0,
+                      times: [0, 0.12, 0.88, 1],
+                      repeat: Infinity,
+                      repeatDelay: 0.6,
+                      ease: 'easeInOut',
+                    }}
+                  />
+                </div>
 
                 {/* Inner Clean White Surface */}
                 <div className="relative z-10 bg-white rounded-[14px] px-6 sm:px-10 py-6 sm:py-7 text-center">
@@ -601,7 +635,7 @@ export default function Home() {
                     <div className="text-[11px] sm:text-xs text-slate-300 mb-1">
                       {trans('Sisa Pagu', 'Remaining')}
                     </div>
-                    <div className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-200 tabular-nums">
+                    <div className="text-lg sm:text-2xl lg:text-3xl font-extrabold text-slate-400 tabular-nums">
                       <RollingOdometerNumber
                         value="52,00%"
                         duration={1300}
@@ -645,7 +679,7 @@ export default function Home() {
                     initial={{ width: '0%' }}
                     whileInView={{ width: '48%' }}
                     viewport={{ once: false, amount: 0.35 }}
-                    transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 1.4, delay: 3.5, ease: [0.25, 0.85, 0.35, 1] }}
                   >
                     <motion.div
                       className="h-full w-full"
