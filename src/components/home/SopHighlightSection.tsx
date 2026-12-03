@@ -140,22 +140,6 @@ export function SopHighlightSection() {
         />
       </svg>
 
-      {/* Kemnaker RI Blue Logo Watermark */}
-      <div
-        aria-hidden="true"
-        className="absolute right-3 bottom-3 w-36 h-36 sm:right-6 sm:bottom-4 sm:w-[340px] sm:h-[340px] opacity-50 pointer-events-none select-none bg-gradient-to-br from-[#004C97] via-[#0066CC] to-[#2563EB]"
-        style={{
-          WebkitMaskImage: "url('/logo-kemnaker.png')",
-          maskImage: "url('/logo-kemnaker.png')",
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          WebkitMaskSize: 'contain',
-          maskSize: 'contain',
-          WebkitMaskPosition: 'center',
-          maskPosition: 'center',
-        }}
-      />
-
       {/* Kemnaker Blue Background Glow Accents */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/55 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/3" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-200/45 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/3" />

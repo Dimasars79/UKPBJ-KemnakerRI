@@ -13,7 +13,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { HeroSection } from '@/components/home/HeroSection';
-import { SopHighlightSection } from '@/components/home/SopHighlightSection';
+import { FaqSection } from '@/components/home/FaqSection';
 import { BeritaSection } from '@/components/home/BeritaSection';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { RollingOdometerNumber } from '@/components/animations/RollingOdometerNumber';
@@ -349,94 +349,11 @@ export default function Home() {
           </div>
 
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-            {/* Framed Header with Running Blue-Cyan Neon Border & Bidirectional Pop-Blur Scroll Reveal */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92, y: 26, filter: 'blur(10px)' }}
-              whileInView={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: false, amount: 0.25 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="mb-10 sm:mb-12"
-            >
-              <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/75 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">
-                {/* Right-side Running Neon Beam: Bottom-Center -> Right -> Top-Center */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none"
-                  style={{ clipPath: 'inset(0 0 0 50%)' }}
-                >
-                  <motion.div
-                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px] will-change-transform"
-                    style={{
-                      background:
-                        'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #1D4ED8 162deg, #38BDF8 180deg, #60A5FA 198deg, transparent 225deg, transparent 360deg)',
-                    }}
-                    animate={{ rotate: [0, -180], opacity: [0.35, 1, 1, 0.25] }}
-                    transition={{
-                      duration: 6.0,
-                      times: [0, 0.12, 0.88, 1],
-                      repeat: Infinity,
-                      repeatDelay: 0.6,
-                      ease: 'easeInOut',
-                    }}
-                  />
-                </div>
-
-                {/* Left-side Running Neon Beam: Bottom-Center -> Left -> Top-Center */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 pointer-events-none"
-                  style={{ clipPath: 'inset(0 50% 0 0)' }}
-                >
-                  <motion.div
-                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px] will-change-transform"
-                    style={{
-                      background:
-                        'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #60A5FA 162deg, #38BDF8 180deg, #1D4ED8 198deg, transparent 225deg, transparent 360deg)',
-                    }}
-                    animate={{ rotate: [0, 180], opacity: [0.35, 1, 1, 0.25] }}
-                    transition={{
-                      duration: 6.0,
-                      times: [0, 0.12, 0.88, 1],
-                      repeat: Infinity,
-                      repeatDelay: 0.6,
-                      ease: 'easeInOut',
-                    }}
-                  />
-                </div>
-
-                {/* Inner Clean White Surface */}
-                <div className="relative z-10 bg-white rounded-[14px] px-6 sm:px-10 py-6 sm:py-7 text-center">
-                  <motion.h2
-                    initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: false, amount: 0.25 }}
-                    transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2.5 text-primary-navy"
-                  >
-                    {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
-                  </motion.h2>
-                  <motion.p
-                    initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: false, amount: 0.25 }}
-                    transition={{ duration: 0.6, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
-                  >
-                    {trans(
-                      'Setiap pemangku kepentingan memiliki kebutuhan informasi pengadaan yang berbeda. Jelajahi layanan UKPBJ Kemnaker sesuai peran Anda.',
-                      'Every stakeholder has distinct procurement information needs. Explore UKPBJ Kemnaker services tailored to your role.'
-                    )}
-                  </motion.p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* 2x2 Role Cards Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
-              {[
+            {(() => {
+              const roleCards = [
                 {
                   href: '/monitoring',
-                  image: '/ekosistem/masyarakat.jpg',
+                  image: '/ekosistem/masyarakat.png',
                   title: trans('Masyarakat', 'General Public'),
                   desc: trans(
                     'Lihat bagaimana anggaran negara digunakan dalam pengadaan barang/jasa pemerintah, dan pahami proses yang berjalan di baliknya.',
@@ -445,7 +362,7 @@ export default function Home() {
                 },
                 {
                   href: '/layanan',
-                  image: '/ekosistem/penyedia.jpg',
+                  image: '/ekosistem/penyedia.png',
                   title: trans('Calon Penyedia', 'Prospective Vendors'),
                   desc: trans(
                     'Temukan peluang usaha, pahami tahapan pengadaan, dan ikuti proses dengan akses informasi yang sama bagi semua peserta.',
@@ -454,7 +371,7 @@ export default function Home() {
                 },
                 {
                   href: '/informasi/peraturan',
-                  image: '/ekosistem/instansi.jpg',
+                  image: '/ekosistem/instansi.png',
                   title: trans('Instansi Pemerintah', 'Government Agencies'),
                   desc: trans(
                     'Temukan aplikasi, panduan, dan informasi regulasi yang mendukung setiap tahapan pengadaan di satuan kerja Anda.',
@@ -463,14 +380,16 @@ export default function Home() {
                 },
                 {
                   href: '/berita',
-                  image: '/ekosistem/media.jpg',
+                  image: '/ekosistem/media.png',
                   title: trans('Media dan Organisasi Masyarakat', 'Media & Civil Society'),
                   desc: trans(
                     'Akses data, statistik, dan informasi pengadaan untuk mendukung pemantauan, kajian, serta penyampaian informasi kepada publik.',
                     'Access procurement data, statistics, and updates to support oversight, research, and public reporting.'
                   ),
                 },
-              ].map((role, idx) => (
+              ];
+
+              const renderRoleCard = (role: (typeof roleCards)[number], idx: number) => (
                 <motion.div
                   key={idx}
                   initial={{ opacity: 0, x: idx % 2 === 0 ? -72 : 72, filter: 'blur(8px)' }}
@@ -484,30 +403,128 @@ export default function Home() {
                 >
                   <Link
                     href={role.href}
-                    className="group flex flex-col sm:flex-row items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-slate-50 transition-colors duration-300 h-full"
+                    className={`group flex flex-col ${
+                      idx % 2 === 1 ? 'sm:flex-row-reverse' : 'sm:flex-row'
+                    } items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-slate-50/80 transition-colors duration-300 h-full`}
                   >
-                  <div className="relative w-full sm:w-36 md:w-40 aspect-square rounded-2xl overflow-hidden shrink-0 bg-slate-100 shadow-md border border-slate-200/80">
-                    <Image
-                      src={role.image}
-                      alt={role.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 160px"
-                      unoptimized
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1 text-center sm:text-left">
-                    <h3 className="text-base sm:text-lg font-extrabold text-primary-navy group-hover:text-[#1D4ED8] transition-colors mb-2">
-                      {role.title}
-                    </h3>
-                    <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
-                      {role.desc}
-                    </p>
-                  </div>
-                </Link>
+                    <div className="relative w-36 sm:w-40 aspect-square shrink-0">
+                      <Image
+                        src={role.image}
+                        alt={role.title}
+                        fill
+                        sizes="(max-width: 640px) 144px, 160px"
+                        unoptimized
+                        className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className={`min-w-0 flex-1 text-center ${idx % 2 === 1 ? 'sm:text-right' : 'sm:text-left'}`}>
+                      <h3 className="text-base sm:text-lg font-extrabold text-primary-navy group-hover:text-[#1D4ED8] transition-colors mb-2">
+                        {role.title}
+                      </h3>
+                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        {role.desc}
+                      </p>
+                    </div>
+                  </Link>
                 </motion.div>
-              ))}
-            </div>
+              );
+
+              return (
+                <>
+                  {/* Top Row: Masyarakat & Calon Penyedia */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+                    {roleCards.slice(0, 2).map((role, i) => renderRoleCard(role, i))}
+                  </div>
+
+                  {/* Center Hub: Framed Header with Running Blue-Cyan Neon Border */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.92, y: 26, filter: 'blur(10px)' }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                    className="my-8 sm:my-10"
+                  >
+                    <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/75 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">
+                      {/* Right-side Running Neon Beam: Bottom-Center -> Right -> Top-Center */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ clipPath: 'inset(0 0 0 50%)' }}
+                      >
+                        <motion.div
+                          className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px] will-change-transform"
+                          style={{
+                            background:
+                              'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #1D4ED8 162deg, #38BDF8 180deg, #60A5FA 198deg, transparent 225deg, transparent 360deg)',
+                          }}
+                          animate={{ rotate: [0, -180], opacity: [0.35, 1, 1, 0.25] }}
+                          transition={{
+                            duration: 6.0,
+                            times: [0, 0.12, 0.88, 1],
+                            repeat: Infinity,
+                            repeatDelay: 0.6,
+                            ease: 'easeInOut',
+                          }}
+                        />
+                      </div>
+
+                      {/* Left-side Running Neon Beam: Bottom-Center -> Left -> Top-Center */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ clipPath: 'inset(0 50% 0 0)' }}
+                      >
+                        <motion.div
+                          className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px] will-change-transform"
+                          style={{
+                            background:
+                              'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #60A5FA 162deg, #38BDF8 180deg, #1D4ED8 198deg, transparent 225deg, transparent 360deg)',
+                          }}
+                          animate={{ rotate: [0, 180], opacity: [0.35, 1, 1, 0.25] }}
+                          transition={{
+                            duration: 6.0,
+                            times: [0, 0.12, 0.88, 1],
+                            repeat: Infinity,
+                            repeatDelay: 0.6,
+                            ease: 'easeInOut',
+                          }}
+                        />
+                      </div>
+
+                      {/* Inner Clean White Surface */}
+                      <div className="relative z-10 bg-white rounded-[14px] px-6 sm:px-10 py-6 sm:py-7 text-center">
+                        <motion.h2
+                          initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+                          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                          viewport={{ once: false, amount: 0.25 }}
+                          transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                          className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2.5 text-primary-navy"
+                        >
+                          {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
+                        </motion.h2>
+                        <motion.p
+                          initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+                          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                          viewport={{ once: false, amount: 0.25 }}
+                          transition={{ duration: 0.6, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                          className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
+                        >
+                          {trans(
+                            'Setiap pemangku kepentingan memiliki kebutuhan informasi pengadaan yang berbeda. Jelajahi layanan UKPBJ Kemnaker sesuai peran Anda.',
+                            'Every stakeholder has distinct procurement information needs. Explore UKPBJ Kemnaker services tailored to your role.'
+                          )}
+                        </motion.p>
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* Bottom Row: Instansi Pemerintah & Media/Ormas */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+                    {roleCards.slice(2, 4).map((role, i) => renderRoleCard(role, i + 2))}
+                  </div>
+                </>
+              );
+            })()}
           </div>
         </section>
 
@@ -749,8 +766,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. Standar Operasional Prosedur (SOP) Highlight */}
-        <SopHighlightSection />
+        {/* 3. Pusat Bantuan & FAQ (Menggantikan Pedoman SOP) */}
+        <FaqSection />
 
         {/* 4. Berita & Pengumuman Carousel */}
         <BeritaSection />
