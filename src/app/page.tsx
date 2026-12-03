@@ -230,14 +230,22 @@ export default function Home() {
               {/* Left: Editorial Photo Showcase */}
               <FadeIn direction="right" className="lg:col-span-6">
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border border-white/80 aspect-[16/11] bg-slate-50 group">
-                  <Image
-                    src="/layanan-digital-ukpbj.jpg"
-                    alt="Ruang Layanan Digital dan Monitoring Pengadaan UKPBJ Kemnaker RI"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    unoptimized
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  />
+                  <motion.div
+                    initial={{ opacity: 0, filter: 'blur(18px)', scale: 1.07 }}
+                    whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src="/layanan-digital-ukpbj.jpg"
+                      alt="Ruang Layanan Digital dan Monitoring Pengadaan UKPBJ Kemnaker RI"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      unoptimized
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </motion.div>
                 </div>
               </FadeIn>
 
@@ -341,8 +349,14 @@ export default function Home() {
           </div>
 
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-            {/* Framed Header with Running Blue-Cyan Neon Border */}
-            <FadeIn direction="up" className="mb-10 sm:mb-12">
+            {/* Framed Header with Running Blue-Cyan Neon Border & Bidirectional Pop-Blur Scroll Reveal */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 26, filter: 'blur(10px)' }}
+              whileInView={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: false, amount: 0.25 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-10 sm:mb-12"
+            >
               <div className="relative max-w-3xl mx-auto p-[2px] rounded-2xl overflow-hidden bg-slate-200/75 shadow-[0_10px_35px_rgba(37,99,235,0.12)]">
                 {/* Right-side Running Neon Beam: Bottom-Center -> Right -> Top-Center */}
                 <div
@@ -392,18 +406,30 @@ export default function Home() {
 
                 {/* Inner Clean White Surface */}
                 <div className="relative z-10 bg-white rounded-[14px] px-6 sm:px-10 py-6 sm:py-7 text-center">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2.5 text-primary-navy">
+                  <motion.h2
+                    initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2.5 text-primary-navy"
+                  >
                     {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
-                  </h2>
-                  <p className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+                  </motion.h2>
+                  <motion.p
+                    initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
+                    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    viewport={{ once: false, amount: 0.25 }}
+                    transition={{ duration: 0.6, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
+                  >
                     {trans(
                       'Setiap pemangku kepentingan memiliki kebutuhan informasi pengadaan yang berbeda. Jelajahi layanan UKPBJ Kemnaker sesuai peran Anda.',
                       'Every stakeholder has distinct procurement information needs. Explore UKPBJ Kemnaker services tailored to your role.'
                     )}
-                  </p>
+                  </motion.p>
                 </div>
               </div>
-            </FadeIn>
+            </motion.div>
 
             {/* 2x2 Role Cards Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
@@ -1040,7 +1066,7 @@ export default function Home() {
                   <div className="shrink-0">
                     <Link
                       href="/agenda"
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-accent-gold hover:bg-amber-400 text-primary-navy font-extrabold text-xs sm:text-sm shadow-md shadow-black/25 hover:scale-[1.02] transition-all duration-200 whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#1D4ED8] hover:bg-[#38BDF8] text-white hover:text-[#0B2C5D] font-extrabold text-xs sm:text-sm shadow-md shadow-black/25 hover:scale-[1.02] transition-all duration-200 whitespace-nowrap"
                     >
                       <Calendar className="w-3.5 h-3.5 shrink-0" />
                       <span>{trans('Buka Kalender', 'Open Calendar')}</span>

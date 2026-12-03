@@ -210,7 +210,7 @@ export function SopHighlightSection() {
           <FadeIn direction="up" delay={0.08} className="shrink-0">
             <Link
               href="/informasi/sop"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#0B2C5D] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors group"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0B2C5D] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors group"
             >
               <span className="w-5 h-5 rounded-full border border-white/40 flex items-center justify-center">
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -290,68 +290,74 @@ export function SopHighlightSection() {
                   transition={{ duration: 0.55, delay: 0, ease: [0.22, 1, 0.36, 1] }}
                   className={activeSops.length > 1 ? 'lg:col-span-5' : 'lg:col-span-12'}
                 >
-                  <div className="relative h-full min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0B2C5D] via-[#123D7A] to-[#1D4ED8] text-white shadow-xl border border-blue-300/25 flex flex-col group">
+                  <div className="relative h-full min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden bg-white/75 backdrop-blur-md text-[#0B2C5D] shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-200/90 hover:border-blue-300 flex flex-col group transition-all duration-300">
                     {/* Subtle Architectural Grid + Watermark Icon */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 opacity-[0.10] pointer-events-none"
+                      className="absolute inset-0 opacity-[0.45] pointer-events-none"
                       style={{
                         backgroundImage:
-                          'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px)',
+                          'radial-gradient(rgba(29, 78, 216, 0.08) 1px, transparent 1px)',
                         backgroundSize: '20px 20px',
                       }}
                     />
                     <FileCheck2
                       aria-hidden="true"
-                      className="absolute -right-8 bottom-6 w-52 h-52 text-white/[0.05] pointer-events-none rotate-[-10deg]"
+                      className="absolute -right-8 bottom-6 w-52 h-52 text-[#1D4ED8]/[0.05] pointer-events-none rotate-[-10deg]"
                     />
 
                     {/* Top Kop Surat Header Bar */}
-                    <div className="relative z-10 bg-[#061A38]/80 backdrop-blur-sm border-b border-white/15 px-5 py-3.5 flex items-center justify-between gap-3">
+                    <div className="relative z-10 bg-white/85 backdrop-blur-sm border-b border-slate-200/80 px-5 py-3.5 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#38BDF8] shrink-0">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] shrink-0">
                           <Pin className="w-3.5 h-3.5" />
                           <span>{trans('SOP Utama', 'Featured')}</span>
                         </span>
-                        <span className="h-3.5 w-px bg-white/20 shrink-0" />
-                        <span className="font-mono text-[11px] sm:text-xs font-semibold text-white/95 truncate">
+                        <span className="h-3.5 w-px bg-slate-300 shrink-0" />
+                        <span className="font-mono text-[11px] sm:text-xs font-bold text-[#0B2C5D] truncate">
                           {featured.kode}
                         </span>
                       </div>
 
                       <Link
                         href="/informasi/sop"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#38BDF8] hover:text-[#0B2C5D] text-white text-xs font-bold shadow-sm transition-all shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-blue-200/90 text-xs font-bold shadow-2xs transition-all shrink-0 group/btn"
                       >
-                        <span className="w-4 h-4 rounded-full border border-white/40 flex items-center justify-center">
+                        <span className="w-4 h-4 rounded-full border border-blue-300 group-hover/btn:border-white/50 flex items-center justify-center transition-colors">
                           <ArrowRight className="w-2.5 h-2.5" />
                         </span>
                         <span>{trans('Lihat Alur', 'Read more')}</span>
                       </Link>
                     </div>
 
-                    {/* Formal Document Sheet Body (Kotak Surat Resmi) */}
+                    {/* Formal Document Sheet Body (Kotak Surat Kaca Transparan) */}
                     <div className="relative z-10 p-4 sm:p-5 flex-1 flex flex-col">
-                      <div className="flex-1 rounded-xl bg-white/[0.07] border border-white/15 p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex-1 rounded-xl bg-white/65 backdrop-blur-sm border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
                         {/* Metadata Header inside Sheet */}
                         <div>
-                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-white/15 text-xs">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 text-sky-200 font-semibold border border-white/10">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-200/80 text-xs">
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-bold border ${
+                                catInfo
+                                  ? catInfo.badgeClass
+                                  : 'bg-blue-50 text-[#1D4ED8] border-blue-200'
+                              }`}
+                            >
                               {catInfo ? trans(catInfo.id, catInfo.en) : trans('Standar Operasional', 'Standard Procedure')}
                             </span>
-                            <span className="font-medium text-slate-200/90 text-[11px] sm:text-xs">
+                            <span className="font-medium text-slate-500 text-[11px] sm:text-xs">
                               {featured.tahapanCount} {trans('Tahapan', 'Steps')} · {featured.revisi}
                             </span>
                           </div>
 
-                          <div className="text-[10px] uppercase tracking-[0.16em] text-sky-300/85 font-bold mb-1">
+                          <div className="text-[10px] uppercase tracking-[0.16em] text-[#1D4ED8] font-bold mb-1">
                             {trans('Perihal Dokumen', 'Document Subject')}
                           </div>
-                          <h3 className="font-extrabold text-white text-lg sm:text-xl leading-snug mb-2.5 line-clamp-2 group-hover:text-[#BAE6FD] transition-colors">
+                          <h3 className="font-extrabold text-[#0B2C5D] text-lg sm:text-xl leading-snug mb-2.5 line-clamp-2 group-hover:text-[#1D4ED8] transition-colors">
                             {featured.judul}
                           </h3>
 
-                          <p className="text-xs sm:text-sm text-slate-200/85 leading-relaxed line-clamp-3">
+                          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
                             {featured.deskripsi && featured.deskripsi.trim().length > 3
                               ? featured.deskripsi
                               : trans(
@@ -362,16 +368,16 @@ export function SopHighlightSection() {
                         </div>
 
                         {/* Document Footer Sign-off */}
-                        <div className="flex items-center justify-between pt-3.5 mt-4 border-t border-white/15 text-[11px] sm:text-xs text-slate-200">
+                        <div className="flex items-center justify-between pt-3.5 mt-4 border-t border-slate-200/80 text-[11px] sm:text-xs text-slate-600">
                           <span className="inline-flex items-center gap-1.5 truncate max-w-[70%]">
-                            <Building2 className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                            <Building2 className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
                             <span className="truncate font-medium">{featured.unit}</span>
                           </span>
                           {hasDownload && (
                             <button
                               type="button"
                               onClick={() => handleDownload(featured)}
-                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white text-sky-200 hover:text-[#0B2C5D] font-bold transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-blue-200/80 font-bold transition-colors cursor-pointer"
                             >
                               <Download className="w-3.5 h-3.5" />
                               <span>{trans('Unduh', 'Download')}</span>
@@ -407,24 +413,24 @@ export function SopHighlightSection() {
                         transition={{ duration: 0.5, delay: (idx + 1) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                         className="w-[82%] sm:w-[calc(50%-8px)] shrink-0 snap-start group"
                       >
-                        <div className="h-full bg-white rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-xs hover:shadow-md overflow-hidden flex flex-col transition-all duration-300">
-                          {/* Top Visual Blue Panel */}
-                          <div className="relative h-44 sm:h-48 bg-gradient-to-br from-[#0E366D] via-[#154A96] to-[#2563EB] p-4 flex flex-col justify-between">
+                        <div className="h-full bg-white/75 backdrop-blur-md rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-xs hover:shadow-md overflow-hidden flex flex-col transition-all duration-300">
+                          {/* Top Frosted White Visual Panel */}
+                          <div className="relative h-44 sm:h-48 bg-white/60 border-b border-slate-200/80 p-4 flex flex-col justify-between">
                             <FileCheck2
                               aria-hidden="true"
-                              className="absolute -left-4 -bottom-4 w-32 h-32 text-white/[0.08] pointer-events-none"
+                              className="absolute -left-4 -bottom-4 w-32 h-32 text-[#1D4ED8]/[0.06] pointer-events-none"
                             />
 
                             {/* Top-Right Floating Pill */}
                             <div className="relative z-10 flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/15 backdrop-blur-sm text-white font-mono text-[10px] font-bold border border-white/20">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-slate-100/90 text-[#0B2C5D] font-mono text-[10px] font-bold border border-slate-200">
                                 {sop.kode}
                               </span>
                               <Link
                                 href="/informasi/sop"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2563EB] hover:bg-[#38BDF8] hover:text-[#0B2C5D] text-white text-[11px] font-bold shadow-sm transition-all"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-blue-200/90 text-[11px] font-bold shadow-2xs transition-all group/btn"
                               >
-                                <span className="w-4 h-4 rounded-full border border-white/40 flex items-center justify-center">
+                                <span className="w-4 h-4 rounded-full border border-blue-300 group-hover/btn:border-white/50 flex items-center justify-center transition-colors">
                                   <ArrowRight className="w-2.5 h-2.5" />
                                 </span>
                                 <span>{trans('Lihat Alur', 'Read more')}</span>
@@ -432,9 +438,9 @@ export function SopHighlightSection() {
                             </div>
 
                             {/* Bottom Inside Visual Box: Unit & Download */}
-                            <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] text-sky-100/90 pt-2">
-                              <span className="inline-flex items-center gap-1 truncate max-w-[75%]">
-                                <Building2 className="w-3 h-3 text-[#38BDF8] shrink-0" />
+                            <div className="relative z-10 flex items-center justify-between gap-2 text-[11px] text-slate-600 pt-2">
+                              <span className="inline-flex items-center gap-1.5 truncate max-w-[75%]">
+                                <Building2 className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
                                 <span className="truncate font-medium">{sop.unit}</span>
                               </span>
                               {hasDownload && (
@@ -442,7 +448,7 @@ export function SopHighlightSection() {
                                   type="button"
                                   onClick={() => handleDownload(sop)}
                                   title={trans('Unduh Dokumen SOP', 'Download SOP Document')}
-                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/15 hover:bg-white text-white hover:text-[#0B2C5D] transition-colors cursor-pointer shrink-0"
+                                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-50 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-blue-200/80 transition-colors cursor-pointer shrink-0"
                                 >
                                   <Download className="w-3.5 h-3.5" />
                                 </button>
@@ -450,8 +456,8 @@ export function SopHighlightSection() {
                             </div>
                           </div>
 
-                          {/* Card Body Text (Inside White Card) */}
-                          <div className="p-4 flex-1 flex flex-col justify-between bg-white">
+                          {/* Card Body Text (Inside Frosted Card) */}
+                          <div className="p-4 flex-1 flex flex-col justify-between bg-white/70">
                             <div>
                               <div className="flex items-center justify-between text-[11px] sm:text-xs mb-1.5">
                                 <span className="font-semibold text-[#1D4ED8]">
@@ -479,7 +485,7 @@ export function SopHighlightSection() {
                       type="button"
                       onClick={() => scrollSlider('left')}
                       aria-label={trans('Geser ke kiri', 'Slide left')}
-                      className="w-10 h-10 rounded-full bg-[#1D4ED8] hover:bg-[#0B2C5D] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                      className="w-10 h-10 rounded-full bg-slate-900 hover:bg-black text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -494,8 +500,8 @@ export function SopHighlightSection() {
                           aria-label={`Slide ${dotIdx + 1}`}
                           className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                             activeSlide === dotIdx
-                              ? 'w-6 bg-[#1D4ED8]'
-                              : 'w-2 bg-slate-300 hover:bg-blue-300'
+                              ? 'w-6 bg-slate-900'
+                              : 'w-2 bg-slate-300 hover:bg-slate-500'
                           }`}
                         />
                       ))}
@@ -505,7 +511,7 @@ export function SopHighlightSection() {
                       type="button"
                       onClick={() => scrollSlider('right')}
                       aria-label={trans('Geser ke kanan', 'Slide right')}
-                      className="w-10 h-10 rounded-full bg-[#1D4ED8] hover:bg-[#0B2C5D] text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
+                      className="w-10 h-10 rounded-full bg-slate-900 hover:bg-black text-white flex items-center justify-center shadow-sm transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
