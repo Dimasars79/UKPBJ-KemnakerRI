@@ -365,7 +365,7 @@ export default function Home() {
                   style={{ clipPath: 'inset(0 0 0 50%)' }}
                 >
                   <motion.div
-                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px]"
+                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px] will-change-transform"
                     style={{
                       background:
                         'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #1D4ED8 162deg, #38BDF8 180deg, #60A5FA 198deg, transparent 225deg, transparent 360deg)',
@@ -388,7 +388,7 @@ export default function Home() {
                   style={{ clipPath: 'inset(0 50% 0 0)' }}
                 >
                   <motion.div
-                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px]"
+                    className="absolute left-1/2 top-1/2 w-[900px] h-[900px] -ml-[450px] -mt-[450px] will-change-transform"
                     style={{
                       background:
                         'conic-gradient(from 0deg, transparent 0deg, transparent 135deg, #60A5FA 162deg, #38BDF8 180deg, #1D4ED8 198deg, transparent 225deg, transparent 360deg)',
@@ -717,23 +717,23 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Formal Blue + Gray Capsule Track */}
+                {/* Formal Blue + Gray Capsule Track (GPU-composited transform only) */}
                 <div className="relative h-2 w-full rounded-full bg-slate-500/45 overflow-hidden flex">
                   <motion.div
-                    className="h-full rounded-l-full overflow-hidden"
-                    initial={{ width: '0%' }}
-                    whileInView={{ width: '48%' }}
+                    className="h-full rounded-l-full overflow-hidden will-change-transform"
+                    style={{ width: '48%', transformOrigin: 'left' }}
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
                     viewport={{ once: false, amount: 0.35 }}
                     transition={{ duration: 1.4, delay: 3.5, ease: [0.25, 0.85, 0.35, 1] }}
                   >
                     <motion.div
-                      className="h-full w-full"
+                      className="h-full w-[200%] will-change-transform"
                       style={{
                         backgroundImage:
                           'linear-gradient(90deg, #1D4ED8 0%, #38BDF8 25%, #1D4ED8 50%, #38BDF8 75%, #1D4ED8 100%)',
-                        backgroundSize: '200% 100%',
                       }}
-                      animate={{ backgroundPosition: ['100% 0%', '0% 0%'] }}
+                      animate={{ x: ['-50%', '0%'] }}
                       transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
                     />
                   </motion.div>

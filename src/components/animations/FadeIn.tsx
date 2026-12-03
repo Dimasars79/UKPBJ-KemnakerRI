@@ -49,6 +49,7 @@ export function FadeIn({
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
+      style={{ willChange: 'transform, opacity, filter' }}
       className={className}
     >
       {children}

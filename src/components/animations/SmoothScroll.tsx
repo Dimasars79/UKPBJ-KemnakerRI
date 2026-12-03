@@ -22,6 +22,7 @@ export function SmoothScroll() {
     let targetY = window.scrollY;
     let rafId: number | null = null;
     let isAnimating = false;
+    let lastTime = 0;
 
     const hasScrollableAncestor = (el: HTMLElement | null, deltaY: number): boolean => {
       let node: HTMLElement | null = el;
@@ -38,17 +39,23 @@ export function SmoothScroll() {
       return false;
     };
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const dt = lastTime ? Math.min(now - lastTime, 48) : 16.6667;
+      lastTime = now;
+
       const diff = targetY - currentY;
       if (Math.abs(diff) < 0.5) {
         currentY = targetY;
         window.scrollTo(0, currentY);
         isAnimating = false;
+        lastTime = 0;
         rafId = null;
         return;
       }
 
-      currentY += diff * 0.11;
+      // Frame-rate independent exponential smoothing locked to 60fps reference
+      const factor = 1 - Math.pow(1 - 0.12, dt / 16.6667);
+      currentY += diff * factor;
       window.scrollTo(0, currentY);
       rafId = window.requestAnimationFrame(tick);
     };

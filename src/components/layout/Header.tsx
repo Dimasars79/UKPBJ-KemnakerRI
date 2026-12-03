@@ -39,23 +39,30 @@ export function Header() {
   const a11y = useAccessibility();
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (typeof window !== 'undefined') {
-        const currentY = window.scrollY;
-        const scrolled = currentY > 20;
-        setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
+    let ticking = false;
+    const updateScrollState = () => {
+      ticking = false;
+      const currentY = window.scrollY;
+      const scrolled = currentY > 20;
+      setIsScrolled((prev) => (prev !== scrolled ? scrolled : prev));
 
-        if (currentY <= 80) {
-          setIsNavVisible(true);
-        } else if (currentY > lastScrollYRef.current + 6) {
-          setIsNavVisible(false);
-        } else if (currentY < lastScrollYRef.current - 6) {
-          setIsNavVisible(true);
-        }
-        lastScrollYRef.current = currentY;
+      if (currentY <= 80) {
+        setIsNavVisible(true);
+      } else if (currentY > lastScrollYRef.current + 6) {
+        setIsNavVisible(false);
+      } else if (currentY < lastScrollYRef.current - 6) {
+        setIsNavVisible(true);
       }
+      lastScrollYRef.current = currentY;
     };
-    handleScroll();
+
+    const handleScroll = () => {
+      if (typeof window === 'undefined' || ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(updateScrollState);
+    };
+
+    updateScrollState();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -613,7 +620,7 @@ export function Header() {
                                       : 'bg-slate-50/70 border-slate-200/80 hover:bg-white'
                                   }`}
                                 >
-                                  <div className={`w-7 h-7 sm:w-9 sm:h-9 rounded-xl ${item.iconBg} ${item.iconColor} flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform shadow-2xs [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-4 sm:[&>svg]:h-4`}>
+                                  <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white text-slate-900 border border-slate-200 flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform shadow-2xs [&>svg]:w-3.5 [&>svg]:h-3.5 sm:[&>svg]:w-4 sm:[&>svg]:h-4">
                                     {item.icon}
                                   </div>
                                   <div className="min-w-0 flex-1 space-y-0.5 sm:space-y-1">

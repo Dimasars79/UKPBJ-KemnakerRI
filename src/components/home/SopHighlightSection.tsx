@@ -290,7 +290,7 @@ export function SopHighlightSection() {
                   transition={{ duration: 0.55, delay: 0, ease: [0.22, 1, 0.36, 1] }}
                   className={activeSops.length > 1 ? 'lg:col-span-5' : 'lg:col-span-12'}
                 >
-                  <div className="relative h-full min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden bg-white/75 backdrop-blur-md text-[#0B2C5D] shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-200/90 hover:border-blue-300 flex flex-col group transition-all duration-300">
+                  <div className="relative h-full min-h-[340px] sm:min-h-[410px] rounded-2xl overflow-hidden bg-white/85 backdrop-blur-sm text-[#0B2C5D] shadow-[0_12px_36px_rgba(15,23,42,0.08)] border border-slate-200/90 hover:border-blue-300 flex flex-col group transition-all duration-300">
                     {/* Subtle Architectural Grid + Watermark Icon */}
                     <div
                       aria-hidden="true"
@@ -307,7 +307,7 @@ export function SopHighlightSection() {
                     />
 
                     {/* Top Kop Surat Header Bar */}
-                    <div className="relative z-10 bg-white/85 backdrop-blur-sm border-b border-slate-200/80 px-5 py-3.5 flex items-center justify-between gap-3">
+                    <div className="relative z-10 bg-white/90 border-b border-slate-200/80 px-5 py-3.5 flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] shrink-0">
                           <Pin className="w-3.5 h-3.5" />
@@ -332,7 +332,7 @@ export function SopHighlightSection() {
 
                     {/* Formal Document Sheet Body (Kotak Surat Kaca Transparan) */}
                     <div className="relative z-10 p-4 sm:p-5 flex-1 flex flex-col">
-                      <div className="flex-1 rounded-xl bg-white/65 backdrop-blur-sm border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex-1 rounded-xl bg-white/75 border border-slate-200/80 p-4 sm:p-5 flex flex-col justify-between">
                         {/* Metadata Header inside Sheet */}
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-200/80 text-xs">
@@ -413,9 +413,9 @@ export function SopHighlightSection() {
                         transition={{ duration: 0.5, delay: (idx + 1) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                         className="w-[82%] sm:w-[calc(50%-8px)] shrink-0 snap-start group"
                       >
-                        <div className="h-full bg-white/75 backdrop-blur-md rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-xs hover:shadow-md overflow-hidden flex flex-col transition-all duration-300">
+                        <div className="h-full bg-white/85 backdrop-blur-sm rounded-2xl border border-slate-200/90 hover:border-blue-300 shadow-xs hover:shadow-md overflow-hidden flex flex-col transition-all duration-300">
                           {/* Top Frosted White Visual Panel */}
-                          <div className="relative h-44 sm:h-48 bg-white/60 border-b border-slate-200/80 p-4 flex flex-col justify-between">
+                          <div className="relative h-44 sm:h-48 bg-white/70 border-b border-slate-200/80 p-4 flex flex-col justify-between">
                             <FileCheck2
                               aria-hidden="true"
                               className="absolute -left-4 -bottom-4 w-32 h-32 text-[#1D4ED8]/[0.06] pointer-events-none"
