@@ -307,17 +307,18 @@ export function SearchPalette({ isOpen, onClose }: SearchPaletteProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
             onClick={onClose}
-            className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-sm"
           />
 
-          {/* Command Palette Modal */}
+          {/* Command Palette Modal (Soft Slide from Top to Bottom) */}
           <div className="fixed inset-0 z-[101] flex items-start justify-center pt-[6vh] sm:pt-[10vh] px-3 sm:px-4 pointer-events-none">
             <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: -16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: -16 }}
-              transition={{ type: "spring", damping: 25, stiffness: 350 }}
+              initial={{ opacity: 0, y: -56 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -40 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl shadow-blue-950/30 border border-slate-200/80 dark:border-slate-800 overflow-hidden pointer-events-auto flex flex-col max-h-[82vh]"
             >
               {/* Search Input Area */}

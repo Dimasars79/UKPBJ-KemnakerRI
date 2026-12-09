@@ -354,6 +354,7 @@ export default function Home() {
                 {
                   href: '/monitoring',
                   image: '/ekosistem/masyarakat.png',
+                  pose2Image: '/ekosistem/masyarakat-pose2.png',
                   title: trans('Masyarakat', 'General Public'),
                   desc: trans(
                     'Lihat bagaimana anggaran negara digunakan dalam pengadaan barang/jasa pemerintah, dan pahami proses yang berjalan di baliknya.',
@@ -363,6 +364,7 @@ export default function Home() {
                 {
                   href: '/layanan',
                   image: '/ekosistem/penyedia.png',
+                  pose2Image: '/ekosistem/penyedia-pose2.png',
                   title: trans('Calon Penyedia', 'Prospective Vendors'),
                   desc: trans(
                     'Temukan peluang usaha, pahami tahapan pengadaan, dan ikuti proses dengan akses informasi yang sama bagi semua peserta.',
@@ -372,6 +374,7 @@ export default function Home() {
                 {
                   href: '/informasi/peraturan',
                   image: '/ekosistem/instansi.png',
+                  pose2Image: '/ekosistem/instansi-pose2.png',
                   title: trans('Instansi Pemerintah', 'Government Agencies'),
                   desc: trans(
                     'Temukan aplikasi, panduan, dan informasi regulasi yang mendukung setiap tahapan pengadaan di satuan kerja Anda.',
@@ -381,6 +384,7 @@ export default function Home() {
                 {
                   href: '/berita',
                   image: '/ekosistem/media.png',
+                  pose2Image: '/ekosistem/media-pose2.png',
                   title: trans('Media dan Organisasi Masyarakat', 'Media & Civil Society'),
                   desc: trans(
                     'Akses data, statistik, dan informasi pengadaan untuk mendukung pemantauan, kajian, serta penyampaian informasi kepada publik.',
@@ -407,14 +411,23 @@ export default function Home() {
                       idx % 2 === 1 ? 'sm:flex-row-reverse' : 'sm:flex-row'
                     } items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-slate-50/80 transition-colors duration-300 h-full`}
                   >
-                    <div className="relative w-36 sm:w-40 aspect-square shrink-0">
+                    <div className="group-img relative w-36 sm:w-40 aspect-square shrink-0">
                       <Image
                         src={role.image}
                         alt={role.title}
                         fill
                         sizes="(max-width: 640px) 144px, 160px"
                         unoptimized
-                        className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
+                        className="pose-frame-1 object-contain object-center transition-opacity duration-300"
+                      />
+                      <Image
+                        src={role.pose2Image}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="(max-width: 640px) 144px, 160px"
+                        unoptimized
+                        className="pose-frame-2 object-contain object-center opacity-0 transition-opacity duration-300"
                       />
                     </div>
                     <div className={`min-w-0 flex-1 text-center ${idx % 2 === 1 ? 'sm:text-right' : 'sm:text-left'}`}>
@@ -522,6 +535,31 @@ export default function Home() {
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
                     {roleCards.slice(2, 4).map((role, i) => renderRoleCard(role, i + 2))}
                   </div>
+
+                  <style jsx global>{`
+                    @keyframes poseHideShow {
+                      0%, 100% {
+                        opacity: 1;
+                      }
+                      22%, 78% {
+                        opacity: 0;
+                      }
+                    }
+                    @keyframes poseShowHide {
+                      0%, 100% {
+                        opacity: 0;
+                      }
+                      22%, 78% {
+                        opacity: 1;
+                      }
+                    }
+                    .group-img:hover .pose-frame-1 {
+                      animation: poseHideShow 1.35s ease-in-out infinite;
+                    }
+                    .group-img:hover .pose-frame-2 {
+                      animation: poseShowHide 1.35s ease-in-out infinite;
+                    }
+                  `}</style>
                 </>
               );
             })()}

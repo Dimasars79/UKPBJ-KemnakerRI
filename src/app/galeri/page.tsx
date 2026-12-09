@@ -52,60 +52,67 @@ export default function GaleriPage() {
     <div className="bg-slate-50 min-h-screen flex flex-col font-sans">
       <Header />
 
-      <main className="flex-grow pb-24 -mt-[80px] md:-mt-[88px]">
-        {/* HERO BANNER SECTION */}
-        <section className="relative pt-28 sm:pt-32 lg:pt-36 pb-16 lg:pb-20 overflow-hidden bg-gradient-to-br from-[#061B30] via-[#0B2A4A] to-[#071F36]">
-          {/* Background fine grid and ambient spotlights */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#0284c712_1px,transparent_1px),linear-gradient(to_bottom,#0284c712_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary-blue/20 rounded-full blur-[130px] pointer-events-none" />
-          <div className="absolute -bottom-10 left-10 w-80 h-80 bg-accent-gold/15 rounded-full blur-[100px] pointer-events-none" />
+      <main className="flex-grow pb-24">
+        {/* CLEAN FULL-WIDTH HD PHOTO BANNER (NO OVERLAY TEXT) */}
+        <section className="relative w-full aspect-[16/9] max-h-[78svh] overflow-hidden bg-[#041424] border-b border-slate-200/80">
+          <Image
+            src="/galeri-hero-bg.jpg"
+            alt={trans('Dokumentasi Pimpinan & Tim UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Leadership & Team Documentation')}
+            fill
+            priority
+            quality={100}
+            sizes="100vw"
+            unoptimized
+            className="object-cover object-center"
+          />
+        </section>
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div className="max-w-4xl mx-auto">
-              <FadeIn direction="up">
-                {/* Government Media Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-5 shadow-sm">
-                  <Camera className="w-3.5 h-3.5 text-cyan-300" />
-                  <span>{trans('Dokumentasi & Media Resmi UKPBJ Kemnaker', 'Official Media & Documentation UKPBJ MoM')}</span>
+        {/* EDITORIAL HEADER & TAB SWITCHER BELOW PHOTO */}
+        <section className="bg-white border-b border-slate-200/80 py-7 sm:py-9">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <FadeIn direction="up">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                <div className="max-w-2xl">
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2C5D] tracking-tight leading-snug mb-2">
+                    {trans('Galeri Foto & Video Dokumentasi', 'Photo & Video Documentation Gallery')}{' '}
+                    <span className="text-[#0284C7]">
+                      {trans('Kegiatan Kerja Pengadaan', 'Procurement Work Activities')}
+                    </span>
+                  </h1>
+
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                    {t('page_galeri.desc')}
+                  </p>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-4">
-                  {trans('Galeri Foto & Video Dokumentasi', 'Photo & Video Documentation Gallery')} <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-slate-100 to-amber-200">
-                    {trans('Kegiatan Kerja Pengadaan', 'Procurement Work Activities')}
-                  </span>
-                </h1>
-
-                <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
-                  {t('page_galeri.desc')}
-                </p>
-
                 {/* PRIMARY TAB SWITCHER BUTTONS */}
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-2.5 shrink-0">
                   <button
                     onClick={() => setActiveTab('foto')}
-                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${activeTab === 'foto'
-                        ? 'bg-gradient-to-r from-primary-blue to-blue-700 text-white shadow-xl shadow-blue-900/40 ring-2 ring-cyan-400/30 scale-102'
-                        : 'bg-white/10 hover:bg-white/15 border border-white/20 text-white backdrop-blur-md'
-                      }`}
+                    className={`inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      activeTab === 'foto'
+                        ? 'bg-gradient-to-r from-[#0B4EA2] to-[#0284C7] text-white shadow-md shadow-blue-900/20'
+                        : 'bg-slate-100 hover:bg-slate-200/80 text-[#0B2C5D] border border-slate-200/80'
+                    }`}
                   >
-                    <Camera className="w-4 h-4 text-cyan-300" />
+                    <Camera className={`w-4 h-4 ${activeTab === 'foto' ? 'text-[#38BDF8]' : 'text-[#0284C7]'}`} />
                     <span>{trans('Galeri Foto Kegiatan', 'Activity Photo Gallery')}</span>
                   </button>
 
                   <button
                     onClick={() => setActiveTab('video')}
-                    className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${activeTab === 'video'
-                        ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-xl shadow-amber-900/40 ring-2 ring-amber-300/40 scale-102'
-                        : 'bg-white/10 hover:bg-white/15 border border-white/20 text-white backdrop-blur-md'
-                      }`}
+                    className={`inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                      activeTab === 'video'
+                        ? 'bg-gradient-to-r from-[#0B4EA2] to-[#0284C7] text-white shadow-md shadow-blue-900/20'
+                        : 'bg-slate-100 hover:bg-slate-200/80 text-[#0B2C5D] border border-slate-200/80'
+                    }`}
                   >
-                    <Video className="w-4 h-4 text-slate-950" />
+                    <Video className={`w-4 h-4 ${activeTab === 'video' ? 'text-[#38BDF8]' : 'text-[#0284C7]'}`} />
                     <span>{trans('Video Dokumentasi', 'Video Documentation')}</span>
                   </button>
                 </div>
-              </FadeIn>
-            </div>
+              </div>
+            </FadeIn>
           </div>
         </section>
 

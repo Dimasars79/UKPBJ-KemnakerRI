@@ -390,11 +390,11 @@ export function Header() {
               <AnimatePresence>
                 {isLangMenuOpen && (
                   <motion.div
-                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                    transition={{ duration: 0.2, type: 'spring', stiffness: 300, damping: 25 }}
-                    className="absolute right-0 mt-2 w-36 bg-[#0A2246] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] overflow-hidden border border-white/20 z-[70] text-white"
+                    initial={{ opacity: 0, y: -16, scaleY: 0.92 }}
+                    animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                    exit={{ opacity: 0, y: -12, scaleY: 0.92 }}
+                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute right-0 mt-2 w-36 origin-top-right bg-[#0A2246] rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] overflow-hidden border border-white/20 z-[70] text-white"
                   >
                     <div className="p-1">
                       <button 
@@ -568,11 +568,11 @@ export function Header() {
                       />
 
                       <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                        transition={{ duration: 0.2 }}
-                        className="fixed inset-x-4 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-96 max-w-sm sm:max-w-none mx-auto bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.18)] rounded-2xl sm:rounded-3xl overflow-hidden z-[1051] flex flex-col max-h-[60vh] sm:max-h-[480px]"
+                        initial={{ opacity: 0, y: -24, scaleY: 0.94 }}
+                        animate={{ opacity: 1, y: 0, scaleY: 1 }}
+                        exit={{ opacity: 0, y: -18, scaleY: 0.94 }}
+                        transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                        className="fixed inset-x-4 top-16 sm:absolute sm:inset-auto sm:right-0 sm:top-full sm:mt-2.5 sm:w-96 max-w-sm sm:max-w-none mx-auto origin-top sm:origin-top-right bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(0,0,0,0.18)] rounded-2xl sm:rounded-3xl overflow-hidden z-[1051] flex flex-col max-h-[60vh] sm:max-h-[480px]"
                       >
                         {/* Header Panel */}
                         <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/90 shrink-0">
