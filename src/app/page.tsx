@@ -193,11 +193,11 @@ export default function Home() {
 
                     <div className="relative z-10 p-6 flex flex-col justify-end">
                       <div className="transform transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                        <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white group-hover:bg-[#00A19C] group-hover:border-[#00A19C] group-hover:text-[#041424] flex items-center justify-center mb-3.5 transition-colors duration-300">
+                        <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white group-hover:bg-slate-300 group-hover:border-slate-300 group-hover:text-slate-900 flex items-center justify-center mb-3.5 transition-colors duration-300">
                           <Icon className="w-4.5 h-4.5" />
                         </div>
 
-                        <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-[#5eead4] transition-colors duration-300">
+                        <h3 className="text-lg sm:text-xl font-extrabold text-white group-hover:text-slate-200 transition-colors duration-300">
                           {pillar.title}
                         </h3>
                       </div>
@@ -208,7 +208,7 @@ export default function Home() {
                             {pillar.desc}
                           </p>
 
-                          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-bold text-[#5eead4]">
+                          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-bold text-slate-300">
                             <span>{trans('Selengkapnya', 'Learn More')}</span>
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                           </div>

@@ -80,7 +80,7 @@ export function HeroSection() {
             className="w-full h-auto object-contain"
           />
         </motion.div>
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0C2D57]/60 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0B2C5D]/75 via-[#0B2C5D]/25 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B2C5D] via-[#0B2C5D]/70 via-40% to-transparent" />
       </div>
 
@@ -102,6 +102,7 @@ export function HeroSection() {
             className="object-cover object-center"
           />
         </motion.div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#153E75]/75 via-[#153E75]/25 via-30% to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#153E75]/75 via-[#153E75]/25 via-30% to-transparent" />
       </div>
 

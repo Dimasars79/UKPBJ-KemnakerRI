@@ -127,7 +127,7 @@ export const FloatingContact = () => {
 
         {/* Floating Action Button (with Headset Icon & Expand on Hover) */}
         <div 
-          className="p-1 sm:p-1.5 rounded-full border-[1.5px] sm:border-2 border-dashed border-[#38BDF8] cursor-pointer transition-all duration-300 hover:border-solid hover:shadow-[0_0_20px_rgba(56,189,248,0.45)]"
+          className="p-1 sm:p-1.5 rounded-full border-[1.5px] sm:border-2 border-dashed border-white cursor-pointer transition-all duration-300 hover:border-solid hover:shadow-[0_0_20px_rgba(255,255,255,0.45)]"
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           onClick={toggleMenu}

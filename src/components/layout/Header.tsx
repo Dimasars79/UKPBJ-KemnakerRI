@@ -412,7 +412,6 @@ export function Header() {
                           </svg>
                           <span>Indonesia</span>
                         </span>
-                        {language === 'id' && <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />}
                       </button>
                       <button 
                         onClick={() => toggleLanguage('en')}
@@ -432,7 +431,6 @@ export function Header() {
                           </svg>
                           <span>English</span>
                         </span>
-                        {language === 'en' && <div className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />}
                       </button>
                     </div>
                   </motion.div>
@@ -818,7 +816,7 @@ export function Header() {
                                 key={idx}
                                 href={sub.href}
                                 onClick={() => setDropdownOpen(false)}
-                                className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-all duration-200 group/sub"
+                                className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 border border-transparent hover:border-slate-100 transition-all duration-200 group/sub"
                               >
                                 <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 border border-slate-200/60 flex items-center justify-center text-sm flex-shrink-0 group-hover/sub:bg-primary-navy group-hover/sub:text-white group-hover/sub:border-primary-navy transition-all shadow-2xs">
                                   {sub.icon}
@@ -826,9 +824,6 @@ export function Header() {
                                 <div className="flex-1 min-w-0">
                                   <p className="text-xs font-bold text-slate-800 group-hover/sub:text-primary-blue transition-colors truncate">
                                     {sub.label}
-                                  </p>
-                                  <p className="text-[10px] text-slate-500 line-clamp-1">
-                                    {sub.desc}
                                   </p>
                                 </div>
                               </Link>
@@ -985,7 +980,6 @@ export function Header() {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <p className="font-semibold truncate">{sub.label}</p>
-                                      <p className="text-[10px] text-slate-400 truncate">{sub.desc}</p>
                                     </div>
                                   </Link>
                                 ))}

@@ -58,7 +58,7 @@ export function BeritaSection() {
               <Link
                 key={`${item.id}-${idx}`}
                 href={`/berita/${item.id}`}
-                className="group relative w-[280px] sm:w-[320px] lg:w-[350px] shrink-0 rounded-2xl overflow-hidden bg-[#061D34] border border-white/10 hover:border-[#38BDF8]/40 aspect-square block shadow-lg hover:shadow-2xl transition-all duration-300"
+                className="group relative w-[280px] sm:w-[320px] lg:w-[350px] shrink-0 rounded-2xl overflow-hidden bg-[#061D34] border border-white/10 hover:border-[#38BDF8]/50 aspect-square block shadow-lg hover:shadow-2xl transition-all duration-300"
               >
                 <Image
                   src={item.imageUrl || `/news/news-${(idx % 3) + 1}.png`}
@@ -70,24 +70,32 @@ export function BeritaSection() {
                 />
 
                 {/* Bottom Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 via-45% to-transparent group-hover:from-[#041424]/95 group-hover:via-[#041424]/60 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#041424]/90 via-[#041424]/40 via-45% to-transparent group-hover:from-[#041424]/95 group-hover:via-[#041424]/60 transition-colors duration-300" />
 
                 {/* Bottom Content Overlay */}
-                <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6 text-white">
-                  <span className="inline-block text-[11px] font-semibold text-slate-200/85 mb-1.5">
-                    {item.date}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#5eead4] transition-colors line-clamp-2 leading-snug mb-2">
-                    {item.title}
-                  </h3>
+                <div className="absolute inset-x-0 bottom-0 z-10 text-white flex flex-col justify-end">
+                  <div className="px-5 pt-5 pb-4 sm:px-6 sm:pt-6 sm:pb-5 transform transition-transform duration-300 ease-out">
+                    <span className="inline-block text-[11px] font-semibold text-slate-200/85 mb-1.5">
+                      {item.date}
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-[#38BDF8] transition-colors line-clamp-2 leading-snug mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-200/90 line-clamp-2 leading-relaxed">
+                      {item.excerpt}
+                    </p>
+                  </div>
 
-                  <p className="text-xs sm:text-sm text-slate-200/90 line-clamp-2 leading-relaxed mb-3">
-                    {item.excerpt}
-                  </p>
-
-                  <div className="flex items-center justify-end gap-2 text-xs font-bold text-[#5eead4]">
-                    <span>{trans('Baca lebih lanjut', 'Read more')}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform" />
+                  {/* Blue Gradient Bar — only on "Baca lebih lanjut" when hovered */}
+                  <div className="grid grid-rows-[0fr] opacity-0 group-hover:grid-rows-[1fr] group-hover:opacity-100 transition-all duration-300 ease-out">
+                    <div className="overflow-hidden">
+                      <div className="px-5 py-3 sm:px-6 sm:py-3.5 border-t border-white/20 bg-gradient-to-b from-[#0284C7]/95 via-[#0B4EA2]/95 to-[#0B2C5D] flex items-center justify-end">
+                        <span className="inline-flex items-center gap-2 text-xs font-bold text-white translate-x-12 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300 ease-out">
+                          <span>{trans('Baca lebih lanjut', 'Read more')}</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-300" />
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </Link>

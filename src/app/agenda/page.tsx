@@ -4,9 +4,9 @@ import React, { useState, useEffect } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { FadeIn } from '@/components/animations/FadeIn';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { AgendaCard } from '@/components/cards/AgendaCard';
+import { AgendaSpotlightSlider } from '@/components/agenda/AgendaSpotlightSlider';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Clock, MapPin, X, Building2, Video, ExternalLink, Filter } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useData } from '@/contexts/DataContext';
@@ -29,7 +29,7 @@ import { parseAgendaDate, isAgendaExpired } from '@/lib/agendaUtils';
 import { getNationalHoliday, isSunday } from '@/lib/nationalHolidays';
 
 export default function AgendaPage() {
-  const { t, trans, language } = useLanguage();
+  const { trans, language } = useLanguage();
   const { agendaList } = useData();
 
   // Real-world dynamic date state (auto-updates every minute if day changes)
@@ -204,39 +204,8 @@ export default function AgendaPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/50 pb-20 -mt-[80px] md:-mt-[88px]">
-        {/* HERO SECTION - Official Schedule & Chronology Theme */}
-        <section className="relative pt-32 sm:pt-36 lg:pt-40 pb-20 lg:py-24 overflow-hidden bg-gradient-to-br from-[#0B1528] via-[#111F3C] to-[#1A1728]">
-          {/* Chronology Radial Light & Warm Amber Glow */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.12),transparent_50%)] pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.1),transparent_50%)] pointer-events-none" />
-          <div className="absolute -bottom-10 right-1/4 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none" />
-          
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div className="max-w-4xl mx-auto">
-              <FadeIn direction="up">
-                {/* Government Agenda Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
-                  <CalendarIcon className="w-3.5 h-3.5 text-amber-300" />
-                  <span>{trans('Jadwal Resmi & Timeline Pengadaan', 'Official Schedule & Procurement Timeline')}</span>
-                </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6">
-                  {trans('Kalender Kegiatan & Agenda', 'Events & Activities Calendar')} <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-white">
-                    {trans('Unit Kerja PBJ Kemnaker', 'MoM PBJ Work Unit')}
-                  </span>
-                </h1>
-
-                <p className="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-                  {t('page_agenda.desc')}
-                </p>
-              </FadeIn>
-            </div>
-          </div>
-        </section>
-
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12 mb-12 sm:mb-16">
+      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/50">
+        <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 mb-12 sm:mb-16">
           <SectionHeading title={trans("Kalender Kegiatan Interaktif", "Interactive Events Calendar")} subtitle={trans("Pilih tanggal untuk melihat jadwal khusus pada hari tersebut", "Select a date to view special schedules for that day")} />
           
           {/* Elegant Royal Navy & Blue Frame Calendar Widget Container */}
@@ -478,8 +447,9 @@ export default function AgendaPage() {
           </div>
         </section>
 
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-14 md:mt-16">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-3 sm:gap-4 border-b border-slate-200/80 pb-4 sm:pb-6">
+        <section className="mt-10 sm:mt-14 md:mt-16">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 sm:mb-8 gap-3 sm:gap-4 border-b border-slate-200/80 pb-4 sm:pb-6">
             <div>
               <SectionHeading 
                 title={trans("Kegiatan Mendatang", "Upcoming Activities")} 
@@ -557,10 +527,32 @@ export default function AgendaPage() {
                 </div>
               )}
             </div>
+            </div>
           </div>
 
-          {/* Animated 6 Cards Slide Grid (Max 6 widgets per slide) */}
-          <div className="relative overflow-hidden min-h-[220px]">
+          {/* Full-Bleed Split-Screen Spotlight inside Kegiatan Mendatang */}
+          <AgendaSpotlightSlider
+            className="w-full"
+            agendas={filteredAgendas}
+            onSelectAgenda={(agenda) =>
+              setSelectedAgendaModal({
+                id: agenda.id,
+                title: agenda.title,
+                category: agenda.category,
+                date: agenda.date || '',
+                time: agenda.time || '09:00 WIB',
+                location: agenda.location || trans('Kemnaker RI', 'MoM RI'),
+                organizer: agenda.organizer,
+                description: agenda.description,
+                zoomUrl: agenda.zoomUrl,
+              })
+            }
+          />
+
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Animated 6 Cards Slide Grid (When items exist) */}
+            {filteredAgendas.length > 0 && (
+            <div className="relative overflow-hidden min-h-[220px] mt-8 sm:mt-10">
             <AnimatePresence mode="wait" custom={slideDirection}>
               <motion.div
                 key={currentPage}
@@ -595,11 +587,6 @@ export default function AgendaPage() {
               </motion.div>
             </AnimatePresence>
           </div>
-          
-          {filteredAgendas.length === 0 && (
-            <div className="text-center py-12 bg-white rounded-2xl border border-slate-100 text-slate-400">
-              <p className="text-sm font-medium">{trans('Tidak ada kegiatan yang sesuai dengan filter yang dipilih.', 'No activities match the selected filter.')}</p>
-            </div>
           )}
 
           {/* Slide Pagination & Indicators (When > 6 items) */}
@@ -663,6 +650,60 @@ export default function AgendaPage() {
               </div>
             </div>
           )}
+          </div>
+        </section>
+
+        {/* FORMAL RUNNING TEXT TICKER (INTERACTIVE AGENDA SERVICES) */}
+        <section
+          aria-label={trans('Informasi Layanan Agenda Interaktif', 'Interactive Agenda Service Information')}
+          className="mt-10 sm:mt-14 w-full bg-gradient-to-r from-sky-50/80 via-white to-sky-50/80 border-t border-slate-200/80 py-3.5 sm:py-4 overflow-hidden group/ticker"
+        >
+          <div className="flex w-max animate-agenda-ticker group-hover/ticker:[animation-play-state:paused]">
+            {[0, 1].map((dupIdx) => (
+              <div key={dupIdx} className="flex items-center shrink-0">
+                {[
+                  trans(
+                    'LAYANAN AGENDA INTERAKTIF UNIT KERJA PENGADAAN BARANG/JASA KEMENTERIAN KETENAGAKERJAAN RI',
+                    'INTERACTIVE AGENDA SERVICE — PROCUREMENT WORK UNIT, MINISTRY OF MANPOWER RI'
+                  ),
+                  trans(
+                    'SILAKAN PILIH TANGGAL PADA KALENDER INTERAKTIF UNTUK MELIHAT JADWAL & RINCIAN KEGIATAN RESMI',
+                    'SELECT A DATE ON THE INTERACTIVE CALENDAR TO VIEW OFFICIAL SCHEDULES & ACTIVITY DETAILS'
+                  ),
+                  trans(
+                    'INFORMASI PELAKSANAAN TENDER, AANWIJZING, BIMBINGAN TEKNIS, DAN SOSIALISASI REGULASI PBJ',
+                    'INFORMATION ON TENDERS, AANWIJZING, TECHNICAL GUIDANCE, AND PROCUREMENT REGULATIONS'
+                  ),
+                  trans(
+                    'LAYANAN KONSULTASI & HELPDESK PBJ: SENIN – KAMIS 08.00 – 16.00 WIB, JUMAT 08.00 – 16.30 WIB',
+                    'PBJ CONSULTATION & HELPDESK: MON – THU 08:00 – 16:00 WIB, FRIDAY 08:00 – 16:30 WIB'
+                  ),
+                ].map((text, itemIdx) => (
+                  <span
+                    key={`${dupIdx}-${itemIdx}`}
+                    className="inline-flex items-center gap-4 px-5 text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-[#0B2C5D] whitespace-nowrap"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] shrink-0" />
+                    <span>{text}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <style jsx>{`
+            @keyframes agendaTicker {
+              0% {
+                transform: translate3d(0, 0, 0);
+              }
+              100% {
+                transform: translate3d(-50%, 0, 0);
+              }
+            }
+            .animate-agenda-ticker {
+              animation: agendaTicker 38s linear infinite;
+            }
+          `}</style>
         </section>
 
         {/* SIMPLE DETAIL POPUP MODAL */}
