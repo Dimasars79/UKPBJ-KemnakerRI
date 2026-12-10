@@ -1,11 +1,12 @@
 "use client"
 
 import React from 'react';
+import Image from 'next/image';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ShieldCheck, Target, Users, BookOpen, Building2, Compass } from 'lucide-react';
+import { ShieldCheck, Target, Users, BookOpen, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { OrganizationChart } from '@/components/ui/OrganizationChart';
 
@@ -13,175 +14,382 @@ export default function TentangPage() {
   const { trans } = useLanguage();
 
   const values = [
-    { 
-      title: trans('Integritas', 'Integrity'), 
-      desc: trans('Bertindak jujur, transparan, dan menghindari konflik kepentingan dalam seluruh proses pengadaan.', 'Acting honestly, transparently, and avoiding conflicts of interest in all procurement processes.'), 
-      icon: <ShieldCheck className="w-6 h-6" /> 
+    {
+      title: trans('Integritas', 'Integrity'),
+      desc: trans(
+        'Bertindak jujur, transparan, dan menghindari konflik kepentingan dalam seluruh proses pengadaan.',
+        'Acting honestly, transparently, and avoiding conflicts of interest in all procurement processes.'
+      ),
+      icon: <ShieldCheck className="w-5 h-5 text-[#38BDF8]" />,
     },
-    { 
-      title: trans('Profesionalisme', 'Professionalism'), 
-      desc: trans('Menjalankan tugas dengan kompetensi tinggi dan sesuai dengan peraturan perundang-undangan.', 'Executing duties with high competence and in compliance with laws and regulations.'), 
-      icon: <Target className="w-6 h-6" /> 
+    {
+      title: trans('Profesionalisme', 'Professionalism'),
+      desc: trans(
+        'Menjalankan tugas dengan kompetensi tinggi dan sesuai dengan peraturan perundang-undangan.',
+        'Executing duties with high competence and in compliance with laws and regulations.'
+      ),
+      icon: <Target className="w-5 h-5 text-[#38BDF8]" />,
     },
-    { 
-      title: trans('Kolaboratif', 'Collaborative'), 
-      desc: trans('Membangun kerja sama yang baik dengan seluruh pihak dan pemangku kepentingan.', 'Building good cooperation with all parties and stakeholders.'), 
-      icon: <Users className="w-6 h-6" /> 
+    {
+      title: trans('Kolaboratif', 'Collaborative'),
+      desc: trans(
+        'Membangun kerja sama yang baik dengan seluruh pihak dan pemangku kepentingan.',
+        'Building good cooperation with all parties and stakeholders.'
+      ),
+      icon: <Users className="w-5 h-5 text-[#38BDF8]" />,
     },
-    { 
-      title: trans('Inovatif', 'Innovative'), 
-      desc: trans('Terus mengembangkan sistem dan metode pengadaan untuk mencapai efisiensi maksimal.', 'Continuously developing procurement systems and methods to achieve maximum efficiency.'), 
-      icon: <BookOpen className="w-6 h-6" /> 
+    {
+      title: trans('Inovatif', 'Innovative'),
+      desc: trans(
+        'Terus mengembangkan sistem dan metode pengadaan untuk mencapai efisiensi maksimal.',
+        'Continuously developing procurement systems and methods to achieve maximum efficiency.'
+      ),
+      icon: <BookOpen className="w-5 h-5 text-[#38BDF8]" />,
+    },
+  ];
+
+  const missions = [
+    trans(
+      'Meningkatkan kualitas sumber daya manusia pengadaan yang berintegritas.',
+      'Enhance the quality of procurement human resources with high integrity.'
+    ),
+    trans(
+      'Mewujudkan sistem pengadaan yang transparan dan terintegrasi berbasis teknologi informasi.',
+      'Realize a transparent and integrated IT-based procurement system.'
+    ),
+    trans(
+      'Memberikan pelayanan prima kepada seluruh pemangku kepentingan dan penyedia.',
+      'Deliver excellent service to all stakeholders and vendors.'
+    ),
+    trans(
+      'Menerapkan prinsip tata kelola pemerintahan yang baik (Good Corporate Governance).',
+      'Implement principles of Good Governance.'
+    ),
+  ];
+
+  const faqs = [
+    {
+      q: trans(
+        'Bagaimana cara mendaftar sebagai penyedia di SPSE Kemnaker?',
+        'How to register as a vendor in MoM SPSE?'
+      ),
+      a: trans(
+        'Penyedia dapat mendaftar secara online melalui portal SPSE Kemnaker, kemudian membawa dokumen asli verifikasi ke kantor LPSE/UKPBJ Kemnaker untuk aktivasi akun.',
+        'Vendors can register online through the MoM SPSE portal, then bring original verification documents to the LPSE/UKPBJ office for account activation.'
+      ),
+    },
+    {
+      q: trans(
+        'Di mana melihat jadwal pengumuman tender aktif?',
+        'Where to view active tender announcement schedules?'
+      ),
+      a: trans(
+        'Seluruh jadwal tender aktif dapat dipantau langsung melalui menu Agenda dan portal SPSE resmi Kemnaker RI secara transparan dan real-time.',
+        'All active tender schedules can be monitored directly through the Agenda menu and official SPSE portal transparently and in real-time.'
+      ),
+    },
+    {
+      q: trans(
+        'Apakah ada biaya dalam proses pengadaan barang dan jasa?',
+        'Are there any fees in the procurement process?'
+      ),
+      a: trans(
+        'Seluruh layanan pengadaan barang dan jasa serta verifikasi di UKPBJ Kemnaker adalah 100% GRATIS dan bebas dari segala bentuk pungutan liar.',
+        'All procurement and verification services at UKPBJ Kemnaker are 100% FREE and free from any illegal levies.'
+      ),
+    },
+    {
+      q: trans(
+        'Bagaimana mengajukan konsultasi pengadaan barang dan jasa?',
+        'How to request procurement consultation?'
+      ),
+      a: trans(
+        'Anda dapat menggunakan menu Layanan atau menghubungi Helpdesk UKPBJ melalui tombol kontak yang tersedia.',
+        'You can use the Services menu or contact the UKPBJ Helpdesk via the available contact button.'
+      ),
     },
   ];
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-white">
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/50 pb-20 -mt-[80px] md:-mt-[88px]">
-        {/* HERO SECTION - Institutional Grandeur */}
-        <section className="relative pt-32 sm:pt-36 lg:pt-40 pb-20 lg:pb-24 overflow-hidden bg-primary-navy">
-          {/* Architectural Background with Deep Navy Vignette Overlay */}
-          <div 
-            className="absolute inset-0 bg-[url('/gedung-kemnaker.jpg')] bg-cover bg-center bg-no-repeat opacity-25 mix-blend-luminosity scale-105"
+
+      <main className="flex-grow">
+        {/* 1. SPLIT EDITORIAL HERO + TEAM PHOTO (EDGE-TO-EDGE ATMOSPHERIC BACKGROUND) */}
+        <section className="relative bg-gradient-to-br from-[#F4F9FF] via-[#E6F1FF] to-[#D8E9FF] py-12 sm:py-16 lg:py-20 overflow-hidden border-b border-blue-100/80">
+          {/* Edge-to-Edge Ambient Aurora Glows */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-[#38BDF8]/20 blur-[120px]"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary-navy via-primary-navy/90 to-primary-navy/70 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(212,175,55,0.15),transparent_60%)] pointer-events-none" />
-          
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="max-w-4xl">
-              <FadeIn direction="up">
-                {/* Government Pill Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
-                  <Building2 className="w-3.5 h-3.5 text-amber-300" />
-                  <span>{trans('Profil & Tata Kelola Instansi', 'Institutional Profile & Governance')}</span>
-                </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 -right-20 w-[560px] h-[560px] rounded-full bg-[#0284C7]/15 blur-[130px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[360px] rounded-full bg-white/55 blur-[90px]"
+          />
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15] mb-6">
-                  {trans('Unit Kerja Pengadaan', 'Procurement Service Unit')} <br className="hidden sm:inline" />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-amber-200">
-                    {trans('Barang & Jasa Kemnaker RI', 'Goods & Services MoM RI')}
+          {/* Edge-to-Edge Dot-Matrix Pattern */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.12]"
+            style={{
+              backgroundImage: 'radial-gradient(#0B4EA2 1px, transparent 1px)',
+              backgroundSize: '24px 24px',
+            }}
+          />
+
+          {/* Edge-to-Edge Flowing Dotted Particle Ribbon Wave */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 420"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-55 sm:opacity-65"
+          >
+            <defs>
+              <linearGradient id="tentangWaveGrad" x1="0%" y1="0%" x2="100%" y2="25%">
+                <stop offset="0%" stopColor="#0B4EA2" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#0284C7" stopOpacity="0.75" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.9" />
+              </linearGradient>
+
+              <pattern id="tentangDotLarge" width="11" height="11" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="2.1" fill="white" />
+              </pattern>
+
+              <pattern id="tentangDotFine" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="2.5" cy="2.5" r="1.25" fill="white" />
+              </pattern>
+
+              <mask id="tentangDottedWaveMask">
+                <path
+                  d="M-60,110 C220,30 430,330 820,285 C1100,250 1280,150 1500,255"
+                  stroke="url(#tentangDotLarge)"
+                  strokeWidth="105"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <path
+                  d="M-60,40 C260,180 540,295 920,210 C1180,150 1340,195 1500,130"
+                  stroke="url(#tentangDotFine)"
+                  strokeWidth="68"
+                  strokeLinecap="round"
+                  fill="none"
+                  opacity="0.65"
+                />
+              </mask>
+            </defs>
+
+            <rect
+              width="1440"
+              height="420"
+              fill="url(#tentangWaveGrad)"
+              mask="url(#tentangDottedWaveMask)"
+            />
+          </svg>
+
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left: Editorial Text & Cardless Metrics */}
+              <div className="lg:col-span-6">
+                <FadeIn direction="up">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#0284C7] mb-3">
+                    {trans('Profil & Tata Kelola Instansi', 'Institutional Profile & Governance')}
                   </span>
-                </h1>
 
-                <p className="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl">
-                  {trans('Pusat keunggulan pengadaan pemerintah yang berpegang teguh pada prinsip transparansi, profesionalisme, dan akuntabilitas berstandar nasional.', 'Government procurement center of excellence firmly adhering to the principles of transparency, professionalism, and national-standard accountability.')}
-                </p>
-              </FadeIn>
+                  <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0B2C5D] tracking-tight leading-[1.12] mb-4">
+                    {trans('Unit Kerja Pengadaan Barang & Jasa Kemnaker RI', 'Procurement Work Unit of Kemnaker RI')}
+                  </h1>
+
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                    {trans(
+                      'Pusat keunggulan pengadaan pemerintah yang berpegang teguh pada prinsip transparansi, profesionalisme, dan akuntabilitas berstandar nasional.',
+                      'Government procurement center of excellence firmly adhering to the principles of transparency, professionalism, and national-standard accountability.'
+                    )}
+                  </p>
+
+                  {/* Cardless Key Metrics */}
+                  <div className="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 divide-x divide-slate-200/80 max-w-lg">
+                    <div>
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#0B2C5D] tabular-nums">44</p>
+                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">
+                        {trans('Satuan Kerja', 'Work Units')}
+                      </p>
+                    </div>
+                    <div className="pl-4 sm:pl-6">
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#0B2C5D] tabular-nums">100%</p>
+                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">e-Procurement</p>
+                    </div>
+                    <div className="pl-4 sm:pl-6">
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#0284C7]">
+                        {trans('Standar', 'National')}
+                      </p>
+                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">
+                        {trans('Nasional', 'Standard')}
+                      </p>
+                    </div>
+                  </div>
+                </FadeIn>
+              </div>
+
+              {/* Right: Bright Crisp Team Photo */}
+              <div className="lg:col-span-6">
+                <FadeIn direction="left">
+                  <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-blue-950/10 border border-slate-200/80 aspect-[16/10] bg-slate-100">
+                    <Image
+                      src="/konsultasi-ukpbj.jpg"
+                      alt={trans('Tim & Konsultasi Pengadaan UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Procurement Team')}
+                      fill
+                      priority
+                      quality={100}
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      unoptimized
+                      className="object-cover object-center"
+                    />
+                    <div className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md shadow-lg border border-slate-200/80 text-xs font-bold text-[#0B2C5D]">
+                      <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
+                      <span>{trans('Transparan & Akuntabel', 'Transparent & Accountable')}</span>
+                    </div>
+                  </div>
+                </FadeIn>
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="container mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-          {/* VISI & MISI SECTION */}
-          <div id="visi-misi" className="scroll-mt-32 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 mb-12 sm:mb-20">
-            <FadeIn direction="right" className="bg-white p-6 sm:p-10 rounded-2xl sm:rounded-3xl shadow-lg border-t-4 border-t-primary-blue">
-              <div className="flex items-center gap-3 mb-3 sm:mb-4">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 flex items-center justify-center text-primary-blue font-bold shrink-0">
-                  <Target className="w-5 h-5 text-primary-blue" />
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-primary-navy">{trans('Visi', 'Vision')}</h2>
-              </div>
-              <p className="text-slate-600 text-sm sm:text-lg leading-relaxed">
-                &quot;{trans('Menjadi Unit Kerja Pengadaan Barang/Jasa Pemerintah yang Profesional, Modern, dan Berintegritas Tinggi untuk Mewujudkan Pengadaan yang Kredibel dan Akuntabel.', 'To become a Professional, Modern, and High-Integrity Government Procurement Unit to Realize Credible and Accountable Procurement.')}&quot;
-              </p>
-            </FadeIn>
-            <FadeIn direction="left" className="bg-white p-6 sm:p-10 rounded-2xl sm:rounded-3xl shadow-lg border-t-4 border-t-accent-gold">
-              <div className="flex items-center gap-3 mb-3 sm:mb-4">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-50 flex items-center justify-center text-accent-gold font-bold shrink-0">
-                  <Compass className="w-5 h-5 text-accent-gold" />
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-primary-navy">{trans('Misi', 'Mission')}</h2>
-              </div>
-              <ul className="text-slate-600 text-xs sm:text-base space-y-2 sm:space-y-3 list-disc pl-5">
-                <li>{trans('Meningkatkan kualitas sumber daya manusia pengadaan yang berintegritas.', 'Enhance the quality of procurement human resources with high integrity.')}</li>
-                <li>{trans('Mewujudkan sistem pengadaan yang transparan dan terintegrasi berbasis teknologi informasi.', 'Realize a transparent and integrated IT-based procurement system.')}</li>
-                <li>{trans('Memberikan pelayanan prima kepada seluruh pemangku kepentingan dan penyedia.', 'Deliver excellent service to all stakeholders and vendors.')}</li>
-                <li>{trans('Menerapkan prinsip tata kelola pemerintahan yang baik (Good Corporate Governance).', 'Implement principles of Good Governance.')}</li>
-              </ul>
-            </FadeIn>
-          </div>
-
-          {/* MAKLUMAT PELAYANAN SECTION */}
-          <div id="maklumat" className="scroll-mt-32 mb-12 sm:mb-20">
-            <FadeIn direction="up">
-              <div className="bg-gradient-to-br from-[#0B1D3A] via-[#102A54] to-[#0A1830] rounded-3xl p-6 sm:p-12 text-white shadow-xl relative overflow-hidden border border-white/10">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-accent-gold/10 rounded-full blur-[100px] pointer-events-none" />
-                <div className="max-w-3xl mx-auto text-center relative z-10">
-                  <h3 className="text-xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-3 sm:mb-4">
-                    {trans('Maklumat Pelayanan UKPBJ Kemnaker RI', 'Service Charter of UKPBJ MoM RI')}
-                  </h3>
-                  <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-transparent via-accent-gold to-transparent mx-auto mb-4 sm:mb-6" />
-                  <blockquote className="text-slate-200 text-xs sm:text-lg italic leading-relaxed font-medium">
-                    &quot;{trans('Dengan ini, kami pimpinan dan seluruh jajaran Unit Kerja Pengadaan Barang/Jasa Kementerian Ketenagakerjaan RI menyatakan sanggup menyelenggarakan pelayanan pengadaan sesuai standar pelayanan yang telah ditetapkan, dan apabila tidak menepati janji ini, kami siap menerima sanksi sesuai peraturan perundang-undangan yang berlaku.', 'We, the leadership and staff of the Goods/Services Procurement Unit of the Ministry of Manpower RI, declare our commitment to providing procurement services according to established service standards, and should we fail to fulfill this promise, we are prepared to accept sanctions in accordance with applicable laws and regulations.')}&quot;
+        {/* 2. OPEN EDITORIAL VISI & MISI */}
+        <section id="visi-misi" className="scroll-mt-28 py-14 sm:py-20 bg-white border-t border-slate-100">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+              {/* Left: Visi Quote */}
+              <div className="lg:col-span-5">
+                <FadeIn direction="up">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#0284C7] mb-3">
+                    {trans('Visi', 'Vision')}
+                  </span>
+                  <blockquote className="border-l-[3px] border-[#0B4EA2] pl-5 sm:pl-6 text-lg sm:text-xl font-bold text-[#0B2C5D] leading-relaxed">
+                    &ldquo;
+                    {trans(
+                      'Menjadi Unit Kerja Pengadaan Barang/Jasa Pemerintah yang Profesional, Modern, dan Berintegritas Tinggi untuk Mewujudkan Pengadaan yang Kredibel dan Akuntabel.',
+                      'To become a Professional, Modern, and High-Integrity Government Procurement Unit to Realize Credible and Accountable Procurement.'
+                    )}
+                    &rdquo;
                   </blockquote>
-                </div>
+                </FadeIn>
               </div>
-            </FadeIn>
-          </div>
 
-          <SectionHeading title={trans('Nilai-Nilai Dasar', 'Core Values')} subtitle={trans('Prinsip yang kami pegang teguh dalam setiap pelaksanaan tugas', 'Principles we firmly uphold in every task execution')} />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mt-8 sm:mt-12 mb-12 sm:mb-20">
-            {values.map((val, idx) => (
-              <FadeIn key={idx} direction="up" delay={idx * 0.1} className="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-100 text-center group hover:shadow-xl transition-all duration-300">
-                <div className="w-11 h-11 sm:w-16 sm:h-16 bg-blue-50 text-primary-blue rounded-xl sm:rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-6 group-hover:bg-primary-blue group-hover:text-white transition-colors duration-300 shrink-0 shadow-2xs">
-                  {val.icon}
-                </div>
-                <h3 className="font-bold text-xs sm:text-lg text-primary-navy mb-1 sm:mb-3">{val.title}</h3>
-                <p className="text-[11px] sm:text-sm text-slate-500 leading-relaxed line-clamp-3 sm:line-clamp-none">{val.desc}</p>
-              </FadeIn>
-            ))}
-          </div>
-          
-          {/* STRUKTUR ORGANISASI SECTION - Elegant Dark Blue & Black Frame */}
-          <div id="struktur-organisasi" className="scroll-mt-32 relative rounded-2xl sm:rounded-3xl p-[2px] bg-gradient-to-br from-[#0F2C59] via-[#020617] to-[#1E3A8A] shadow-xl shadow-slate-950/10 mb-12 sm:mb-20 overflow-hidden">
-            <div className="bg-white p-4 sm:p-6 md:p-8 lg:p-10 rounded-[calc(1rem-2px)] sm:rounded-[calc(1.5rem-2px)] relative overflow-hidden">
-              {/* Top Accent Gradient Bar */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0F2C59] via-[#1E3A8A] to-[#020617]" />
-              
-              <SectionHeading 
-                title={trans('Struktur Organisasi', 'Organizational Structure')} 
-                subtitle={trans('Bagan struktur kepengurusan UKPBJ', 'UKPBJ management structure chart')} 
-              />
-              <div className="mt-5 sm:mt-8 overflow-x-auto">
-                <OrganizationChart />
+              {/* Right: Numbered Misi List */}
+              <div className="lg:col-span-7">
+                <FadeIn direction="up" delay={0.08}>
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#0284C7] mb-3">
+                    {trans('Misi', 'Mission')}
+                  </span>
+                  <div className="divide-y divide-slate-200/80 border-y border-slate-200/80">
+                    {missions.map((mission, idx) => (
+                      <div key={idx} className="py-4 flex items-start gap-4">
+                        <span className="text-xs font-extrabold font-mono text-[#0284C7] pt-1 shrink-0">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                          {mission}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </FadeIn>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* FAQ SECTION */}
-          <div id="faq" className="scroll-mt-32 mb-10">
-            <SectionHeading title={trans('Pertanyaan Umum (FAQ)', 'Frequently Asked Questions (FAQ)')} subtitle={trans('Informasi seputar pertanyaan yang sering diajukan terkait UKPBJ', 'Information on frequently asked questions about UKPBJ')} />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6 mt-5 sm:mt-10">
-              <FadeIn direction="up" delay={0.1} className="bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl shadow-xs border border-slate-200/80">
-                <h4 className="text-xs sm:text-base font-bold text-primary-navy mb-1 sm:mb-2">{trans('Bagaimana cara mendaftar sebagai penyedia di SPSE Kemnaker?', 'How to register as a vendor in MoM SPSE?')}</h4>
-                <p className="text-[11px] sm:text-sm text-slate-500 leading-relaxed">
-                  {trans('Penyedia dapat mendaftar secara online melalui portal SPSE Kemnaker, kemudian membawa dokumen asli verifikasi ke kantor LPSE/UKPBJ Kemnaker untuk aktivasi akun.', 'Vendors can register online through the MoM SPSE portal, then bring original verification documents to the LPSE/UKPBJ office for account activation.')}
-                </p>
-              </FadeIn>
-              <FadeIn direction="up" delay={0.2} className="bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl shadow-xs border border-slate-200/80">
-                <h4 className="text-xs sm:text-base font-bold text-primary-navy mb-1 sm:mb-2">{trans('Di mana melihat jadwal pengumuman tender aktif?', 'Where to view active tender announcement schedules?')}</h4>
-                <p className="text-[11px] sm:text-sm text-slate-500 leading-relaxed">
-                  {trans('Seluruh jadwal tender aktif dapat dipantau langsung melalui menu Agenda dan portal SPSE resmi Kemnaker RI secara transparan dan real-time.', 'All active tender schedules can be monitored directly through the Agenda menu and official SPSE portal transparently and in real-time.')}
-                </p>
-              </FadeIn>
-              <FadeIn direction="up" delay={0.3} className="bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl shadow-xs border border-slate-200/80">
-                <h4 className="text-xs sm:text-base font-bold text-primary-navy mb-1 sm:mb-2">{trans('Apakah ada biaya dalam proses pengadaan barang dan jasa?', 'Are there any fees in the procurement process?')}</h4>
-                <p className="text-[11px] sm:text-sm text-slate-500 leading-relaxed">
-                  {trans('Seluruh layanan pengadaan barang dan jasa serta verifikasi di UKPBJ Kemnaker adalah 100% GRATIS dan bebas dari segala bentuk pungutan liar.', 'All procurement and verification services at UKPBJ Kemnaker are 100% FREE and free from any illegal levies.')}
-                </p>
-              </FadeIn>
-              <FadeIn direction="up" delay={0.4} className="bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl shadow-xs border border-slate-200/80">
-                <h4 className="text-xs sm:text-base font-bold text-primary-navy mb-1 sm:mb-2">{trans('Bagaimana mengajukan konsultasi pengadaan barang dan jasa?', 'How to request procurement consultation?')}</h4>
-                <p className="text-[11px] sm:text-sm text-slate-500 leading-relaxed">
-                  {trans('Anda dapat menggunakan menu Layanan > Klinik Pengadaan atau menghubungi Helpdesk UKPBJ melalui tombol kontak WhatsApp yang tersedia.', 'You can use the Services > Procurement Clinic menu or contact the UKPBJ Helpdesk via the available WhatsApp button.')}
-                </p>
-              </FadeIn>
+        {/* 3. FULL-BLEED DEEP NAVY MAKLUMAT PELAYANAN & NILAI DASAR */}
+        <section id="maklumat" className="scroll-mt-28 py-16 sm:py-20 bg-[#041424] text-white relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-72 rounded-full bg-[#0284C7]/15 blur-[120px]"
+          />
+
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
+            <FadeIn direction="up">
+              <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-14">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-2.5">
+                  {trans('Komitmen Pelayanan Publik', 'Public Service Commitment')}
+                </span>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-4">
+                  {trans('Maklumat Pelayanan UKPBJ Kemnaker RI', 'Service Charter of UKPBJ MoM RI')}
+                </h2>
+                <blockquote className="text-slate-300 text-xs sm:text-base italic leading-relaxed">
+                  &ldquo;
+                  {trans(
+                    'Dengan ini, kami pimpinan dan seluruh jajaran Unit Kerja Pengadaan Barang/Jasa Kementerian Ketenagakerjaan RI menyatakan sanggup menyelenggarakan pelayanan pengadaan sesuai standar pelayanan yang telah ditetapkan, dan apabila tidak menepati janji ini, kami siap menerima sanksi sesuai peraturan perundang-undangan yang berlaku.',
+                    'We, the leadership and staff of the Goods/Services Procurement Unit of the Ministry of Manpower RI, declare our commitment to providing procurement services according to established service standards, and should we fail to fulfill this promise, we are prepared to accept sanctions in accordance with applicable laws and regulations.'
+                  )}
+                  &rdquo;
+                </blockquote>
+              </div>
+            </FadeIn>
+
+            {/* 4 Core Values — Hairline Grid */}
+            <FadeIn direction="up" delay={0.08}>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden">
+                {values.map((val, idx) => (
+                  <div
+                    key={idx}
+                    className="p-6 bg-[#041424] hover:bg-[#07203B] transition-colors flex flex-col justify-between gap-4"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                      {val.icon}
+                    </div>
+                    <div>
+                      <h3 className="text-base font-bold text-white mb-1.5">{val.title}</h3>
+                      <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">{val.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* 4. STRUKTUR ORGANISASI & FAQ */}
+        <section className="py-14 sm:py-20 bg-gradient-to-b from-white via-sky-50/35 to-white">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl space-y-16">
+            {/* Struktur Organisasi */}
+            <div id="struktur-organisasi" className="scroll-mt-28">
+              <SectionHeading
+                title={trans('Struktur Organisasi', 'Organizational Structure')}
+                subtitle={trans('Bagan struktur kepengurusan UKPBJ', 'UKPBJ management structure chart')}
+              />
+              <div className="mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-8 border border-slate-200/80 shadow-lg shadow-blue-950/5 overflow-x-auto">
+                <OrganizationChart />
+              </div>
+            </div>
+
+            {/* FAQ Section — Clean Open Grid */}
+            <div id="faq" className="scroll-mt-28">
+              <SectionHeading
+                title={trans('Pertanyaan Umum (FAQ)', 'Frequently Asked Questions (FAQ)')}
+                subtitle={trans(
+                  'Informasi seputar pertanyaan yang sering diajukan terkait UKPBJ',
+                  'Information on frequently asked questions about UKPBJ'
+                )}
+              />
+              <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200/80 border border-slate-200/80 rounded-2xl overflow-hidden">
+                {faqs.map((item, idx) => (
+                  <div key={idx} className="bg-white p-5 sm:p-7 hover:bg-sky-50/40 transition-colors">
+                    <h4 className="text-sm sm:text-base font-bold text-[#0B2C5D] mb-2">{item.q}</h4>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }

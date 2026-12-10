@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 /**
- * Stagger Container & Items for Homepage Scroll Animation.
- * Aktif eksklusif di beranda ("/") untuk animasi kartu berurutan yang halus.
+ * Stagger Container & Items for Scroll Animation.
+ * Aktif di seluruh halaman publik (kecuali /admin) untuk animasi kartu berurutan yang seragam dengan Beranda.
  */
 export function StaggerContainer({
   children,
@@ -16,9 +16,9 @@ export function StaggerContainer({
   className?: string;
 }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isAnimated = !pathname?.startsWith("/admin");
 
-  if (!isHome) {
+  if (!isAnimated) {
     return <div className={className}>{children}</div>;
   }
 
@@ -26,7 +26,7 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25, margin: "0px 0px -80px 0px" }}
+      viewport={{ once: false, amount: 0.12 }}
       variants={{
         visible: {
           transition: {
@@ -49,22 +49,24 @@ export function StaggerItem({
   className?: string;
 }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isAnimated = !pathname?.startsWith("/admin");
 
-  if (!isHome) {
+  if (!isAnimated) {
     return <div className={className}>{children}</div>;
   }
 
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 12 },
+        hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+          filter: "blur(0px)",
+          transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
         },
       }}
+      style={{ willChange: "transform, opacity, filter" }}
       className={className}
     >
       {children}

@@ -67,16 +67,16 @@ export const OrganizationChart = () => {
         'Coordinate transparent and accountable procurement implementation.',
         'Foster institutional partnerships with LKPP and supervisory bodies.'
       ],
-      icon: <Landmark className="w-6 h-6 text-amber-300" />,
+      icon: <Landmark className="w-6 h-6 text-[#38BDF8]" />,
       theme: {
-        cardBg: 'bg-gradient-to-r from-primary-navy via-[#1E3A8A] to-[#172554] text-white',
-        border: 'border-blue-500/50',
-        accentBar: 'bg-gradient-to-r from-amber-300 to-yellow-400',
-        iconBg: 'bg-white/10 ring-1 ring-white/20',
-        iconColor: 'text-amber-300',
-        badgeBg: 'bg-amber-400/20',
-        badgeText: 'text-amber-300 border border-amber-400/30',
-        hoverShadow: 'hover:shadow-xl hover:shadow-blue-950/30 hover:border-amber-400'
+        cardBg: 'bg-gradient-to-r from-[#041424] via-[#0B2C5D] to-[#0B4EA2] text-white',
+        border: 'border-[#38BDF8]/40',
+        accentBar: 'bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#0284C7]',
+        iconBg: 'bg-white/10 ring-1 ring-[#38BDF8]/30',
+        iconColor: 'text-[#38BDF8]',
+        badgeBg: 'bg-[#38BDF8]/15',
+        badgeText: 'text-[#38BDF8] border border-[#38BDF8]/30',
+        hoverShadow: 'hover:shadow-xl hover:shadow-blue-950/30 hover:border-[#38BDF8]'
       }
     },
     kepalaBagian: {
@@ -99,16 +99,16 @@ export const OrganizationChart = () => {
         'Monitor procedural compliance with government regulations.',
         'Compile periodic performance reports for the Head of UKPBJ.'
       ],
-      icon: <FileText className="w-5 h-5 text-blue-600" />,
+      icon: <FileText className="w-5 h-5 text-[#0B4EA2]" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-blue-200 hover:border-blue-400',
-        accentBar: 'bg-blue-600',
-        iconBg: 'bg-blue-50 ring-1 ring-blue-200',
-        iconColor: 'text-blue-600',
-        badgeBg: 'bg-blue-50',
-        badgeText: 'text-blue-700 border border-blue-200',
-        hoverShadow: 'hover:shadow-lg hover:shadow-blue-500/10'
+        cardBg: 'bg-sky-50/90 text-[#0B2C5D]',
+        border: 'border-[#0B4EA2]/35 hover:border-[#0B4EA2]',
+        accentBar: 'bg-[#0B4EA2]',
+        iconBg: 'bg-white ring-1 ring-[#0B4EA2]/20',
+        iconColor: 'text-[#0B4EA2]',
+        badgeBg: 'bg-white',
+        badgeText: 'text-[#0B4EA2] border border-[#0B4EA2]/25',
+        hoverShadow: 'hover:shadow-lg hover:shadow-blue-900/10'
       }
     },
     sekretariat: {
@@ -135,16 +135,16 @@ export const OrganizationChart = () => {
         'Supplies, office facilities, and BMN asset management.',
         'Performance and administrative activity reporting.'
       ],
-      icon: <Users className="w-5 h-5 text-purple-600" />,
+      icon: <Users className="w-5 h-5 text-[#0284C7]" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-purple-200 hover:border-purple-400',
-        accentBar: 'bg-purple-600',
-        iconBg: 'bg-purple-50 ring-1 ring-purple-200',
-        iconColor: 'text-purple-600',
-        badgeBg: 'bg-purple-50',
-        badgeText: 'text-purple-700 border border-purple-200',
-        hoverShadow: 'hover:shadow-lg hover:shadow-purple-500/10'
+        cardBg: 'bg-white text-[#0B2C5D]',
+        border: 'border-sky-200/90 hover:border-[#0284C7]',
+        accentBar: 'bg-[#0284C7]',
+        iconBg: 'bg-sky-50 ring-1 ring-sky-200',
+        iconColor: 'text-[#0284C7]',
+        badgeBg: 'bg-sky-50',
+        badgeText: 'text-[#0B4EA2] border border-sky-200',
+        hoverShadow: 'hover:shadow-lg hover:shadow-sky-500/10'
       }
     },
     pengelolaanPbj: {
@@ -171,16 +171,16 @@ export const OrganizationChart = () => {
         'Ensuring compliance with procurement regulations and governance standards.',
         'Monitoring and evaluating selection timeline milestone compliance.'
       ],
-      icon: <Handshake className="w-5 h-5 text-emerald-600" />,
+      icon: <Handshake className="w-5 h-5 text-[#0284C7]" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-emerald-200 hover:border-emerald-400',
-        accentBar: 'bg-emerald-600',
-        iconBg: 'bg-emerald-50 ring-1 ring-emerald-200',
-        iconColor: 'text-emerald-600',
-        badgeBg: 'bg-emerald-50',
-        badgeText: 'text-emerald-700 border border-emerald-200',
-        hoverShadow: 'hover:shadow-lg hover:shadow-emerald-500/10'
+        cardBg: 'bg-white text-[#0B2C5D]',
+        border: 'border-sky-200/90 hover:border-[#0284C7]',
+        accentBar: 'bg-[#0284C7]',
+        iconBg: 'bg-sky-50 ring-1 ring-sky-200',
+        iconColor: 'text-[#0284C7]',
+        badgeBg: 'bg-sky-50',
+        badgeText: 'text-[#0B4EA2] border border-sky-200',
+        hoverShadow: 'hover:shadow-lg hover:shadow-sky-500/10'
       }
     },
     pokja1: {
@@ -196,15 +196,15 @@ export const OrganizationChart = () => {
       tugasId: [],
       tugasEn: [],
       clickable: false,
-      icon: <FileText className="w-4.5 h-4.5 text-emerald-600" />,
+      icon: <FileText className="w-4.5 h-4.5 text-slate-600" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-emerald-200',
-        accentBar: 'bg-emerald-600',
-        iconBg: 'bg-emerald-50 ring-1 ring-emerald-200',
-        iconColor: 'text-emerald-600',
-        badgeBg: 'bg-emerald-50',
-        badgeText: 'text-emerald-700 border border-emerald-200',
+        cardBg: 'bg-slate-50/90 text-slate-800',
+        border: 'border-slate-200',
+        accentBar: 'bg-slate-300',
+        iconBg: 'bg-white ring-1 ring-slate-200',
+        iconColor: 'text-slate-600',
+        badgeBg: 'bg-white',
+        badgeText: 'text-slate-600 border border-slate-200',
         hoverShadow: ''
       }
     },
@@ -221,15 +221,15 @@ export const OrganizationChart = () => {
       tugasId: [],
       tugasEn: [],
       clickable: false,
-      icon: <FileText className="w-4.5 h-4.5 text-emerald-600" />,
+      icon: <FileText className="w-4.5 h-4.5 text-slate-600" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-emerald-200',
-        accentBar: 'bg-emerald-600',
-        iconBg: 'bg-emerald-50 ring-1 ring-emerald-200',
-        iconColor: 'text-emerald-600',
-        badgeBg: 'bg-emerald-50',
-        badgeText: 'text-emerald-700 border border-emerald-200',
+        cardBg: 'bg-slate-50/90 text-slate-800',
+        border: 'border-slate-200',
+        accentBar: 'bg-slate-300',
+        iconBg: 'bg-white ring-1 ring-slate-200',
+        iconColor: 'text-slate-600',
+        badgeBg: 'bg-white',
+        badgeText: 'text-slate-600 border border-slate-200',
         hoverShadow: ''
       }
     },
@@ -251,16 +251,16 @@ export const OrganizationChart = () => {
         'Strengthening UKPBJ institutional capacity and governance.',
         'Developing PBJ human resource capacity and competence.'
       ],
-      icon: <Settings className="w-5 h-5 text-orange-600" />,
+      icon: <Settings className="w-5 h-5 text-[#0284C7]" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-orange-200 hover:border-orange-400',
-        accentBar: 'bg-orange-600',
-        iconBg: 'bg-orange-50 ring-1 ring-orange-200',
-        iconColor: 'text-orange-600',
-        badgeBg: 'bg-orange-50',
-        badgeText: 'text-orange-700 border border-orange-200',
-        hoverShadow: 'hover:shadow-lg hover:shadow-orange-500/10'
+        cardBg: 'bg-white text-[#0B2C5D]',
+        border: 'border-sky-200/90 hover:border-[#0284C7]',
+        accentBar: 'bg-[#0284C7]',
+        iconBg: 'bg-sky-50 ring-1 ring-sky-200',
+        iconColor: 'text-[#0284C7]',
+        badgeBg: 'bg-sky-50',
+        badgeText: 'text-[#0B4EA2] border border-sky-200',
+        hoverShadow: 'hover:shadow-lg hover:shadow-sky-500/10'
       }
     },
     sdm: {
@@ -287,16 +287,16 @@ export const OrganizationChart = () => {
         'Monitoring and evaluating JF PPBJ operational assignments.',
         'Planning training programs, workshops, and competency certifications.'
       ],
-      icon: <GraduationCap className="w-4.5 h-4.5 text-amber-600" />,
+      icon: <GraduationCap className="w-4.5 h-4.5 text-slate-600" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-amber-200 hover:border-amber-400',
-        accentBar: 'bg-amber-500',
-        iconBg: 'bg-amber-50 ring-1 ring-amber-200',
-        iconColor: 'text-amber-600',
-        badgeBg: 'bg-amber-50',
-        badgeText: 'text-amber-700 border border-amber-200',
-        hoverShadow: 'hover:shadow-md hover:shadow-amber-500/15'
+        cardBg: 'bg-slate-50/90 text-slate-800',
+        border: 'border-slate-200 hover:border-[#0284C7]/60',
+        accentBar: 'bg-slate-300',
+        iconBg: 'bg-white ring-1 ring-slate-200',
+        iconColor: 'text-slate-600',
+        badgeBg: 'bg-white',
+        badgeText: 'text-slate-600 border border-slate-200',
+        hoverShadow: 'hover:shadow-md hover:shadow-blue-900/5'
       }
     },
     kelembagaan: {
@@ -327,16 +327,16 @@ export const OrganizationChart = () => {
         'Coordinating PBJ audits, P3DN programs, SMAP, and Clearing House.',
         'Compiling periodic activity reports (monthly, quarterly, annually).'
       ],
-      icon: <Building2 className="w-4.5 h-4.5 text-amber-600" />,
+      icon: <Building2 className="w-4.5 h-4.5 text-slate-600" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-amber-200 hover:border-amber-400',
-        accentBar: 'bg-amber-500',
-        iconBg: 'bg-amber-50 ring-1 ring-amber-200',
-        iconColor: 'text-amber-600',
-        badgeBg: 'bg-amber-50',
-        badgeText: 'text-amber-700 border border-amber-200',
-        hoverShadow: 'hover:shadow-md hover:shadow-amber-500/15'
+        cardBg: 'bg-slate-50/90 text-slate-800',
+        border: 'border-slate-200 hover:border-[#0284C7]/60',
+        accentBar: 'bg-slate-300',
+        iconBg: 'bg-white ring-1 ring-slate-200',
+        iconColor: 'text-slate-600',
+        badgeBg: 'bg-white',
+        badgeText: 'text-slate-600 border border-slate-200',
+        hoverShadow: 'hover:shadow-md hover:shadow-blue-900/5'
       }
     },
     spse: {
@@ -359,15 +359,15 @@ export const OrganizationChart = () => {
         'Advancing end-to-end digitalization across all procurement process stages.',
         'Providing technical helpdesk and advisory services for all procurement system users.'
       ],
-      icon: <ShieldCheck className="w-5 h-5 text-sky-600" />,
+      icon: <ShieldCheck className="w-5 h-5 text-[#0284C7]" />,
       theme: {
-        cardBg: 'bg-white text-slate-800',
-        border: 'border-sky-200 hover:border-sky-400',
-        accentBar: 'bg-sky-600',
+        cardBg: 'bg-white text-[#0B2C5D]',
+        border: 'border-sky-200/90 hover:border-[#0284C7]',
+        accentBar: 'bg-[#0284C7]',
         iconBg: 'bg-sky-50 ring-1 ring-sky-200',
-        iconColor: 'text-sky-600',
+        iconColor: 'text-[#0284C7]',
         badgeBg: 'bg-sky-50',
-        badgeText: 'text-sky-700 border border-sky-200',
+        badgeText: 'text-[#0B4EA2] border border-sky-200',
         hoverShadow: 'hover:shadow-lg hover:shadow-sky-500/10'
       }
     }
@@ -463,10 +463,10 @@ export const OrganizationChart = () => {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setSelectedNode(nodes.kepalaUkpbj)}
-              className="cursor-pointer rounded-2xl p-4 sm:p-4.5 bg-gradient-to-r from-primary-navy via-[#1E3A8A] to-[#172554] text-white shadow-lg shadow-blue-950/20 border-2 border-blue-500/40 hover:border-amber-400 transition-all duration-200 relative group overflow-hidden"
+              className="cursor-pointer rounded-2xl p-4 sm:p-4.5 bg-gradient-to-r from-[#041424] via-[#0B2C5D] to-[#0B4EA2] text-white shadow-lg shadow-blue-950/20 border-2 border-[#38BDF8]/40 hover:border-[#38BDF8] transition-all duration-200 relative group overflow-hidden"
             >
-              {/* Gold Top Strip */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500" />
+              {/* Sky-Blue Top Strip */}
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#0284C7]" />
 
               <div className="flex items-center justify-between gap-3.5 pt-0.5">
                 <div className="flex items-center gap-3.5 flex-1 min-w-0">
@@ -486,7 +486,7 @@ export const OrganizationChart = () => {
                 </div>
 
                 {/* Detail / Info icon */}
-                <div className="shrink-0 text-amber-300/70 group-hover:text-amber-300 transition-colors">
+                <div className="shrink-0 text-[#38BDF8]/75 group-hover:text-[#38BDF8] transition-colors">
                   <Info className="w-4 h-4" />
                 </div>
               </div>
@@ -517,30 +517,30 @@ export const OrganizationChart = () => {
             <div className="h-[2px] bg-slate-400 rounded-full mx-[12.5%] relative">
               {/* Branch 1 -> Sekretariat (0%) */}
               <div className="absolute left-0 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-purple-600 -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-400" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-500" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
+                <div className="w-[2px] h-8 bg-slate-300" />
+                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
               </div>
 
               {/* Branch 2 -> Tim Pengelolaan PBJ (33.33%) */}
               <div className="absolute left-[33.33%] -translate-x-1/2 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-emerald-600 -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-400" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-500" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
+                <div className="w-[2px] h-8 bg-slate-300" />
+                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
               </div>
 
               {/* Branch 3 -> Tim Kelembagaan & SDM (66.66%) */}
               <div className="absolute left-[66.66%] -translate-x-1/2 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-orange-600 -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-400" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-500" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
+                <div className="w-[2px] h-8 bg-slate-300" />
+                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
               </div>
 
               {/* Branch 4 -> Tim Layanan SPSE (100%) */}
               <div className="absolute right-0 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-sky-600 -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-400" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-500" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
+                <div className="w-[2px] h-8 bg-slate-300" />
+                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
               </div>
             </div>
           </div>
@@ -570,8 +570,8 @@ export const OrganizationChart = () => {
 
               {/* Arrow to Tim POKJA 1 */}
               <div className="flex flex-col items-center my-2.5">
-                <div className="w-[2px] h-7 bg-emerald-500" />
-                <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-emerald-600" />
+                <div className="w-[2px] h-7 bg-slate-300" />
+                <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
               </div>
 
               {/* Middle: Tim POKJA 1 */}
@@ -581,8 +581,8 @@ export const OrganizationChart = () => {
 
               {/* Arrow to Tim POKJA 2 */}
               <div className="flex flex-col items-center my-2.5">
-                <div className="w-[2px] h-7 bg-emerald-500" />
-                <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-emerald-600" />
+                <div className="w-[2px] h-7 bg-slate-300" />
+                <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
               </div>
 
               {/* Bottom: Tim POKJA 2 */}
@@ -602,18 +602,18 @@ export const OrganizationChart = () => {
 
               {/* Fork branch to SDM and Kelembagaan */}
               <div className="w-full relative mt-1.5 mb-2.5">
-                <div className="w-[2px] h-6 bg-orange-400 mx-auto" />
+                <div className="w-[2px] h-6 bg-slate-300 mx-auto" />
                 {/* Horizontal branch */}
-                <div className="h-[2px] bg-orange-400 rounded-full mx-[25%] relative">
+                <div className="h-[2px] bg-slate-300 rounded-full mx-[25%] relative">
                   {/* Left branch -> SDM */}
                   <div className="absolute left-0 top-0 flex flex-col items-center">
-                    <div className="w-[2px] h-5 bg-orange-400" />
-                    <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-orange-500" />
+                    <div className="w-[2px] h-5 bg-slate-300" />
+                    <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
                   </div>
                   {/* Right branch -> Kelembagaan */}
                   <div className="absolute right-0 top-0 flex flex-col items-center">
-                    <div className="w-[2px] h-5 bg-orange-400" />
-                    <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-orange-500" />
+                    <div className="w-[2px] h-5 bg-slate-300" />
+                    <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
                   </div>
                 </div>
               </div>

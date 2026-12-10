@@ -14,8 +14,8 @@ interface FadeInProps {
 
 /**
  * Scroll-driven Reveal Animation.
- * Dikhususkan aktif hanya pada Beranda ("/") agar performa halaman lain (admin, monitoring, dll.)
- * tetap 100% cepat tanpa beban observer atau frame drop.
+ * Aktif di seluruh halaman publik agar transisi elemen seragam dengan Beranda,
+ * sementara halaman admin tetap instan tanpa beban observer.
  */
 export function FadeIn({
   children,
@@ -25,9 +25,9 @@ export function FadeIn({
   forceAnimate = false,
 }: FadeInProps) {
   const pathname = usePathname();
-  const isHome = pathname === "/" || forceAnimate;
+  const isAnimated = !pathname?.startsWith("/admin") || forceAnimate;
 
-  if (!isHome) {
+  if (!isAnimated) {
     return <div className={className}>{children}</div>;
   }
 
@@ -43,7 +43,7 @@ export function FadeIn({
     <motion.div
       initial={{ opacity: 0, filter: 'blur(8px)', ...directions[direction] }}
       whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0 }}
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.12 }}
       transition={{
         duration: 0.6,
         delay,
