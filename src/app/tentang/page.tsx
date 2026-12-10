@@ -1,7 +1,8 @@
 "use client"
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FadeIn } from '@/components/animations/FadeIn';
@@ -12,6 +13,37 @@ import { OrganizationChart } from '@/components/ui/OrganizationChart';
 
 export default function TentangPage() {
   const { trans } = useLanguage();
+  const [activePhoto, setActivePhoto] = useState(0);
+
+  const heroPhotos = [
+    {
+      src: '/konsultasi-ukpbj.jpg',
+      alt: trans('Tim & Konsultasi Pengadaan UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Procurement Team'),
+      badge: trans('Transparan & Akuntabel', 'Transparent & Accountable'),
+    },
+    {
+      src: '/galeri-hero-bg.jpg',
+      alt: trans('Pimpinan dan Jajaran UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Leadership & Team'),
+      badge: trans('Sinergi Tata Kelola', 'Governance Synergy'),
+    },
+    {
+      src: '/lapangan-pengadaan.jpg',
+      alt: trans('Pengawasan Lapangan Pengadaan Kemnaker RI', 'MoM RI Field Procurement Supervision'),
+      badge: trans('Pengawasan & Mutu', 'Quality & Supervision'),
+    },
+    {
+      src: '/gedung-kemnaker.jpg',
+      alt: trans('Gedung Kementerian Ketenagakerjaan Republik Indonesia', 'Ministry of Manpower RI Building'),
+      badge: trans('Kemnaker RI', 'Ministry of Manpower RI'),
+    },
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActivePhoto((prev) => (prev + 1) % 4);
+    }, 10000);
+    return () => clearInterval(timer);
+  }, [activePhoto]);
 
   const values = [
     {
@@ -141,18 +173,18 @@ export default function TentangPage() {
             }}
           />
 
-          {/* Edge-to-Edge Flowing Dotted Particle Ribbon Wave */}
+          {/* Edge-to-Edge Flowing Dotted Particle Ribbon Wave (Routed cleanly below left text) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 420"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 w-full h-full opacity-55 sm:opacity-65"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-55 sm:opacity-70"
           >
             <defs>
-              <linearGradient id="tentangWaveGrad" x1="0%" y1="0%" x2="100%" y2="25%">
-                <stop offset="0%" stopColor="#0B4EA2" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#0284C7" stopOpacity="0.75" />
-                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.9" />
+              <linearGradient id="tentangWaveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#0B4EA2" stopOpacity="0.25" />
+                <stop offset="40%" stopColor="#0284C7" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.95" />
               </linearGradient>
 
               <pattern id="tentangDotLarge" width="11" height="11" patternUnits="userSpaceOnUse">
@@ -165,19 +197,19 @@ export default function TentangPage() {
 
               <mask id="tentangDottedWaveMask">
                 <path
-                  d="M-60,110 C220,30 430,330 820,285 C1100,250 1280,150 1500,255"
+                  d="M-60,405 C320,400 620,375 880,245 C1100,135 1290,90 1500,115"
                   stroke="url(#tentangDotLarge)"
-                  strokeWidth="105"
+                  strokeWidth="92"
                   strokeLinecap="round"
                   fill="none"
                 />
                 <path
-                  d="M-60,40 C260,180 540,295 920,210 C1180,150 1340,195 1500,130"
+                  d="M-60,418 C380,415 720,350 1040,295 C1240,260 1380,220 1500,245"
                   stroke="url(#tentangDotFine)"
-                  strokeWidth="68"
+                  strokeWidth="62"
                   strokeLinecap="round"
                   fill="none"
-                  opacity="0.65"
+                  opacity="0.7"
                 />
               </mask>
             </defs>
@@ -234,23 +266,75 @@ export default function TentangPage() {
                 </FadeIn>
               </div>
 
-              {/* Right: Bright Crisp Team Photo */}
+              {/* Right: 4-Photo Showcase with Loading Indicator Inside Bottom Capsule */}
               <div className="lg:col-span-6">
                 <FadeIn direction="left">
-                  <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-blue-950/10 border border-slate-200/80 aspect-[16/10] bg-slate-100">
-                    <Image
-                      src="/konsultasi-ukpbj.jpg"
-                      alt={trans('Tim & Konsultasi Pengadaan UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Procurement Team')}
-                      fill
-                      priority
-                      quality={100}
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      unoptimized
-                      className="object-cover object-center"
-                    />
-                    <div className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md shadow-lg border border-slate-200/80 text-xs font-bold text-[#0B2C5D]">
-                      <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
-                      <span>{trans('Transparan & Akuntabel', 'Transparent & Accountable')}</span>
+                  <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-blue-950/10 border border-slate-200/80 aspect-[16/10] bg-[#041424]">
+                    {/* Animated Photo Crossfade */}
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activePhoto}
+                        initial={{ opacity: 0, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                        className="absolute inset-0"
+                      >
+                        <Image
+                          src={heroPhotos[activePhoto].src}
+                          alt={heroPhotos[activePhoto].alt}
+                          fill
+                          priority
+                          quality={100}
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          unoptimized
+                          className="object-cover object-center"
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+
+                    {/* Bottom Dynamic Capsule with Built-In 10s Loading Bar */}
+                    <div className="absolute bottom-4 inset-x-4 z-20 flex items-center justify-between gap-2">
+                      <div className="relative overflow-hidden inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-slate-200/80 text-xs font-bold text-[#0B2C5D]">
+                        <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
+                        <span>{heroPhotos[activePhoto].badge}</span>
+
+                        {/* Segmented Dots Inside Capsule */}
+                        <div className="flex items-center gap-1 pl-2 border-l border-slate-200">
+                          {heroPhotos.map((photo, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setActivePhoto(idx)}
+                              aria-label={`${trans('Tampilkan foto', 'Show photo')} ${idx + 1}: ${photo.badge}`}
+                              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                                idx === activePhoto
+                                  ? 'w-4 bg-[#0284C7]'
+                                  : 'w-1.5 bg-slate-300 hover:bg-slate-400'
+                              }`}
+                            />
+                          ))}
+                        </div>
+
+                        {/* 10s Linear Loading Progress Bar Along Capsule Bottom Edge */}
+                        <div
+                          aria-hidden="true"
+                          className="absolute bottom-0 inset-x-0 h-[3px] bg-slate-200/70"
+                        >
+                          <motion.div
+                            key={`capsule-progress-${activePhoto}`}
+                            initial={{ scaleX: 0 }}
+                            animate={{ scaleX: 1 }}
+                            transition={{ duration: 10, ease: 'linear' }}
+                            style={{ transformOrigin: 'left center' }}
+                            className="h-full w-full bg-gradient-to-r from-[#0B4EA2] via-[#0284C7] to-[#38BDF8]"
+                          />
+                        </div>
+                      </div>
+
+                      <span className="px-2.5 py-1 rounded-full bg-[#041424]/70 backdrop-blur-md text-[11px] font-bold font-mono text-white border border-white/15">
+                        {String(activePhoto + 1).padStart(2, '0')} / {String(heroPhotos.length).padStart(2, '0')}
+                      </span>
                     </div>
                   </div>
                 </FadeIn>
