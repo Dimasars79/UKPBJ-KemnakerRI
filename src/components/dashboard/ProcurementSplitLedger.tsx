@@ -5,9 +5,6 @@ import { motion } from 'framer-motion';
 import { 
   Building2, 
   RotateCcw, 
-  CheckCircle2, 
-  AlertTriangle, 
-  Clock, 
   FileText, 
   Layers, 
   TrendingUp,
@@ -230,160 +227,100 @@ export function ProcurementSplitLedger() {
         </div>
       </div>
 
-      {/* 2. PANORAMIC SPLIT LEDGER (40% HERO TOTAL + 60% COMPARATIVE DUAL LEDGER) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
-        
-        {/* SISI KIRI: HERO TOTAL PAGU ANGGARAN (5 COLS / ~42%) */}
-        <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#031B33] via-[#072B52] to-[#04192F] text-white p-5 sm:p-6 shadow-md border border-cyan-500/25 flex flex-col justify-between relative overflow-hidden">
-          {/* Subtle Glow Background */}
-          <div className="absolute -top-16 -right-16 w-52 h-52 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* 2. SIMPLIFIED UNIFIED PAGU & REALISASI LEDGER */}
+      <div className="rounded-2xl bg-gradient-to-br from-[#041424] via-[#072240] to-[#0B2C5D] text-white border border-white/10 shadow-lg overflow-hidden relative">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-[#0284C7]/15 rounded-full blur-3xl" />
 
-          <div className="relative z-10">
-            <div className="flex items-center justify-between mb-3">
-              <div className="inline-flex items-center gap-1.5 text-cyan-300 text-xs font-extrabold uppercase tracking-wider">
-                <TrendingUp className="w-4 h-4 text-cyan-300" />
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+          {/* SISI KIRI: RINGKASAN PAGU INDUK (5 COLS) */}
+          <div className="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[#38BDF8] text-[11px] font-bold uppercase tracking-[0.16em] mb-2">
+                <TrendingUp className="w-3.5 h-3.5" />
                 <span>{trans('Alokasi Pagu Induk APBN', 'Main APBN Budget Allocation')}</span>
               </div>
+
+              <div className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight text-white">
+                <ScrambleDecoderNumber value={metrics.totalPaguNominal} delay={150} duration={1800} />
+              </div>
+              <p className="text-xs text-slate-400 mt-1">
+                {trans('Nilai pagu belanja keseluruhan', 'Total procurement budget ceiling')}
+              </p>
             </div>
 
-            <p className="text-xs text-slate-300 mb-1">
-              {trans('Nilai pagu belanja keseluruhan:', 'Total procurement budget ceiling:')}
-            </p>
-            {/* Strict Full Number for Government Transparency with Matrix Cyber Scramble Animation */}
-            <div className="text-2xl sm:text-3xl lg:text-3xl font-black font-mono tracking-tight text-white mb-4">
-              <ScrambleDecoderNumber value={metrics.totalPaguNominal} delay={150} duration={2200} />
-            </div>
-
-            {/* Mini Dashboard Highlights Inside Hero */}
-            <div className="grid grid-cols-2 gap-3 bg-white/5 rounded-xl p-3.5 border border-white/10 backdrop-blur-xs">
+            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10">
               <div>
-                <p className="text-[11px] text-slate-300 font-medium">
-                  {trans('Jumlah Paket Keseluruhan', 'Total Packages')}
-                </p>
-                <p className="text-lg sm:text-xl font-black font-mono text-white flex items-center gap-1">
-                  <ScrambleDecoderNumber value={metrics.totalPaket.toLocaleString('id-ID')} delay={350} duration={1600} />
-                  <span className="text-xs font-normal text-cyan-300">{trans('paket', 'packages')}</span>
+                <p className="text-[11px] text-slate-400">{trans('Total Paket', 'Total Packages')}</p>
+                <p className="text-lg font-extrabold font-mono text-white mt-0.5">
+                  <ScrambleDecoderNumber value={metrics.totalPaket.toLocaleString('id-ID')} delay={250} duration={1400} />
                 </p>
               </div>
               <div>
-                <p className="text-[11px] text-slate-300 font-medium">
-                  {trans('Tingkat Capaian Pagu', 'Budget Utilization Rate')}
-                </p>
-                <p className="text-lg sm:text-xl font-black font-mono text-emerald-400">
-                  <ScrambleDecoderNumber value={`${metrics.sudahRealisasiPct.toFixed(2).replace('.', ',')}%`} delay={500} duration={1600} />
+                <p className="text-[11px] text-slate-400">{trans('Capaian Pagu', 'Budget Rate')}</p>
+                <p className="text-lg font-extrabold font-mono text-[#38BDF8] mt-0.5">
+                  <ScrambleDecoderNumber value={`${metrics.sudahRealisasiPct.toFixed(2).replace('.', ',')}%`} delay={350} duration={1400} />
                 </p>
               </div>
             </div>
 
-            {/* Integrated Dual Stacked Progress Bar & Target TW3 (Moved for Balanced Layout) */}
-            <div className="mt-3.5 bg-white/5 rounded-xl p-3.5 border border-white/10 backdrop-blur-xs space-y-2">
-              <div className="flex justify-between items-center text-[11px] font-bold font-mono">
-                <span className="text-emerald-300 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span>{trans('Realisasi', 'Realized')}:</span>
-                  <span className="text-white font-extrabold">{metrics.sudahRealisasiPct.toFixed(2).replace('.', ',')}%</span>
-                </span>
-                <span className="text-amber-300 flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                  <span>{trans('Sisa Pagu', 'Remaining')}:</span>
-                  <span className="text-white font-extrabold">{metrics.belumRealisasiPct.toFixed(2).replace('.', ',')}%</span>
-                </span>
-              </div>
-
-              <div className="w-full bg-slate-900/90 rounded-full h-2.5 overflow-hidden flex border border-white/10 p-0.5">
+            <div>
+              <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                 <motion.div
                   initial={{ width: 0 }}
                   whileInView={{ width: `${metrics.sudahRealisasiPct}%` }}
                   viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                  className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-l-full relative overflow-hidden"
-                >
-                  <motion.div
-                    animate={{ x: ['-100%', '200%'] }}
-                    transition={{ repeat: Infinity, duration: 2.4, ease: 'linear' }}
-                    className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
-                  />
-                </motion.div>
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${metrics.belumRealisasiPct}%` }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 1.0, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                  className="bg-gradient-to-r from-amber-400 to-orange-400 h-full rounded-r-full relative overflow-hidden"
-                >
-                  <motion.div
-                    animate={{ x: ['-100%', '200%'] }}
-                    transition={{ repeat: Infinity, duration: 2.4, delay: 0.6, ease: 'linear' }}
-                    className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
-                  />
-                </motion.div>
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="bg-gradient-to-r from-[#0284C7] to-[#38BDF8] h-full rounded-full"
+                />
               </div>
-
-              <div className="flex justify-between items-center text-[10px] text-slate-300 pt-0.5">
+              <div className="flex justify-between items-center text-[11px] text-slate-300 mt-2 font-mono">
                 <span>
-                  {trans('Target TW3:', 'Q3 Target:')} <strong className="text-cyan-300 font-mono">{metrics.targetTw3Pct},00%</strong>
+                  {trans('Realisasi', 'Realized')} <strong className="text-white">{metrics.sudahRealisasiPct.toFixed(2).replace('.', ',')}%</strong>
                 </span>
-                <span className="text-amber-300 font-mono font-bold">
-                  {trans('Deviasi:', 'Deviation:')} -{(metrics.targetTw3Pct - metrics.sudahRealisasiPct).toFixed(2).replace('.', ',')}%
+                <span>
+                  {trans('Target TW3', 'Q3 Target')} <strong className="text-[#38BDF8]">{metrics.targetTw3Pct}%</strong>
                 </span>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* SISI KANAN: DUAL COMPARATIVE LEDGER (7 COLS / ~58%) - Blue Theme */}
-        <div className="lg:col-span-7 rounded-2xl bg-gradient-to-br from-[#031B33] via-[#07264A] to-[#04192F] text-white p-5 sm:p-6 shadow-md border border-cyan-500/25 flex flex-col justify-between relative overflow-hidden">
-          {/* Subtle Glow Background */}
-          <div className="absolute -top-16 -right-16 w-52 h-52 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 flex-1 flex flex-col">
-            {/* Header Ledger */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/10">
+          {/* SISI KANAN: DISTRIBUSI REALISASI VS SISA ANGGARAN (7 COLS) */}
+          <div className="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
               <div>
-                <h4 className="font-extrabold text-white text-sm tracking-tight">
-                  {trans('Distribusi Realisasi vs Sisa Anggaran', 'Realization vs Remaining Budget Distribution')}
+                <h4 className="font-bold text-white text-sm sm:text-base tracking-tight">
+                  {trans('Distribusi Realisasi vs Sisa Anggaran', 'Realization vs Remaining Budget')}
                 </h4>
-                <p className="text-[11px] text-slate-300">
-                  {trans('Perbandingan visual langsung penyerapan nilai kontrak terhadap pagu belanja', 'Direct visual comparison of contracted amount vs budget ceiling')}
+                <p className="text-xs text-slate-400 mt-0.5">
+                  {trans('Perbandingan nilai kontrak terhadap pagu belanja', 'Contracted value vs budget ceiling')}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold backdrop-blur-xs">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>{trans('Di bawah target TW3 (80%)', 'Below Q3 target (80%)')}</span>
-              </div>
+              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/10 text-sky-200 border border-white/15">
+                {trans(`Target TW3: ${metrics.targetTw3Pct}%`, `Q3 Target: ${metrics.targetTw3Pct}%`)}
+              </span>
             </div>
 
-            {/* TWO COMPARATIVE LEDGER BOXES */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-              
-              {/* Box Realisasi */}
-              <div className="p-4 rounded-xl bg-white/5 border border-emerald-400/30 backdrop-blur-xs flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-1.5 text-emerald-300 font-extrabold text-xs uppercase tracking-wide">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      <span>{trans('Sudah Realisasi', 'Already Realized')}</span>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 px-2 py-0.5 rounded">
-                      {metrics.sudahRealisasiPct.toFixed(2).replace('.', ',')}% {trans('pagu', 'budget')}
-                    </span>
-                  </div>
-
-                  <p className="text-[11px] text-slate-300 mb-0.5">
-                    {trans('Nilai kontrak terikat:', 'Bound contract value:')}
-                  </p>
-                  <div className="text-base sm:text-lg font-black font-mono text-white tracking-tight mb-2">
-                    <ScrambleDecoderNumber value={metrics.sudahRealisasiNominal} delay={350} duration={2200} />
-                  </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:divide-x divide-white/10 flex-1 items-center">
+              {/* Sudah Realisasi */}
+              <div className="space-y-3 sm:pr-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#38BDF8]">
+                    {trans('Sudah Realisasi', 'Already Realized')}
+                  </span>
+                  <span className="text-xs font-mono font-bold text-[#38BDF8]">
+                    {metrics.sudahRealisasiPct.toFixed(2).replace('.', ',')}%
+                  </span>
                 </div>
 
-                <div className="pt-2.5 border-t border-white/10 mt-1">
-                  <div className="flex justify-between items-center text-xs font-mono mb-1">
-                    <span className="text-slate-300">{trans('Paket Selesai / Kontrak:', 'Completed Packages:')}</span>
-                    <span className="font-extrabold text-emerald-300">
-                      {metrics.paketRealisasi.toLocaleString('id-ID')} <span className="text-[11px] font-normal text-slate-400">({metrics.paketRealisasiPct.toFixed(2).replace('.', ',')}%)</span>
+                <div className="text-lg sm:text-xl font-extrabold font-mono text-white tracking-tight">
+                  <ScrambleDecoderNumber value={metrics.sudahRealisasiNominal} delay={300} duration={1800} />
+                </div>
+
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex justify-between items-center text-xs text-slate-300 font-mono">
+                    <span>{trans('Paket Selesai', 'Completed')}</span>
+                    <span className="font-bold text-white">
+                      {metrics.paketRealisasi.toLocaleString('id-ID')} ({metrics.paketRealisasiPct.toFixed(1).replace('.', ',')}%)
                     </span>
                   </div>
                   <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
@@ -391,45 +328,33 @@ export function ProcurementSplitLedger() {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${metrics.paketRealisasiPct}%` }}
                       viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }}
-                      className="bg-emerald-400 h-1.5 rounded-full relative overflow-hidden"
-                    >
-                      <motion.div
-                        animate={{ x: ['-100%', '200%'] }}
-                        transition={{ repeat: Infinity, duration: 2.0, ease: 'linear' }}
-                        className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                      />
-                    </motion.div>
+                      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                      className="bg-[#38BDF8] h-1.5 rounded-full"
+                    />
                   </div>
                 </div>
               </div>
 
-              {/* Box Belum Realisasi */}
-              <div className="p-4 rounded-xl bg-white/5 border border-amber-400/30 backdrop-blur-xs flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-1.5 text-amber-300 font-extrabold text-xs uppercase tracking-wide">
-                      <Clock className="w-4 h-4 text-amber-400" />
-                      <span>{trans('Belum Realisasi', 'Not Yet Realized')}</span>
-                    </div>
-                    <span className="text-[10px] font-mono font-bold bg-amber-500/20 border border-amber-400/40 text-amber-200 px-2 py-0.5 rounded">
-                      {metrics.belumRealisasiPct.toFixed(2).replace('.', ',')}% {trans('sisa', 'remaining')}
-                    </span>
-                  </div>
-
-                  <p className="text-[11px] text-slate-300 mb-0.5">
-                    {trans('Sisa pagu belum kontrak:', 'Remaining budget to contract:')}
-                  </p>
-                  <div className="text-base sm:text-lg font-black font-mono text-white tracking-tight mb-2">
-                    <ScrambleDecoderNumber value={metrics.belumRealisasiNominal} delay={500} duration={2200} />
-                  </div>
+              {/* Belum Realisasi */}
+              <div className="space-y-3 sm:pl-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                    {trans('Belum Realisasi', 'Not Yet Realized')}
+                  </span>
+                  <span className="text-xs font-mono font-bold text-slate-300">
+                    {metrics.belumRealisasiPct.toFixed(2).replace('.', ',')}%
+                  </span>
                 </div>
 
-                <div className="pt-2.5 border-t border-white/10 mt-1">
-                  <div className="flex justify-between items-center text-xs font-mono mb-1">
-                    <span className="text-slate-300">{trans('Sisa Paket Berjalan:', 'Remaining Packages:')}</span>
-                    <span className="font-extrabold text-amber-300">
-                      {metrics.paketBelumRealisasi.toLocaleString('id-ID')} <span className="text-[11px] font-normal text-slate-400">({metrics.paketBelumRealisasiPct.toFixed(2).replace('.', ',')}%)</span>
+                <div className="text-lg sm:text-xl font-extrabold font-mono text-white tracking-tight">
+                  <ScrambleDecoderNumber value={metrics.belumRealisasiNominal} delay={400} duration={1800} />
+                </div>
+
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex justify-between items-center text-xs text-slate-300 font-mono">
+                    <span>{trans('Sisa Paket', 'Remaining')}</span>
+                    <span className="font-bold text-white">
+                      {metrics.paketBelumRealisasi.toLocaleString('id-ID')} ({metrics.paketBelumRealisasiPct.toFixed(1).replace('.', ',')}%)
                     </span>
                   </div>
                   <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
@@ -437,23 +362,15 @@ export function ProcurementSplitLedger() {
                       initial={{ width: 0 }}
                       whileInView={{ width: `${metrics.paketBelumRealisasiPct}%` }}
                       viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-                      className="bg-amber-400 h-1.5 rounded-full relative overflow-hidden"
-                    >
-                      <motion.div
-                        animate={{ x: ['-100%', '200%'] }}
-                        transition={{ repeat: Infinity, duration: 2.0, delay: 0.3, ease: 'linear' }}
-                        className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                      />
-                    </motion.div>
+                      transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                      className="bg-slate-400 h-1.5 rounded-full"
+                    />
                   </div>
                 </div>
               </div>
-
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

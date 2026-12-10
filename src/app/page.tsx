@@ -540,24 +540,28 @@ export default function Home() {
                     @keyframes poseHideShow {
                       0%, 100% {
                         opacity: 1;
+                        transform: scale(1);
                       }
-                      22%, 78% {
+                      40%, 60% {
                         opacity: 0;
+                        transform: scale(1.01);
                       }
                     }
                     @keyframes poseShowHide {
                       0%, 100% {
                         opacity: 0;
+                        transform: scale(1);
                       }
-                      22%, 78% {
+                      40%, 60% {
                         opacity: 1;
+                        transform: scale(1.015);
                       }
                     }
                     .group-img:hover .pose-frame-1 {
-                      animation: poseHideShow 1.35s ease-in-out infinite;
+                      animation: poseHideShow 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
                     }
                     .group-img:hover .pose-frame-2 {
-                      animation: poseShowHide 1.35s ease-in-out infinite;
+                      animation: poseShowHide 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
                     }
                   `}</style>
                 </>

@@ -1,6 +1,7 @@
 "use client"
 
 import React, { Suspense, useMemo } from 'react';
+import Image from 'next/image';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -9,7 +10,7 @@ import { useData } from '@/contexts/DataContext';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { ProcurementSplitLedger } from '@/components/dashboard/ProcurementSplitLedger';
 import { SatkerMonitoringBreakdown } from '@/components/dashboard/SatkerMonitoringBreakdown';
-import { BarChart3, Package, Building2, Calendar, ExternalLink, X } from 'lucide-react';
+import { Package, Building2, Calendar, ExternalLink, X } from 'lucide-react';
 
 function MonitoringContent() {
   const { t, trans } = useLanguage();
@@ -35,34 +36,74 @@ function MonitoringContent() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/50 pb-20 -mt-[80px] md:-mt-[88px]">
+      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/50 pb-20">
         {/* HERO SECTION - Official Governance & Audit Analytics Theme */}
-        <section className="relative pt-32 sm:pt-36 lg:pt-40 pb-20 lg:pb-24 overflow-hidden bg-gradient-to-br from-[#02182B] via-[#082038] to-[#041322]">
-          {/* Cyber Blueprint Lines & Emerald Glow */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#06b6d410_1px,transparent_1px),linear-gradient(to_bottom,#06b6d410_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute -bottom-10 left-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+        <section className="relative pt-14 sm:pt-16 lg:pt-20 pb-20 lg:pb-24 overflow-hidden bg-[#041424]">
+          {/* Batik Mega-Mendung & Archipelago Map Wallpaper on Left, Clean Navy Transition on Right */}
+          <Image
+            src="/monitoring-hero-bg.jpg"
+            alt={trans('Monitoring & Evaluasi Pengadaan UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Procurement Monitoring & Evaluation')}
+            fill
+            priority
+            quality={100}
+            sizes="100vw"
+            unoptimized
+            className="object-cover object-left"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#041424]/55 via-[#061D38]/85 via-55% to-[#041424] pointer-events-none" />
           
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div className="max-w-4xl mx-auto">
-              <FadeIn direction="up">
-                {/* Government ITKP Badge */}
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-6 shadow-sm">
-                  <BarChart3 className="w-3.5 h-3.5 text-emerald-300" />
-                  <span>{trans('Indeks Tata Kelola Pengadaan (ITKP) Resmi', 'Official Procurement Governance Index (ITKP)')}</span>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+              {/* Left: Monitoring Title & Description */}
+              <div className="flex-1 min-w-0 max-w-2xl text-left">
+                <FadeIn direction="up">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-4">
+                    {trans('Dashboard Monitoring &', 'Monitoring Dashboard &')} <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-sky-200 to-white">
+                      {trans('Evaluasi Kinerja Pengadaan', 'Procurement Performance Evaluation')}
+                    </span>
+                  </h1>
+
+                  <p className="text-slate-200/95 max-w-xl text-sm sm:text-base leading-relaxed">
+                    {t('page_monitoring.desc')}
+                  </p>
+                </FadeIn>
+              </div>
+
+              {/* Right: Borderless Official Kemnaker RI & UKPBJ Logos */}
+              <div className="hidden lg:flex items-center justify-end shrink-0 relative">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[#0284C7]/25 rounded-full blur-3xl scale-125"
+                />
+                <div className="relative z-10 flex items-center gap-6">
+                  <div className="flex flex-col items-center gap-1.5 shrink-0">
+                    <Image
+                      src="/logo-kemnaker.png"
+                      alt="Logo Kementerian Ketenagakerjaan RI"
+                      width={56}
+                      height={56}
+                      unoptimized
+                      className="w-14 h-14 object-contain brightness-0 invert drop-shadow-[0_4px_14px_rgba(4,20,36,0.65)]"
+                    />
+                    <span className="text-[10px] font-bold tracking-[0.18em] text-sky-200/90 uppercase whitespace-nowrap">
+                      Kemnaker RI
+                    </span>
+                  </div>
+
+                  <div className="w-px h-14 bg-white/25 shrink-0" />
+
+                  <Image
+                    src="/logo-ukpbj-kemnaker-putih.png"
+                    alt="Logo UKPBJ Kementerian Ketenagakerjaan RI"
+                    width={180}
+                    height={48}
+                    unoptimized
+                    style={{ height: '48px', width: 'auto' }}
+                    className="object-contain shrink-0 drop-shadow-[0_4px_14px_rgba(4,20,36,0.65)]"
+                  />
                 </div>
-
-                <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight mb-6">
-                  {trans('Dashboard Monitoring &', 'Monitoring Dashboard &')} <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-cyan-100 to-white">
-                    {trans('Evaluasi Kinerja Pengadaan', 'Procurement Performance Evaluation')}
-                  </span>
-                </h1>
-
-                <p className="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
-                  {t('page_monitoring.desc')}
-                </p>
-              </FadeIn>
+              </div>
             </div>
           </div>
         </section>
