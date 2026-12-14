@@ -125,20 +125,9 @@ export default function GaleriPage() {
           {activeTab === 'foto' ? (
             <div className="space-y-8">
 
-              {/* Header & Filter Control Bar */}
-              <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                <div className="space-y-1">
-                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    {trans('Foto Liputan & Kegiatan Pengadaan', 'Procurement Coverage & Activity Photos')}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-500">
-                    {trans('Arsip foto agenda kerja resmi, rapat monitoring, pelatihan teknis, dan kunjungan dinas', 'Photo archives of official work agendas, monitoring meetings, technical trainings, and field visits')}
-                  </p>
-                </div>
-
-                {/* Search & Category Filter */}
-                <div className="flex flex-wrap items-center gap-3">
-                  {/* Search Input */}
+              {/* Search & Category Filter */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-slate-200/80">
+                {/* Search Input */}
                   <div className="relative w-full sm:w-64 group">
                     <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 group-focus-within:text-cyan-600 transition-colors" />
                     <input
@@ -174,7 +163,6 @@ export default function GaleriPage() {
                       </button>
                     ))}
                   </div>
-                </div>
               </div>
 
               {/* Photos Grid - Balanced 3-Column Studio Cards */}
@@ -273,7 +261,7 @@ export default function GaleriPage() {
             /* ========================================================= */
             <div className="space-y-8">
               {/* Header & Filter Control Bar */}
-              <div className="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-slate-200/80">
                 <div className="space-y-1">
                   <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
                     {trans('Video Kegiatan & Bimbingan Teknis', 'Activity & Technical Guidance Videos')}

@@ -7,7 +7,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FadeIn } from '@/components/animations/FadeIn';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ShieldCheck, Target, Users, BookOpen, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Target, Users, BookOpen } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { OrganizationChart } from '@/components/ui/OrganizationChart';
 
@@ -17,24 +17,24 @@ export default function TentangPage() {
 
   const heroPhotos = [
     {
-      src: '/konsultasi-ukpbj.jpg',
-      alt: trans('Tim & Konsultasi Pengadaan UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Procurement Team'),
-      badge: trans('Transparan & Akuntabel', 'Transparent & Accountable'),
+      src: '/tentang/integritas.jpg',
+      alt: trans('Integritas Pengadaan UKPBJ Kemnaker RI', 'Integrity in UKPBJ Kemnaker RI Procurement'),
+      badge: trans('Integritas', 'Integrity'),
     },
     {
-      src: '/galeri-hero-bg.jpg',
-      alt: trans('Pimpinan dan Jajaran UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Leadership & Team'),
-      badge: trans('Sinergi Tata Kelola', 'Governance Synergy'),
+      src: '/tentang/profesionalisme.jpg',
+      alt: trans('Profesionalisme Pengadaan UKPBJ Kemnaker RI', 'Professionalism in UKPBJ Kemnaker RI Procurement'),
+      badge: trans('Profesionalisme', 'Professionalism'),
     },
     {
-      src: '/lapangan-pengadaan.jpg',
-      alt: trans('Pengawasan Lapangan Pengadaan Kemnaker RI', 'MoM RI Field Procurement Supervision'),
-      badge: trans('Pengawasan & Mutu', 'Quality & Supervision'),
+      src: '/tentang/kolaboratif.jpg',
+      alt: trans('Kolaboratif Tim & Pemangku Kepentingan UKPBJ Kemnaker RI', 'Stakeholder Collaboration at UKPBJ Kemnaker RI'),
+      badge: trans('Kolaboratif', 'Collaborative'),
     },
     {
-      src: '/gedung-kemnaker.jpg',
-      alt: trans('Gedung Kementerian Ketenagakerjaan Republik Indonesia', 'Ministry of Manpower RI Building'),
-      badge: trans('Kemnaker RI', 'Ministry of Manpower RI'),
+      src: '/tentang/inovatif.jpg',
+      alt: trans('Inovasi Digital e-Procurement UKPBJ Kemnaker RI', 'Digital e-Procurement Innovation at UKPBJ Kemnaker RI'),
+      badge: trans('Inovatif', 'Innovative'),
     },
   ];
 
@@ -147,95 +147,49 @@ export default function TentangPage() {
       <Header />
 
       <main className="flex-grow">
-        {/* 1. SPLIT EDITORIAL HERO + TEAM PHOTO (EDGE-TO-EDGE ATMOSPHERIC BACKGROUND) */}
-        <section className="relative bg-gradient-to-br from-[#F4F9FF] via-[#E6F1FF] to-[#D8E9FF] py-12 sm:py-16 lg:py-20 overflow-hidden border-b border-blue-100/80">
-          {/* Edge-to-Edge Ambient Aurora Glows */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-28 -left-24 w-[520px] h-[520px] rounded-full bg-[#38BDF8]/20 blur-[120px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 -right-20 w-[560px] h-[560px] rounded-full bg-[#0284C7]/15 blur-[130px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[360px] rounded-full bg-white/55 blur-[90px]"
-          />
+        {/* 1. FULL-BLEED 4-PHOTO ROTATING HERO SECTION */}
+        <section className="relative w-full min-h-[520px] sm:min-h-[600px] lg:min-h-[82svh] pt-24 pb-10 sm:pb-14 flex flex-col justify-end overflow-hidden bg-[#041424] text-white">
+          {/* Full-Screen Rotating Photos (Slide to Left every 10s) */}
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={activePhoto}
+              initial={{ x: '100%', opacity: 0.9 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: '-100%', opacity: 0.9 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 will-change-transform"
+            >
+              <Image
+                src={heroPhotos[activePhoto].src}
+                alt={heroPhotos[activePhoto].alt}
+                fill
+                priority
+                quality={100}
+                sizes="100vw"
+                unoptimized
+                className="object-cover object-center"
+              />
+            </motion.div>
+          </AnimatePresence>
 
-          {/* Edge-to-Edge Dot-Matrix Pattern */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.12]"
-            style={{
-              backgroundImage: 'radial-gradient(#0B4EA2 1px, transparent 1px)',
-              backgroundSize: '24px 24px',
-            }}
-          />
+          {/* Balanced Left & Bottom Readability Gradients (Photo stays clear & bright on right/center) */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#041424]/85 via-[#041424]/40 via-55% to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041424]/90 via-[#041424]/30 via-40% to-transparent z-10" />
 
-          {/* Edge-to-Edge Flowing Dotted Particle Ribbon Wave (Routed cleanly below left text) */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1440 420"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-0 w-full h-full opacity-55 sm:opacity-70"
-          >
-            <defs>
-              <linearGradient id="tentangWaveGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#0B4EA2" stopOpacity="0.25" />
-                <stop offset="40%" stopColor="#0284C7" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.95" />
-              </linearGradient>
-
-              <pattern id="tentangDotLarge" width="11" height="11" patternUnits="userSpaceOnUse">
-                <circle cx="4" cy="4" r="2.1" fill="white" />
-              </pattern>
-
-              <pattern id="tentangDotFine" width="7" height="7" patternUnits="userSpaceOnUse">
-                <circle cx="2.5" cy="2.5" r="1.25" fill="white" />
-              </pattern>
-
-              <mask id="tentangDottedWaveMask">
-                <path
-                  d="M-60,405 C320,400 620,375 880,245 C1100,135 1290,90 1500,115"
-                  stroke="url(#tentangDotLarge)"
-                  strokeWidth="92"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-                <path
-                  d="M-60,418 C380,415 720,350 1040,295 C1240,260 1380,220 1500,245"
-                  stroke="url(#tentangDotFine)"
-                  strokeWidth="62"
-                  strokeLinecap="round"
-                  fill="none"
-                  opacity="0.7"
-                />
-              </mask>
-            </defs>
-
-            <rect
-              width="1440"
-              height="420"
-              fill="url(#tentangWaveGrad)"
-              mask="url(#tentangDottedWaveMask)"
-            />
-          </svg>
-
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
               {/* Left: Editorial Text & Cardless Metrics */}
-              <div className="lg:col-span-6">
+              <div className="max-w-xl">
                 <FadeIn direction="up">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#0284C7] mb-3">
+                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-3">
                     {trans('Profil & Tata Kelola Instansi', 'Institutional Profile & Governance')}
                   </span>
 
-                  <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0B2C5D] tracking-tight leading-[1.12] mb-4">
+                  <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white tracking-tight leading-[1.12] mb-4">
                     {trans('Unit Kerja Pengadaan Barang & Jasa Kemnaker RI', 'Procurement Work Unit of Kemnaker RI')}
                   </h1>
 
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl">
+                  <p className="text-slate-200/95 text-sm sm:text-base leading-relaxed max-w-lg">
                     {trans(
                       'Pusat keunggulan pengadaan pemerintah yang berpegang teguh pada prinsip transparansi, profesionalisme, dan akuntabilitas berstandar nasional.',
                       'Government procurement center of excellence firmly adhering to the principles of transparency, professionalism, and national-standard accountability.'
@@ -243,22 +197,22 @@ export default function TentangPage() {
                   </p>
 
                   {/* Cardless Key Metrics */}
-                  <div className="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 divide-x divide-slate-200/80 max-w-lg">
+                  <div className="mt-7 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 divide-x divide-white/20 max-w-md">
                     <div>
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#0B2C5D] tabular-nums">44</p>
-                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">
+                      <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">44</p>
+                      <p className="text-[11px] font-medium text-slate-300 mt-0.5">
                         {trans('Satuan Kerja', 'Work Units')}
                       </p>
                     </div>
                     <div className="pl-4 sm:pl-6">
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#0B2C5D] tabular-nums">100%</p>
-                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">e-Procurement</p>
+                      <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">100%</p>
+                      <p className="text-[11px] font-medium text-slate-300 mt-0.5">e-Procurement</p>
                     </div>
                     <div className="pl-4 sm:pl-6">
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#0284C7]">
+                      <p className="text-xl sm:text-2xl font-extrabold text-[#38BDF8]">
                         {trans('Standar', 'National')}
                       </p>
-                      <p className="text-[11px] font-medium text-slate-500 mt-0.5">
+                      <p className="text-[11px] font-medium text-slate-300 mt-0.5">
                         {trans('Nasional', 'Standard')}
                       </p>
                     </div>
@@ -266,78 +220,42 @@ export default function TentangPage() {
                 </FadeIn>
               </div>
 
-              {/* Right: 4-Photo Showcase with Loading Indicator Inside Bottom Capsule */}
-              <div className="lg:col-span-6">
-                <FadeIn direction="left">
-                  <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl shadow-blue-950/10 border border-slate-200/80 aspect-[16/10] bg-[#041424]">
-                    {/* Animated Photo Crossfade */}
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activePhoto}
-                        initial={{ opacity: 0, scale: 1.03 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                        className="absolute inset-0"
+              {/* Right: Horizontal Text-Fill Loading Tabs (Center-to-Right) */}
+              <div className="flex flex-wrap items-center lg:justify-end gap-5 sm:gap-7 self-start lg:self-end shrink-0">
+                {heroPhotos.map((photo, idx) => {
+                  const isActive = idx === activePhoto;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActivePhoto(idx)}
+                      aria-label={`${trans('Tampilkan foto', 'Show photo')} ${idx + 1}: ${photo.badge}`}
+                      className="relative text-xs sm:text-sm tracking-wide cursor-pointer whitespace-nowrap"
+                    >
+                      <span
+                        className={
+                          isActive
+                            ? 'font-bold text-white'
+                            : 'font-medium text-white/75 hover:text-white transition-colors'
+                        }
                       >
-                        <Image
-                          src={heroPhotos[activePhoto].src}
-                          alt={heroPhotos[activePhoto].alt}
-                          fill
-                          priority
-                          quality={100}
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          unoptimized
-                          className="object-cover object-center"
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-
-                    {/* Bottom Dynamic Capsule with Built-In 10s Loading Bar */}
-                    <div className="absolute bottom-4 inset-x-4 z-20 flex items-center justify-between gap-2">
-                      <div className="relative overflow-hidden inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-slate-200/80 text-xs font-bold text-[#0B2C5D]">
-                        <CheckCircle2 className="w-4 h-4 text-[#0284C7] shrink-0" />
-                        <span>{heroPhotos[activePhoto].badge}</span>
-
-                        {/* Segmented Dots Inside Capsule */}
-                        <div className="flex items-center gap-1 pl-2 border-l border-slate-200">
-                          {heroPhotos.map((photo, idx) => (
-                            <button
-                              key={idx}
-                              type="button"
-                              onClick={() => setActivePhoto(idx)}
-                              aria-label={`${trans('Tampilkan foto', 'Show photo')} ${idx + 1}: ${photo.badge}`}
-                              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                                idx === activePhoto
-                                  ? 'w-4 bg-[#0284C7]'
-                                  : 'w-1.5 bg-slate-300 hover:bg-slate-400'
-                              }`}
-                            />
-                          ))}
-                        </div>
-
-                        {/* 10s Linear Loading Progress Bar Along Capsule Bottom Edge */}
-                        <div
-                          aria-hidden="true"
-                          className="absolute bottom-0 inset-x-0 h-[3px] bg-slate-200/70"
-                        >
-                          <motion.div
-                            key={`capsule-progress-${activePhoto}`}
-                            initial={{ scaleX: 0 }}
-                            animate={{ scaleX: 1 }}
-                            transition={{ duration: 10, ease: 'linear' }}
-                            style={{ transformOrigin: 'left center' }}
-                            className="h-full w-full bg-gradient-to-r from-[#0B4EA2] via-[#0284C7] to-[#38BDF8]"
-                          />
-                        </div>
-                      </div>
-
-                      <span className="px-2.5 py-1 rounded-full bg-[#041424]/70 backdrop-blur-md text-[11px] font-bold font-mono text-white border border-white/15">
-                        {String(activePhoto + 1).padStart(2, '0')} / {String(heroPhotos.length).padStart(2, '0')}
+                        {photo.badge}
                       </span>
-                    </div>
-                  </div>
-                </FadeIn>
+                      {isActive && (
+                        <motion.span
+                          key={`text-progress-${activePhoto}`}
+                          aria-hidden="true"
+                          initial={{ clipPath: 'inset(0 100% 0 0)' }}
+                          animate={{ clipPath: 'inset(0 0% 0 0)' }}
+                          transition={{ duration: 10, ease: 'linear' }}
+                          className="absolute inset-0 font-bold text-[#38BDF8] pointer-events-none select-none"
+                        >
+                          {photo.badge}
+                        </motion.span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -446,7 +364,7 @@ export default function TentangPage() {
                 title={trans('Struktur Organisasi', 'Organizational Structure')}
                 subtitle={trans('Bagan struktur kepengurusan UKPBJ', 'UKPBJ management structure chart')}
               />
-              <div className="mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-8 border border-slate-200/80 shadow-lg shadow-blue-950/5 overflow-x-auto">
+              <div className="mt-6 sm:mt-8 rounded-2xl sm:rounded-3xl bg-white p-4 sm:p-8 border border-slate-200/80 shadow-lg shadow-blue-950/5">
                 <OrganizationChart />
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Building2, 
   FileText, 
@@ -10,8 +10,7 @@ import {
   ShieldCheck, 
   GraduationCap, 
   Landmark, 
-  CheckCircle2,
-  Info
+  ChevronDown
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -44,7 +43,60 @@ interface NodeItem {
 
 export const OrganizationChart = () => {
   const { trans } = useLanguage();
-  const [selectedNode, setSelectedNode] = useState<NodeItem | null>(null);
+  const [hoveredState, setHoveredState] = useState<{
+    node: NodeItem;
+    left: number;
+    top: number;
+    openUpward: boolean;
+  } | null>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const openNodeDropdown = (node: NodeItem, el: HTMLElement) => {
+    if (node.clickable === false) return;
+    clearCloseTimer();
+
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+
+    const rect = el.getBoundingClientRect();
+    const wrapRect = wrapper.getBoundingClientRect();
+    const dropdownWidth = Math.min(350, window.innerWidth - 24);
+
+    // Position relative to wrapperRef so ancestor transform/filter never breaks coordinates
+    const idealLeft = rect.left - wrapRect.left + rect.width / 2 - dropdownWidth / 2;
+    const minLeft = 8 - wrapRect.left;
+    const maxLeft = window.innerWidth - dropdownWidth - 8 - wrapRect.left;
+    const left = Math.max(minLeft, Math.min(idealLeft, maxLeft));
+
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const openUpward = spaceBelow < 240 && rect.top > 260;
+    const top = openUpward
+      ? rect.top - wrapRect.top - 8
+      : rect.bottom - wrapRect.top + 8;
+
+    setHoveredState({ node, left, top, openUpward });
+  };
+
+  const scheduleCloseDropdown = () => {
+    clearCloseTimer();
+    closeTimerRef.current = setTimeout(() => {
+      setHoveredState(null);
+    }, 130);
+  };
+
+  useEffect(() => {
+    return () => {
+      clearCloseTimer();
+    };
+  }, []);
 
   const nodes: Record<string, NodeItem> = {
     kepalaUkpbj: {
@@ -375,12 +427,21 @@ export const OrganizationChart = () => {
 
   const renderCard = (node: NodeItem) => {
     const isClickable = node.clickable !== false;
+    const isHovered = hoveredState?.node.id === node.id;
 
     return (
       <motion.div
         whileHover={isClickable ? { y: -2 } : undefined}
-        whileTap={isClickable ? { scale: 0.98 } : undefined}
-        onClick={isClickable ? () => setSelectedNode(node) : undefined}
+        onMouseEnter={isClickable ? (e) => openNodeDropdown(node, e.currentTarget) : undefined}
+        onMouseLeave={isClickable ? scheduleCloseDropdown : undefined}
+        onClick={
+          isClickable
+            ? (e) =>
+                isHovered
+                  ? setHoveredState(null)
+                  : openNodeDropdown(node, e.currentTarget)
+            : undefined
+        }
         className={`${isClickable ? 'cursor-pointer' : 'cursor-default'} rounded-2xl ${node.theme.cardBg} border ${node.theme.border} ${isClickable ? node.theme.hoverShadow : ''} shadow-2xs transition-all duration-200 relative group overflow-hidden flex flex-col justify-between w-full p-4 sm:p-4.5 min-h-[82px]`}
       >
         {/* Top Accent Strip */}
@@ -404,10 +465,10 @@ export const OrganizationChart = () => {
             )}
           </div>
 
-          {/* Detail / Info button - only for clickable cards */}
+          {/* Dropdown indicator */}
           {isClickable && (
-            <div className="shrink-0 text-slate-300 group-hover:text-primary-blue transition-colors">
-              <Info className="w-3.5 h-3.5" />
+            <div className={`shrink-0 transition-all duration-200 ${isHovered ? 'text-[#0284C7] rotate-180' : 'text-slate-300 group-hover:text-[#0284C7]'}`}>
+              <ChevronDown className="w-4 h-4" />
             </div>
           )}
         </div>
@@ -415,15 +476,24 @@ export const OrganizationChart = () => {
     );
   };
 
-  // Saran 1: Centered Vertical Minimalist Stack for SDM & Kelembagaan Sub-Cards
+  // Centered Vertical Minimalist Stack for SDM & Kelembagaan Sub-Cards
   const renderSubCard = (node: NodeItem) => {
     const isClickable = node.clickable !== false;
+    const isHovered = hoveredState?.node.id === node.id;
 
     return (
       <motion.div
         whileHover={isClickable ? { y: -2 } : undefined}
-        whileTap={isClickable ? { scale: 0.98 } : undefined}
-        onClick={isClickable ? () => setSelectedNode(node) : undefined}
+        onMouseEnter={isClickable ? (e) => openNodeDropdown(node, e.currentTarget) : undefined}
+        onMouseLeave={isClickable ? scheduleCloseDropdown : undefined}
+        onClick={
+          isClickable
+            ? (e) =>
+                isHovered
+                  ? setHoveredState(null)
+                  : openNodeDropdown(node, e.currentTarget)
+            : undefined
+        }
         className={`${isClickable ? 'cursor-pointer' : 'cursor-default'} rounded-2xl ${node.theme.cardBg} border ${node.theme.border} ${isClickable ? node.theme.hoverShadow : ''} shadow-2xs transition-all duration-200 relative group overflow-hidden flex flex-col items-center justify-center text-center p-3.5 sm:py-4 min-h-[82px] w-full`}
       >
         {/* Top Accent Strip */}
@@ -439,10 +509,10 @@ export const OrganizationChart = () => {
           {trans(node.titleId, node.titleEn)}
         </h5>
 
-        {/* Detail / Info button - only for clickable cards */}
+        {/* Dropdown indicator */}
         {isClickable && (
-          <div className="absolute top-2.5 right-2.5 text-slate-300 group-hover:text-primary-blue transition-colors">
-            <Info className="w-3 h-3" />
+          <div className={`absolute top-2.5 right-2.5 transition-all duration-200 ${isHovered ? 'text-[#0284C7] rotate-180' : 'text-slate-300 group-hover:text-[#0284C7]'}`}>
+            <ChevronDown className="w-3.5 h-3.5" />
           </div>
         )}
       </motion.div>
@@ -450,7 +520,7 @@ export const OrganizationChart = () => {
   };
 
   return (
-    <div className="w-full flex flex-col items-center">
+    <div ref={wrapperRef} className="w-full flex flex-col items-center relative">
       {/* Flowchart Tree Canvas with ample horizontal breathing room */}
       <div className="w-full overflow-x-auto pb-8 pt-2">
         <div className="min-w-[1060px] max-w-6xl mx-auto flex flex-col items-center px-4">
@@ -461,8 +531,13 @@ export const OrganizationChart = () => {
           <div className="w-full max-w-[380px] sm:max-w-[400px] z-20">
             <motion.div
               whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setSelectedNode(nodes.kepalaUkpbj)}
+              onMouseEnter={(e) => openNodeDropdown(nodes.kepalaUkpbj, e.currentTarget)}
+              onMouseLeave={scheduleCloseDropdown}
+              onClick={(e) =>
+                hoveredState?.node.id === nodes.kepalaUkpbj.id
+                  ? setHoveredState(null)
+                  : openNodeDropdown(nodes.kepalaUkpbj, e.currentTarget)
+              }
               className="cursor-pointer rounded-2xl p-4 sm:p-4.5 bg-gradient-to-r from-[#041424] via-[#0B2C5D] to-[#0B4EA2] text-white shadow-lg shadow-blue-950/20 border-2 border-[#38BDF8]/40 hover:border-[#38BDF8] transition-all duration-200 relative group overflow-hidden"
             >
               {/* Sky-Blue Top Strip */}
@@ -485,9 +560,9 @@ export const OrganizationChart = () => {
                   </div>
                 </div>
 
-                {/* Detail / Info icon */}
-                <div className="shrink-0 text-[#38BDF8]/75 group-hover:text-[#38BDF8] transition-colors">
-                  <Info className="w-4 h-4" />
+                {/* Dropdown indicator */}
+                <div className={`shrink-0 transition-all duration-200 ${hoveredState?.node.id === nodes.kepalaUkpbj.id ? 'text-[#38BDF8] rotate-180' : 'text-[#38BDF8]/75 group-hover:text-[#38BDF8]'}`}>
+                  <ChevronDown className="w-4 h-4" />
                 </div>
               </div>
             </motion.div>
@@ -644,71 +719,63 @@ export const OrganizationChart = () => {
       </div>
 
       {/* ============================================================ */}
-      {/* DETAIL MODAL (ON NODE CLICK)                                 */}
+      {/* FLOATING HOVER DROPDOWN POPOVER (NO CLICK NEEDED)            */}
       {/* ============================================================ */}
       <AnimatePresence>
-        {selectedNode && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-primary-navy/70 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 15 }}
-              transition={{ duration: 0.2 }}
-              className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col"
-            >
-              {/* Header */}
-              <div className="p-5 sm:p-6 bg-gradient-to-r from-primary-navy via-[#1E3A8A] to-[#172554] text-white relative">
-                <div className="flex items-center gap-3.5 pr-8">
-                  <div className="w-12 h-12 rounded-2xl bg-white/10 ring-1 ring-white/20 flex items-center justify-center shrink-0">
-                    {selectedNode.icon}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-black leading-tight text-white">
-                      {trans(selectedNode.titleId, selectedNode.titleEn)}
-                    </h3>
-                    {selectedNode.subtitleId && (
-                      <p className="text-xs text-blue-100/80 font-medium mt-0.5">
-                        {trans(selectedNode.subtitleId, selectedNode.subtitleEn || '')}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                <button
-                  onClick={() => setSelectedNode(null)}
-                  className="absolute top-4 right-4 text-white/80 hover:text-white bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center transition-colors"
-                >
-                  ✕
-                </button>
-              </div>
+        {hoveredState && (
+          <motion.div
+            key={hoveredState.node.id}
+            initial={{
+              opacity: 0,
+              y: hoveredState.openUpward ? 8 : -10,
+              scaleY: 0.94,
+            }}
+            animate={{ opacity: 1, y: 0, scaleY: 1 }}
+            exit={{
+              opacity: 0,
+              y: hoveredState.openUpward ? 8 : -10,
+              scaleY: 0.94,
+            }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            onMouseEnter={clearCloseTimer}
+            onMouseLeave={scheduleCloseDropdown}
+            style={{
+              left: hoveredState.left,
+              top: hoveredState.top,
+              transform: hoveredState.openUpward ? 'translateY(-100%)' : undefined,
+              transformOrigin: hoveredState.openUpward ? 'bottom center' : 'top center',
+            }}
+            className="absolute z-50 w-[340px] max-w-[calc(100vw-24px)] rounded-2xl bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(11,44,93,0.18)] p-4 sm:p-5 text-left"
+          >
+            {/* Deskripsi */}
+            <div className="mb-3.5">
+              <h5 className="text-xs font-extrabold text-[#0B2C5D] mb-1">
+                {trans('Deskripsi', 'Description')}
+              </h5>
+              <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                {trans(hoveredState.node.descId, hoveredState.node.descEn)}
+              </p>
+            </div>
 
-              {/* Body */}
-              <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
-                <div>
-                  <h5 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                    {trans('Tugas Pokok Utama (Tupoksi)', 'Key Duties')}
-                  </h5>
-                  <ul className="space-y-2">
-                    {selectedNode.tugasId.map((tugas, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{trans(tugas, selectedNode.tugasEn[idx])}</span>
-                      </li>
-                    ))}
-                  </ul>
+            {/* Tugas & Fungsi Utama (Compact Pill Tags) */}
+            {hoveredState.node.tugasId.length > 0 && (
+              <div>
+                <h5 className="text-xs font-extrabold text-[#0B2C5D] mb-2">
+                  {trans('Tugas & Fungsi Utama', 'Key Duties & Functions')}
+                </h5>
+                <div className="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto pr-0.5">
+                  {hoveredState.node.tugasId.map((tugas, idx) => (
+                    <span
+                      key={idx}
+                      className="inline-block text-[11px] font-medium text-[#0B2C5D] bg-slate-50 border border-slate-200/90 rounded-lg px-2.5 py-1 leading-snug"
+                    >
+                      {trans(tugas, hoveredState.node.tugasEn[idx])}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              {/* Footer */}
-              <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
-                <button
-                  onClick={() => setSelectedNode(null)}
-                  className="px-5 py-2 text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 rounded-xl transition-colors"
-                >
-                  {trans('Tutup', 'Close')}
-                </button>
-              </div>
-            </motion.div>
-          </div>
+            )}
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
