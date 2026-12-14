@@ -326,13 +326,14 @@ export function Header() {
     { label: t('nav.about'), href: '/tentang', hasDropdown: true, dropdownType: 'about', icon: <Building2 className="w-4 h-4" /> }
   ];
 
-  const isTransparentNav = pathname === '/' && !isScrolled;
+  const hasHeroOverlayNav = pathname === '/' || pathname === '/tentang' || pathname === '/galeri';
+  const isTransparentNav = hasHeroOverlayNav && !isScrolled;
   const shouldShowNav = isNavVisible || isMobileMenuOpen || isNotificationOpen || isLangMenuOpen || isA11yMenuOpen;
 
   return (
     <>
       <header
-        className={`${pathname === '/' ? 'fixed top-0 left-0 right-0' : 'sticky top-0'} z-50 w-full transition-all duration-300 ${
+        className={`${hasHeroOverlayNav ? 'fixed top-0 left-0 right-0' : 'sticky top-0'} z-50 w-full transition-all duration-300 ${
           shouldShowNav ? 'translate-y-0' : '-translate-y-full'
         } ${
           isTransparentNav

@@ -20,21 +20,41 @@ export default function TentangPage() {
       src: '/tentang/integritas.jpg',
       alt: trans('Integritas Pengadaan UKPBJ Kemnaker RI', 'Integrity in UKPBJ Kemnaker RI Procurement'),
       badge: trans('Integritas', 'Integrity'),
+      title: trans('Integritas dalam Setiap Tahapan Pengadaan', 'Integrity in Every Procurement Stage'),
+      desc: trans(
+        'Bertindak jujur, transparan, dan menghindari konflik kepentingan demi menjaga kepercayaan publik serta tata kelola pengadaan yang bersih.',
+        'Acting honestly, transparently, and avoiding conflicts of interest to uphold public trust and clean procurement governance.'
+      ),
     },
     {
       src: '/tentang/profesionalisme.jpg',
       alt: trans('Profesionalisme Pengadaan UKPBJ Kemnaker RI', 'Professionalism in UKPBJ Kemnaker RI Procurement'),
       badge: trans('Profesionalisme', 'Professionalism'),
+      title: trans('Profesionalisme Berstandar Nasional', 'National-Standard Professionalism'),
+      desc: trans(
+        'Menjalankan tugas dengan kompetensi tinggi, ketepatan prosedur, dan kepatuhan penuh terhadap peraturan perundang-undangan pengadaan.',
+        'Executing duties with high competence, procedural precision, and full compliance with procurement laws and regulations.'
+      ),
     },
     {
       src: '/tentang/kolaboratif.jpg',
       alt: trans('Kolaboratif Tim & Pemangku Kepentingan UKPBJ Kemnaker RI', 'Stakeholder Collaboration at UKPBJ Kemnaker RI'),
       badge: trans('Kolaboratif', 'Collaborative'),
+      title: trans('Kolaboratif Membangun Sinergi Pengadaan', 'Collaborative Procurement Synergy'),
+      desc: trans(
+        'Membangun kerja sama yang terbuka, responsif, dan harmonis bersama seluruh satuan kerja, penyedia, serta pemangku kepentingan.',
+        'Building open, responsive, and harmonious cooperation with all work units, vendors, and procurement stakeholders.'
+      ),
     },
     {
       src: '/tentang/inovatif.jpg',
       alt: trans('Inovasi Digital e-Procurement UKPBJ Kemnaker RI', 'Digital e-Procurement Innovation at UKPBJ Kemnaker RI'),
       badge: trans('Inovatif', 'Innovative'),
+      title: trans('Inovatif Mendorong Transformasi Digital', 'Innovative Digital Transformation'),
+      desc: trans(
+        'Terus mengembangkan sistem dan metode e-Procurement berbasis data untuk mewujudkan proses pengadaan yang cepat, efektif, dan efisien.',
+        'Continuously advancing data-driven e-Procurement systems and methods to achieve fast, effective, and efficient procurement.'
+      ),
     },
   ];
 
@@ -148,7 +168,7 @@ export default function TentangPage() {
 
       <main className="flex-grow">
         {/* 1. FULL-BLEED 4-PHOTO ROTATING HERO SECTION */}
-        <section className="relative w-full min-h-[520px] sm:min-h-[600px] lg:min-h-[82svh] pt-24 pb-10 sm:pb-14 flex flex-col justify-end overflow-hidden bg-[#041424] text-white">
+        <section className="relative w-full min-h-[85svh] sm:min-h-[100svh] pt-24 sm:pt-28 pb-6 sm:pb-8 flex flex-col justify-end overflow-hidden bg-[#041424] text-white">
           {/* Full-Screen Rotating Photos (Slide to Left every 10s) */}
           <AnimatePresence initial={false}>
             <motion.div
@@ -172,52 +192,54 @@ export default function TentangPage() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Balanced Left & Bottom Readability Gradients (Photo stays clear & bright on right/center) */}
+          {/* Subtle Top Navbar Readability Gradient + Left & Bottom Readability Gradients */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#041424]/60 to-transparent z-10" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#041424]/85 via-[#041424]/40 via-55% to-transparent z-10" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041424]/90 via-[#041424]/30 via-40% to-transparent z-10" />
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-20">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-              {/* Left: Editorial Text & Cardless Metrics */}
-              <div className="max-w-xl">
-                <FadeIn direction="up">
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8] mb-3">
-                    {trans('Profil & Tata Kelola Instansi', 'Institutional Profile & Governance')}
-                  </span>
+          <div className="w-full mx-auto px-5 sm:px-8 lg:px-10 max-w-[1440px] relative z-20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              {/* Left: Dynamic Value Text & Cardless Metrics */}
+              <div className="max-w-md sm:max-w-lg">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`hero-copy-${activePhoto}`}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-2.5">
+                      {heroPhotos[activePhoto].title}
+                    </h1>
 
-                  <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white tracking-tight leading-[1.12] mb-4">
-                    {trans('Unit Kerja Pengadaan Barang & Jasa Kemnaker RI', 'Procurement Work Unit of Kemnaker RI')}
-                  </h1>
+                    <p className="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-md">
+                      {heroPhotos[activePhoto].desc}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
 
-                  <p className="text-slate-200/95 text-sm sm:text-base leading-relaxed max-w-lg">
-                    {trans(
-                      'Pusat keunggulan pengadaan pemerintah yang berpegang teguh pada prinsip transparansi, profesionalisme, dan akuntabilitas berstandar nasional.',
-                      'Government procurement center of excellence firmly adhering to the principles of transparency, professionalism, and national-standard accountability.'
-                    )}
-                  </p>
-
-                  {/* Cardless Key Metrics */}
-                  <div className="mt-7 pt-6 border-t border-white/15 grid grid-cols-3 gap-4 divide-x divide-white/20 max-w-md">
-                    <div>
-                      <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">44</p>
-                      <p className="text-[11px] font-medium text-slate-300 mt-0.5">
-                        {trans('Satuan Kerja', 'Work Units')}
-                      </p>
-                    </div>
-                    <div className="pl-4 sm:pl-6">
-                      <p className="text-xl sm:text-2xl font-extrabold text-white tabular-nums">100%</p>
-                      <p className="text-[11px] font-medium text-slate-300 mt-0.5">e-Procurement</p>
-                    </div>
-                    <div className="pl-4 sm:pl-6">
-                      <p className="text-xl sm:text-2xl font-extrabold text-[#38BDF8]">
-                        {trans('Standar', 'National')}
-                      </p>
-                      <p className="text-[11px] font-medium text-slate-300 mt-0.5">
-                        {trans('Nasional', 'Standard')}
-                      </p>
-                    </div>
+                {/* Cardless Key Metrics */}
+                <div className="mt-5 pt-4 border-t border-white/15 grid grid-cols-3 gap-4 divide-x divide-white/20 max-w-sm">
+                  <div>
+                    <p className="text-lg sm:text-xl font-extrabold text-white tabular-nums">44</p>
+                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-0.5">
+                      {trans('Satuan Kerja', 'Work Units')}
+                    </p>
                   </div>
-                </FadeIn>
+                  <div className="pl-4">
+                    <p className="text-lg sm:text-xl font-extrabold text-white tabular-nums">100%</p>
+                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-0.5">e-Procurement</p>
+                  </div>
+                  <div className="pl-4">
+                    <p className="text-lg sm:text-xl font-extrabold text-[#38BDF8]">
+                      {trans('Standar', 'National')}
+                    </p>
+                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-0.5">
+                      {trans('Nasional', 'Standard')}
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Right: Horizontal Text-Fill Loading Tabs (Center-to-Right) */}
