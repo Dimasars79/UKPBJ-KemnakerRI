@@ -23,7 +23,9 @@ export default function LayananPage() {
         "Electronic Procurement Service for managing tenders and e-purchasing for goods/services procurement."
       ),
       icon: Monitor,
-      href: "https://spse.inaproc.id/lkpp"
+      href: "https://spse.inaproc.id/lkpp",
+      image: "/layanan/lpse.png",
+      pose2Image: "/layanan/lpse-pose2.png",
     },
     {
       title: "SIKaP",
@@ -32,7 +34,9 @@ export default function LayananPage() {
         "Vendor Performance Information System to manage centralized vendor qualifications and track record."
       ),
       icon: FileText,
-      href: "https://sikap.inaproc.id/"
+      href: "https://sikap.inaproc.id/",
+      image: "/layanan/sikap.png",
+      pose2Image: "/layanan/sikap-pose2.png",
     },
     {
       title: trans("Layanan Deklarasi dan Lapor", "Declaration & Reporting Services"),
@@ -41,7 +45,9 @@ export default function LayananPage() {
         "Submit reports, conflict of interest (COI) declarations, or procurement complaints officially via the UKPBJ portal."
       ),
       icon: HelpCircle,
-      href: "https://deklarasi-coi-kemnaker.vercel.app/"
+      href: "https://deklarasi-coi-kemnaker.vercel.app/",
+      image: "/layanan/lapor.png",
+      pose2Image: "/layanan/lapor-pose2.png",
     },
     {
       title: trans("Layanan Berita", "News Services"),
@@ -50,7 +56,9 @@ export default function LayananPage() {
         "Latest news center, press releases, tender award announcements, and official procurement publications."
       ),
       icon: Newspaper,
-      href: "/berita"
+      href: "/berita",
+      image: "/layanan/berita.png",
+      pose2Image: "/layanan/berita-pose2.png",
     }
   ];
 
@@ -97,7 +105,7 @@ export default function LayananPage() {
           <div className="absolute bottom-0 right-0 w-[420px] h-[420px] bg-sky-400/10 rounded-full blur-[120px] pointer-events-none" />
 
           <section className="container mx-auto px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-12 relative z-20">
-            <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
+            <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {services.map((service, idx) => (
                 <StaggerItem key={idx}>
                   <ServiceCard {...service} />
