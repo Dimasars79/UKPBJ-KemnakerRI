@@ -656,7 +656,7 @@ export default function AgendaPage() {
         {/* FORMAL RUNNING TEXT TICKER (INTERACTIVE AGENDA SERVICES) */}
         <section
           aria-label={trans('Informasi Layanan Agenda Interaktif', 'Interactive Agenda Service Information')}
-          className="mt-10 sm:mt-14 w-full bg-gradient-to-r from-sky-50/80 via-white to-sky-50/80 border-t border-slate-200/80 py-3.5 sm:py-4 overflow-hidden group/ticker"
+          className="w-full bg-gradient-to-r from-sky-50/80 via-white to-sky-50/80 border-t border-slate-200/80 py-3.5 sm:py-4 overflow-hidden group/ticker"
         >
           <div className="flex w-max animate-agenda-ticker group-hover/ticker:[animation-play-state:paused]">
             {[0, 1].map((dupIdx) => (

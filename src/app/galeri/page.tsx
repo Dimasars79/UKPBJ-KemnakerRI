@@ -76,8 +76,8 @@ export default function GaleriPage() {
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
                 <div className="max-w-2xl">
                   <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B2C5D] tracking-tight leading-snug mb-2">
-                    {trans('Galeri Foto & Video Dokumentasi', 'Photo & Video Documentation Gallery')}{' '}
-                    <span className="text-[#0284C7]">
+                    {trans('Galeri Foto & Video Dokumentasi', 'Photo & Video Documentation Gallery')}
+                    <span className="block text-[#0284C7]">
                       {trans('Kegiatan Kerja Pengadaan', 'Procurement Work Activities')}
                     </span>
                   </h1>

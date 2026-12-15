@@ -169,15 +169,15 @@ export default function TentangPage() {
       <main className="flex-grow">
         {/* 1. FULL-BLEED 4-PHOTO ROTATING HERO SECTION */}
         <section className="relative w-full min-h-[85svh] sm:min-h-[100svh] pt-24 sm:pt-28 pb-6 sm:pb-8 flex flex-col justify-end overflow-hidden bg-[#041424] text-white">
-          {/* Full-Screen Rotating Photos (Slide to Left every 10s) */}
+          {/* Full-Screen Rotating Photos (Parallax Depth Slide every 10s) */}
           <AnimatePresence initial={false}>
             <motion.div
               key={activePhoto}
-              initial={{ x: '100%', opacity: 0.9 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: '-100%', opacity: 0.9 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 will-change-transform"
+              initial={{ x: '100%', scale: 1.04, opacity: 1, zIndex: 2 }}
+              animate={{ x: '0%', scale: 1, opacity: 1, zIndex: 2 }}
+              exit={{ x: '-22%', scale: 0.95, opacity: 0.4, zIndex: 1 }}
+              transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 will-change-transform shadow-[-24px_0_48px_rgba(4,20,36,0.55)]"
             >
               <Image
                 src={heroPhotos[activePhoto].src}
@@ -200,22 +200,31 @@ export default function TentangPage() {
           <div className="w-full mx-auto px-5 sm:px-8 lg:px-10 max-w-[1440px] relative z-20">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               {/* Left: Dynamic Value Text & Cardless Metrics */}
-              <div className="max-w-md sm:max-w-lg">
+              <div className="max-w-xl lg:max-w-2xl">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`hero-copy-${activePhoto}`}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, x: -36, filter: 'blur(4px)', transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] } }}
                   >
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-[1.15] mb-2.5">
+                    <motion.h1
+                      initial={{ opacity: 0, x: 48, filter: 'blur(6px)' }}
+                      animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                      transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                      className="text-xl sm:text-2xl lg:text-[28px] font-extrabold text-white tracking-tight leading-[1.2] mb-2.5 sm:whitespace-nowrap"
+                    >
                       {heroPhotos[activePhoto].title}
-                    </h1>
+                    </motion.h1>
 
-                    <p className="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-md">
+                    <motion.p
+                      initial={{ opacity: 0, x: 36, filter: 'blur(4px)' }}
+                      animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+                      transition={{ duration: 0.65, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      className="text-slate-200/95 text-xs sm:text-sm leading-relaxed max-w-md"
+                    >
                       {heroPhotos[activePhoto].desc}
-                    </p>
+                    </motion.p>
                   </motion.div>
                 </AnimatePresence>
 
@@ -243,7 +252,7 @@ export default function TentangPage() {
               </div>
 
               {/* Right: Horizontal Text-Fill Loading Tabs (Center-to-Right) */}
-              <div className="flex flex-wrap items-center lg:justify-end gap-5 sm:gap-7 self-start lg:self-end shrink-0">
+              <div className="flex flex-wrap items-center lg:justify-end gap-6 sm:gap-9 lg:gap-12 self-start lg:self-end mb-2 sm:mb-3 lg:mb-4 lg:pr-20 shrink-0">
                 {heroPhotos.map((photo, idx) => {
                   const isActive = idx === activePhoto;
                   return (

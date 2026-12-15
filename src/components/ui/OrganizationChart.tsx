@@ -519,6 +519,80 @@ export const OrganizationChart = () => {
     );
   };
 
+  const renderFlowDot = (className = '') => (
+    <div className={`w-3.5 h-3.5 rounded-full bg-white ring-1 ring-[#0284C7]/45 shadow-xs flex items-center justify-center shrink-0 ${className}`}>
+      <div className="w-2 h-2 rounded-full bg-[#0284C7]" />
+    </div>
+  );
+
+  const renderFlowVertical = ({
+    height = 36,
+    showTopDot = true,
+    showArrow = true,
+  }: {
+    height?: number;
+    showTopDot?: boolean;
+    showArrow?: boolean;
+  } = {}) => (
+    <div className="flex flex-col items-center">
+      {showTopDot && renderFlowDot('-mb-0.5 z-10')}
+      <svg width="16" height={height} className="overflow-visible">
+        <line
+          x1="8"
+          y1="2"
+          x2="8"
+          y2={showArrow ? height - 3 : height}
+          stroke="#0284C7"
+          strokeWidth="1.75"
+          strokeDasharray="7 5"
+          strokeLinecap="round"
+          className="animate-dash-flow"
+        />
+        {showArrow && (
+          <path
+            d={`M 3.5 ${height - 6.5} L 8 ${height - 1.5} L 12.5 ${height - 6.5}`}
+            fill="none"
+            stroke="#0284C7"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+      </svg>
+    </div>
+  );
+
+  const renderFlowHorizontalSplitBar = () => (
+    <div className="w-full flex items-center h-[6px]">
+      <svg className="w-1/2 h-full overflow-visible">
+        <line
+          x1="100%"
+          y1="3"
+          x2="0%"
+          y2="3"
+          stroke="#0284C7"
+          strokeWidth="1.75"
+          strokeDasharray="7 5"
+          strokeLinecap="round"
+          className="animate-dash-flow"
+        />
+      </svg>
+      <svg className="w-1/2 h-full overflow-visible">
+        <line
+          x1="0%"
+          y1="3"
+          x2="100%"
+          y2="3"
+          stroke="#0284C7"
+          strokeWidth="1.75"
+          strokeDasharray="7 5"
+          strokeLinecap="round"
+          className="animate-dash-flow"
+        />
+      </svg>
+    </div>
+  );
+
   return (
     <div ref={wrapperRef} className="w-full flex flex-col items-center relative">
       {/* Flowchart Tree Canvas with ample horizontal breathing room */}
@@ -569,9 +643,8 @@ export const OrganizationChart = () => {
           </div>
 
           {/* CONNECTOR: Level 1 -> Level 2 */}
-          <div className="flex flex-col items-center my-1.5 z-10">
-            <div className="w-[2px] h-8 bg-primary-navy" />
-            <div className="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-primary-navy" />
+          <div className="my-1.5 z-10">
+            {renderFlowVertical({ height: 34, showTopDot: true, showArrow: true })}
           </div>
 
           {/* ============================================================ */}
@@ -584,38 +657,34 @@ export const OrganizationChart = () => {
           {/* ============================================================ */}
           {/* CONNECTOR TREE: Level 2 -> Level 3 (4 Columns)               */}
           {/* ============================================================ */}
-          <div className="w-full relative mt-2 mb-4">
+          <div className="w-full relative mt-1.5 mb-4">
             {/* Center stem down */}
-            <div className="w-[2px] h-8 bg-slate-400 mx-auto" />
-            
-            {/* Horizontal branch bar across 4 columns */}
-            <div className="h-[2px] bg-slate-400 rounded-full mx-[12.5%] relative">
+            <div className="flex justify-center">
+              {renderFlowVertical({ height: 30, showTopDot: true, showArrow: false })}
+            </div>
+
+            {/* Horizontal branch bar across 4 columns (outward flowing dashes) */}
+            <div className="mx-[12.5%] relative -mt-[3px]">
+              {renderFlowHorizontalSplitBar()}
+
               {/* Branch 1 -> Sekretariat (0%) */}
-              <div className="absolute left-0 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-300" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
+              <div className="absolute left-0 top-[3px] -translate-x-1/2 -translate-y-[7px]">
+                {renderFlowVertical({ height: 32, showTopDot: true, showArrow: true })}
               </div>
 
               {/* Branch 2 -> Tim Pengelolaan PBJ (33.33%) */}
-              <div className="absolute left-[33.33%] -translate-x-1/2 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-300" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
+              <div className="absolute left-[33.33%] top-[3px] -translate-x-1/2 -translate-y-[7px]">
+                {renderFlowVertical({ height: 32, showTopDot: true, showArrow: true })}
               </div>
 
               {/* Branch 3 -> Tim Kelembagaan & SDM (66.66%) */}
-              <div className="absolute left-[66.66%] -translate-x-1/2 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-300" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
+              <div className="absolute left-[66.66%] top-[3px] -translate-x-1/2 -translate-y-[7px]">
+                {renderFlowVertical({ height: 32, showTopDot: true, showArrow: true })}
               </div>
 
               {/* Branch 4 -> Tim Layanan SPSE (100%) */}
-              <div className="absolute right-0 top-0 flex flex-col items-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#0284C7] -translate-y-1/2 ring-2 ring-white" />
-                <div className="w-[2px] h-8 bg-slate-300" />
-                <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-t-[5.5px] border-t-slate-400" />
+              <div className="absolute right-0 top-[3px] translate-x-1/2 -translate-y-[7px]">
+                {renderFlowVertical({ height: 32, showTopDot: true, showArrow: true })}
               </div>
             </div>
           </div>
@@ -644,9 +713,8 @@ export const OrganizationChart = () => {
               </div>
 
               {/* Arrow to Tim POKJA 1 */}
-              <div className="flex flex-col items-center my-2.5">
-                <div className="w-[2px] h-7 bg-slate-300" />
-                <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
+              <div className="my-2">
+                {renderFlowVertical({ height: 28, showTopDot: true, showArrow: true })}
               </div>
 
               {/* Middle: Tim POKJA 1 */}
@@ -655,9 +723,8 @@ export const OrganizationChart = () => {
               </div>
 
               {/* Arrow to Tim POKJA 2 */}
-              <div className="flex flex-col items-center my-2.5">
-                <div className="w-[2px] h-7 bg-slate-300" />
-                <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
+              <div className="my-2">
+                {renderFlowVertical({ height: 28, showTopDot: true, showArrow: true })}
               </div>
 
               {/* Bottom: Tim POKJA 2 */}
@@ -677,18 +744,19 @@ export const OrganizationChart = () => {
 
               {/* Fork branch to SDM and Kelembagaan */}
               <div className="w-full relative mt-1.5 mb-2.5">
-                <div className="w-[2px] h-6 bg-slate-300 mx-auto" />
+                <div className="flex justify-center">
+                  {renderFlowVertical({ height: 22, showTopDot: true, showArrow: false })}
+                </div>
                 {/* Horizontal branch */}
-                <div className="h-[2px] bg-slate-300 rounded-full mx-[25%] relative">
+                <div className="mx-[25%] relative -mt-[3px]">
+                  {renderFlowHorizontalSplitBar()}
                   {/* Left branch -> SDM */}
-                  <div className="absolute left-0 top-0 flex flex-col items-center">
-                    <div className="w-[2px] h-5 bg-slate-300" />
-                    <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
+                  <div className="absolute left-0 top-[3px] -translate-x-1/2 -translate-y-[7px]">
+                    {renderFlowVertical({ height: 22, showTopDot: true, showArrow: true })}
                   </div>
                   {/* Right branch -> Kelembagaan */}
-                  <div className="absolute right-0 top-0 flex flex-col items-center">
-                    <div className="w-[2px] h-5 bg-slate-300" />
-                    <div className="w-0 h-0 border-l-[3px] border-l-transparent border-r-[3px] border-r-transparent border-t-[4.5px] border-t-slate-400" />
+                  <div className="absolute right-0 top-[3px] translate-x-1/2 -translate-y-[7px]">
+                    {renderFlowVertical({ height: 22, showTopDot: true, showArrow: true })}
                   </div>
                 </div>
               </div>
