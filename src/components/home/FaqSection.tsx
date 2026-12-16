@@ -98,6 +98,69 @@ export function FaqSection() {
     return FAQ_ITEMS.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
 
+  const leftFaqs = useMemo(
+    () => filteredFaqs.filter((_, idx) => idx % 2 === 0),
+    [filteredFaqs]
+  );
+  const rightFaqs = useMemo(
+    () => filteredFaqs.filter((_, idx) => idx % 2 === 1),
+    [filteredFaqs]
+  );
+
+  const renderFaqCard = (faq: (typeof FAQ_ITEMS)[number], idx: number) => {
+    const isOpen = openId === faq.id;
+    return (
+      <motion.div
+        key={faq.id}
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+        className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+          isOpen
+            ? 'bg-blue-50/40 border-blue-300 shadow-sm'
+            : 'bg-white border-slate-200/90 hover:border-blue-200 shadow-2xs'
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => setOpenId(isOpen ? null : faq.id)}
+          aria-expanded={isOpen}
+          className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+        >
+          <span className="font-bold text-sm sm:text-[15px] text-[#0B2C5D] leading-snug">
+            {trans(faq.questionId, faq.questionEn)}
+          </span>
+          <span
+            className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
+              isOpen
+                ? 'bg-[#1D4ED8] text-white rotate-180'
+                : 'bg-slate-100 text-slate-600'
+            }`}
+          >
+            <ChevronDown className="w-4 h-4" />
+          </span>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="px-5 pb-4 pt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-blue-100/80">
+                <p className="pt-3">{trans(faq.answerId, faq.answerEn)}</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    );
+  };
+
   return (
     <section
       className="py-12 sm:py-16 lg:py-20 bg-white relative overflow-hidden border-t border-slate-100"
@@ -198,61 +261,17 @@ export function FaqSection() {
           </Link>
         </div>
 
-        {/* 3. Interactive FAQ Accordion List */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-          {filteredFaqs.map((faq, idx) => {
-            const isOpen = openId === faq.id;
-            return (
-              <motion.div
-                key={faq.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                  isOpen
-                    ? 'bg-blue-50/40 border-blue-300 shadow-sm'
-                    : 'bg-white border-slate-200/90 hover:border-blue-200 shadow-2xs'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  aria-expanded={isOpen}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
-                >
-                  <span className="font-bold text-sm sm:text-[15px] text-[#0B2C5D] leading-snug">
-                    {trans(faq.questionId, faq.questionEn)}
-                  </span>
-                  <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-200 ${
-                      isOpen
-                        ? 'bg-[#1D4ED8] text-white rotate-180'
-                        : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 pb-4 pt-0.5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-blue-100/80">
-                        <p className="pt-3">{trans(faq.answerId, faq.answerEn)}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+        {/* 3. Interactive FAQ Accordion List (2 Independent Columns on Desktop) */}
+        <div className="flex flex-col gap-4 lg:hidden">
+          {filteredFaqs.map((faq, idx) => renderFaqCard(faq, idx))}
+        </div>
+        <div className="hidden lg:grid lg:grid-cols-2 gap-4 items-start">
+          <div className="flex flex-col gap-4">
+            {leftFaqs.map((faq, idx) => renderFaqCard(faq, idx * 2))}
+          </div>
+          <div className="flex flex-col gap-4">
+            {rightFaqs.map((faq, idx) => renderFaqCard(faq, idx * 2 + 1))}
+          </div>
         </div>
       </div>
     </section>
