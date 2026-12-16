@@ -39,6 +39,11 @@ export function Header() {
   const a11y = useAccessibility();
 
   useEffect(() => {
+    setIsNavVisible(true);
+    lastScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0;
+  }, [pathname]);
+
+  useEffect(() => {
     let ticking = false;
     const updateScrollState = () => {
       ticking = false;
@@ -48,12 +53,14 @@ export function Header() {
 
       if (currentY <= 80) {
         setIsNavVisible(true);
-      } else if (currentY > lastScrollYRef.current + 6) {
+        lastScrollYRef.current = currentY;
+      } else if (currentY > lastScrollYRef.current + 10) {
         setIsNavVisible(false);
-      } else if (currentY < lastScrollYRef.current - 6) {
+        lastScrollYRef.current = currentY;
+      } else if (currentY < lastScrollYRef.current - 4) {
         setIsNavVisible(true);
+        lastScrollYRef.current = currentY;
       }
-      lastScrollYRef.current = currentY;
     };
 
     const handleScroll = () => {
@@ -326,7 +333,7 @@ export function Header() {
     { label: t('nav.about'), href: '/tentang', hasDropdown: true, dropdownType: 'about', icon: <Building2 className="w-4 h-4" /> }
   ];
 
-  const hasHeroOverlayNav = pathname === '/' || pathname === '/tentang' || pathname === '/galeri';
+  const hasHeroOverlayNav = pathname === '/' || pathname === '/tentang' || pathname === '/galeri' || pathname === '/layanan';
   const isTransparentNav = hasHeroOverlayNav && !isScrolled;
   const shouldShowNav = isNavVisible || isMobileMenuOpen || isNotificationOpen || isLangMenuOpen || isA11yMenuOpen;
 
