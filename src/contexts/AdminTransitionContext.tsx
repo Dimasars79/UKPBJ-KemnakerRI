@@ -60,7 +60,7 @@ export function AdminTransitionProvider({ children }: { children: React.ReactNod
         isLoading={isTransitioning}
         isReady={isReady}
         onComplete={handleComplete}
-        minDuration={1800}
+        minDuration={450}
       />
     </AdminTransitionContext.Provider>
   );

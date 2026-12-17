@@ -55,8 +55,8 @@ export function SmoothScroll() {
         return;
       }
 
-      // Frame-rate independent exponential smoothing (scales cleanly to 60/120/144Hz)
-      const factor = 1 - Math.pow(1 - 0.145, dt / 16.6667);
+      // Frame-rate independent exponential smoothing (snappy & responsive at 60/120/144Hz)
+      const factor = 1 - Math.pow(1 - 0.22, dt / 16.6667);
       currentY += diff * factor;
       window.scrollTo(0, currentY);
       rafId = window.requestAnimationFrame(tick);
@@ -78,7 +78,8 @@ export function SmoothScroll() {
         0,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      const delta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      const rawDelta = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      const delta = rawDelta * 1.55;
       targetY = Math.max(0, Math.min(maxScroll, targetY + delta));
 
       if (!isAnimating) {

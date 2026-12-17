@@ -25,14 +25,14 @@ const STATUS_MESSAGES = [
   "Hampir selesai",
 ] as const;
 
-const STEP_INTERVAL_MS = 900;
-const TARGET_VISUAL_DURATION_MS = 2750;
-const CHECKMARK_HOLD_MS = 520;
+const STEP_INTERVAL_MS = 250;
+const TARGET_VISUAL_DURATION_MS = 650;
+const CHECKMARK_HOLD_MS = 200;
 
 export function AdminTransitionLoader({
   isLoading,
   onComplete,
-  minDuration = 1800,
+  minDuration = 450,
   isReady = true,
 }: AdminTransitionLoaderProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -229,8 +229,10 @@ export function AdminTransitionLoader({
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full blur-[120px] opacity-20"
-            style={{ backgroundColor: "var(--ukpbj-gold)" }}
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full opacity-20"
+            style={{
+              background: "radial-gradient(circle, var(--ukpbj-gold) 0%, transparent 70%)",
+            }}
           />
 
           {/* Spacer atas agar konten benar-benar center secara visual */}
