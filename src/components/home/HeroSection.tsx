@@ -112,9 +112,9 @@ export function HeroSection() {
           <h1 className="tracking-tight leading-[1.04] mb-4">
             <motion.span style={{ opacity: portalOpacity, y: portalY }} className="block">
               <motion.span
-                initial={{ opacity: 0, y: 22, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 1.0, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-medium text-white"
               >
                 PORTAL
@@ -123,9 +123,9 @@ export function HeroSection() {
 
             <motion.span style={{ opacity: brandOpacity, y: brandY }} className="block mt-1">
               <motion.span
-                initial={{ opacity: 0, y: 26, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{ duration: 1.05, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 26 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-3xl sm:text-5xl md:text-6xl lg:text-[3.75rem] font-black text-[#38BDF8]"
               >
                 UKPBJ KEMNAKER
@@ -135,9 +135,9 @@ export function HeroSection() {
 
           <motion.div style={{ opacity: subOpacity, y: subY }}>
             <motion.p
-              initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 1.0, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mb-6 font-normal"
             >
               {trans(
@@ -149,9 +149,9 @@ export function HeroSection() {
 
           <motion.div style={{ opacity: btnOpacity, y: btnY }}>
             <motion.div
-              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              transition={{ duration: 0.95, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
             >
               <button
                 type="button"

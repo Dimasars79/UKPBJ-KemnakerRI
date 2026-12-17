@@ -114,7 +114,7 @@ export function FaqSection() {
         key={faq.id}
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.15 }}
+        viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
         className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
           isOpen
@@ -230,9 +230,9 @@ export function FaqSection() {
                       : FAQ_ITEMS.find((f) => f.category === cat.key);
                   setOpenId(firstMatch ? firstMatch.id : null);
                 }}
-                initial={{ opacity: 0, y: -20, filter: 'blur(4px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: false, amount: 0.25 }}
+                initial={{ opacity: 0, y: -16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: 0.45,
                   delay: idx * 0.06,

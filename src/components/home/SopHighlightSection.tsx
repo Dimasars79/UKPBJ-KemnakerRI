@@ -210,9 +210,9 @@ export function SopHighlightSection() {
             <motion.button
               type="button"
               onClick={() => setActiveFilter('all')}
-              initial={{ opacity: 0, y: -26, filter: 'blur(4px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: false, amount: 0.25 }}
+              initial={{ opacity: 0, y: -18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.45, delay: 0, type: 'spring', stiffness: 260, damping: 20 }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                 activeFilter === 'all'
@@ -229,9 +229,9 @@ export function SopHighlightSection() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveFilter(cat)}
-                  initial={{ opacity: 0, y: -26, filter: 'blur(4px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: false, amount: 0.25 }}
+                  initial={{ opacity: 0, y: -18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
                   transition={{
                     duration: 0.45,
                     delay: (idx + 1) * 0.08,
@@ -268,9 +268,9 @@ export function SopHighlightSection() {
               return (
                 <motion.div
                   key={`${activeFilter}-featured-${featured.id}`}
-                  initial={{ opacity: 0, y: -28, filter: 'blur(6px)' }}
-                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: false, amount: 0.15 }}
+                  initial={{ opacity: 0, y: -18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{ duration: 0.55, delay: 0, ease: [0.22, 1, 0.36, 1] }}
                   className={activeSops.length > 1 ? 'lg:col-span-5' : 'lg:col-span-12'}
                 >
@@ -391,9 +391,9 @@ export function SopHighlightSection() {
                     return (
                       <motion.div
                         key={`${activeFilter}-${sop.id}`}
-                        initial={{ opacity: 0, y: -24, filter: 'blur(6px)' }}
-                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        viewport={{ once: false, amount: 0.15 }}
+                        initial={{ opacity: 0, y: -16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
                         transition={{ duration: 0.5, delay: (idx + 1) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                         className="w-[82%] sm:w-[calc(50%-8px)] shrink-0 snap-start group"
                       >

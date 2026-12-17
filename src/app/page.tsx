@@ -162,15 +162,15 @@ export default function Home() {
                     key={idx}
                     initial={
                       idx === 0
-                        ? { opacity: 0, x: -48, filter: 'blur(14px)' }
+                        ? { opacity: 0, x: -48 }
                         : { opacity: 0, x: -48 }
                     }
                     whileInView={
                       idx === 0
-                        ? { opacity: 1, x: 0, filter: 'blur(0px)' }
+                        ? { opacity: 1, x: 0 }
                         : { opacity: 1, x: 0 }
                     }
-                    viewport={{ once: false, amount: 0.2 }}
+                    viewport={{ once: true, amount: 0.2 }}
                     transition={{
                       duration: idx === 0 ? 0.65 : 0.55,
                       delay: idx * 0.12,
@@ -225,9 +225,9 @@ export default function Home() {
               <FadeIn direction="right" className="lg:col-span-6">
                 <div className="relative rounded-3xl overflow-hidden shadow-xl border border-white/80 aspect-[16/11] bg-slate-50 group">
                   <motion.div
-                    initial={{ opacity: 0, filter: 'blur(18px)', scale: 1.07 }}
-                    whileInView={{ opacity: 1, filter: 'blur(0px)', scale: 1 }}
-                    viewport={{ once: false, amount: 0.25 }}
+                    initial={{ opacity: 0, scale: 1.07 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute inset-0"
                   >
@@ -283,9 +283,9 @@ export default function Home() {
                     return (
                       <motion.div
                         key={idx}
-                        initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
-                        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        viewport={{ once: false, amount: 0.25 }}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
                         transition={{ duration: 0.4, delay: idx * 0.08, ease: 'easeOut' }}
                       >
                         <Link
@@ -390,9 +390,9 @@ export default function Home() {
               const renderRoleCard = (role: (typeof roleCards)[number], idx: number) => (
                 <motion.div
                   key={idx}
-                  initial={{ opacity: 0, x: idx % 2 === 0 ? -72 : 72, filter: 'blur(8px)' }}
-                  whileInView={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-                  viewport={{ once: false, amount: 0.2 }}
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? -72 : 72 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
                   transition={{
                     duration: 0.65,
                     delay: Math.floor(idx / 2) * 0.12,
@@ -444,9 +444,9 @@ export default function Home() {
 
                   {/* Center Hub: Framed Header with Running Blue-Cyan Neon Border */}
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.92, y: 26, filter: 'blur(10px)' }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
-                    viewport={{ once: false, amount: 0.25 }}
+                    initial={{ opacity: 0, scale: 0.92, y: 26 }}
+                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
                     transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
                     className="my-8 sm:my-10"
                   >
@@ -500,18 +500,18 @@ export default function Home() {
                       {/* Inner Clean White Surface */}
                       <div className="relative z-10 bg-white rounded-[14px] px-6 sm:px-10 py-6 sm:py-7 text-center">
                         <motion.h2
-                          initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-                          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                          viewport={{ once: false, amount: 0.25 }}
+                          initial={{ opacity: 0, y: 14 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.25 }}
                           transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
                           className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-2.5 text-primary-navy"
                         >
                           {trans('Satu Portal, Beragam Layanan', 'One Portal, Diverse Services')}
                         </motion.h2>
                         <motion.p
-                          initial={{ opacity: 0, y: 12, filter: 'blur(6px)' }}
-                          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                          viewport={{ once: false, amount: 0.25 }}
+                          initial={{ opacity: 0, y: 12 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.25 }}
                           transition={{ duration: 0.6, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
                           className="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
                         >
@@ -584,9 +584,9 @@ export default function Home() {
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10 pt-48 sm:pt-56 pb-10 sm:pb-12 lg:pb-14">
             <div className="max-w-2xl">
               <motion.h2
-                initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: false, amount: 0.35 }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.55, delay: 0.05, ease: 'easeOut' }}
                 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white mb-5"
               >
@@ -596,9 +596,9 @@ export default function Home() {
                 )}
               </motion.h2>
               <motion.div
-                initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: false, amount: 0.35 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
                 transition={{ duration: 0.5, delay: 0.45, ease: 'easeOut' }}
               >
                 <Link
@@ -657,9 +657,9 @@ export default function Home() {
         >
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <motion.div
-              initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
-              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-              viewport={{ once: false, amount: 0.25 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-7"
             >
@@ -764,7 +764,7 @@ export default function Home() {
                     style={{ width: '48%', transformOrigin: 'left' }}
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
-                    viewport={{ once: false, amount: 0.35 }}
+                    viewport={{ once: true, amount: 0.35 }}
                     transition={{ duration: 1.4, delay: 3.5, ease: [0.25, 0.85, 0.35, 1] }}
                   >
                     <motion.div
@@ -893,9 +893,9 @@ export default function Home() {
               </div>
             ) : latestAgenda ? (
               <motion.div
-                initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: false, amount: 0.35, margin: "0px 0px -80px 0px" }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#0C2344] via-[#091C36] to-[#051122] border border-amber-400/30 hover:border-amber-400/60 p-4 sm:p-6 lg:p-7 shadow-xl overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgba(251,191,36,0.1)]"
               >
@@ -1066,9 +1066,9 @@ export default function Home() {
                  TAMPILAN 3 (OPSI 3): COMPACT MINIMALIST BANNER SAAT AGENDA KOSONG
                  ============================================================== */
               <motion.div
-                initial={{ opacity: 0, y: 16, filter: 'blur(8px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: false, amount: 0.35, margin: "0px 0px -80px 0px" }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="relative rounded-2xl sm:rounded-[20px] bg-gradient-to-r from-[#07192E] via-[#0B2D52] to-[#134A7E] border border-white/15 shadow-xl overflow-hidden"
               >

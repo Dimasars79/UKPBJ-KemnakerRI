@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useAccessibility } from '@/contexts/AccessibilityContext';
 
 /**
@@ -9,6 +10,7 @@ import { useAccessibility } from '@/contexts/AccessibilityContext';
  */
 export function SmoothScroll() {
   const a11y = useAccessibility();
+  const pathname = usePathname();
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -53,8 +55,8 @@ export function SmoothScroll() {
         return;
       }
 
-      // Frame-rate independent exponential smoothing locked to 60fps reference
-      const factor = 1 - Math.pow(1 - 0.12, dt / 16.6667);
+      // Frame-rate independent exponential smoothing (scales cleanly to 60/120/144Hz)
+      const factor = 1 - Math.pow(1 - 0.145, dt / 16.6667);
       currentY += diff * factor;
       window.scrollTo(0, currentY);
       rafId = window.requestAnimationFrame(tick);
@@ -100,7 +102,7 @@ export function SmoothScroll() {
       window.removeEventListener('scroll', onNativeScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [a11y.isReduceMotion]);
+  }, [a11y.isReduceMotion, pathname]);
 
   return null;
 }
