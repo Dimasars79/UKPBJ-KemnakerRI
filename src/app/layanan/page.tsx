@@ -28,7 +28,7 @@ export default function LayananPage() {
       ),
       icon: Monitor,
       href: "https://spse.inaproc.id/lkpp",
-      image: "/layanan/lpse.png",
+      image: "/layanan/lpse.png?v=3",
       pose2Image: "/layanan/lpse-pose2.png",
     },
     {
@@ -40,7 +40,7 @@ export default function LayananPage() {
       ),
       icon: FileText,
       href: "https://sikap.inaproc.id/",
-      image: "/layanan/sikap.png",
+      image: "/layanan/sikap.png?v=3",
       pose2Image: "/layanan/sikap-pose2.png",
     },
     {
@@ -52,7 +52,7 @@ export default function LayananPage() {
       ),
       icon: HelpCircle,
       href: "https://deklarasi-coi-kemnaker.vercel.app/",
-      image: "/layanan/lapor.png",
+      image: "/layanan/lapor.png?v=2",
       pose2Image: "/layanan/lapor-pose2.png",
     },
     {
@@ -64,7 +64,7 @@ export default function LayananPage() {
       ),
       icon: Newspaper,
       href: "/berita",
-      image: "/layanan/berita.png",
+      image: "/layanan/berita.png?v=3",
       pose2Image: "/layanan/berita-pose2.png",
     }
   ];
@@ -148,9 +148,16 @@ export default function LayananPage() {
               {services.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
-                  <button
+                  <motion.button
                     key={service.title}
                     type="button"
+                    initial={{ opacity: 0, y: -44, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: 0.15 + idx * 0.14,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     onMouseEnter={() => setActiveServiceIdx(idx)}
                     onClick={() => setActiveServiceIdx(idx)}
                     className="group relative flex flex-col items-center text-center focus:outline-none cursor-pointer pb-4"
@@ -194,7 +201,7 @@ export default function LayananPage() {
                         isActive ? 'w-14 bg-[#38BDF8]' : 'w-6 bg-white/20 group-hover:w-10 group-hover:bg-white/40'
                       }`}
                     />
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
@@ -261,21 +268,10 @@ export default function LayananPage() {
           {/* SECTION: AKSES LAYANAN BERDASARKAN PERAN PENGGUNA */}
           <section className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl pt-12 sm:pt-16 relative z-10">
             <FadeIn direction="up">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-4 border-b border-slate-200/80">
-                <div>
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#0284C7] mb-1.5">
-                    {trans('Navigasi Cepat Portal', 'Quick Portal Navigation')}
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B2C5D] tracking-tight">
-                    {trans('Akses Layanan Berdasarkan Peran', 'Role-Based Service Access')}
-                  </h2>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-500 max-w-md">
-                  {trans(
-                    'Pilih peran Anda untuk langsung menuju layanan dan kanal informasi resmi yang sesuai.',
-                    'Choose your role to jump directly to the relevant official services and portals.'
-                  )}
-                </p>
+              <div className="mb-8 pb-4 border-b border-slate-200/80">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0B2C5D] tracking-tight">
+                  {trans('Akses Layanan Berdasarkan Peran', 'Role-Based Service Access')}
+                </h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
@@ -374,28 +370,28 @@ export default function LayananPage() {
                 <div className="absolute top-0 right-0 w-80 h-80 bg-[#38BDF8]/15 rounded-full blur-[100px] pointer-events-none" />
                 <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#0284C7]/20 rounded-full blur-[90px] pointer-events-none" />
 
-                {/* Signature Curved Ribbon Swoop Inside Helpdesk Banner */}
+                {/* Slanted Blue Gradient Floor Swoop Under & Behind Characters */}
                 <svg
-                  className="absolute right-0 bottom-0 h-full w-64 sm:w-96 pointer-events-none select-none"
+                  className="absolute right-0 bottom-0 h-full w-full sm:w-[540px] lg:w-[640px] pointer-events-none select-none"
                   viewBox="0 0 360 180"
                   preserveAspectRatio="none"
                   aria-hidden="true"
                 >
                   <defs>
                     <linearGradient id="helpdeskSwoopBlue" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.18" />
-                      <stop offset="60%" stopColor="#3B82F6" stopOpacity="0.32" />
-                      <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.48" />
+                      <stop offset="0%" stopColor="#0284C7" stopOpacity="0.18" />
+                      <stop offset="55%" stopColor="#2563EB" stopOpacity="0.34" />
+                      <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.52" />
                     </linearGradient>
                   </defs>
                   <path
-                    d="M40,180 C165,155 265,105 360,25 L360,180 Z"
+                    d="M0,180 C130,164 245,116 360,20 L360,180 Z"
                     fill="url(#helpdeskSwoopBlue)"
                   />
                   <path
-                    d="M140,180 C235,155 305,115 360,65 L360,180 Z"
+                    d="M85,180 C200,160 285,120 360,52 L360,180 Z"
                     fill="#38BDF8"
-                    fillOpacity="0.16"
+                    fillOpacity="0.18"
                   />
                 </svg>
 
@@ -434,20 +430,20 @@ export default function LayananPage() {
                     </div>
                   </div>
 
-                  {/* Right: 3D Cartoon Helpdesk Duo (Full-Body) */}
-                  <div className="relative flex items-center justify-center shrink-0 self-center lg:pr-2">
+                  {/* Right: 3D Cartoon Helpdesk Duo Resting on Slanted Blue Gradient */}
+                  <div className="relative flex items-end justify-center shrink-0 self-center lg:self-end -mb-2 lg:pr-2">
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 m-auto w-44 h-44 rounded-full bg-[#38BDF8]/20 blur-2xl pointer-events-none"
+                      className="absolute bottom-1.5 w-44 sm:w-48 h-3 rounded-[100%] bg-[#020A14]/65 blur-[4px] pointer-events-none"
                     />
                     <div className="relative w-56 h-64 sm:w-64 sm:h-72 lg:w-72 lg:h-[296px]">
                       <Image
-                        src="/layanan/helpdesk.png"
+                        src="/layanan/helpdesk.png?v=2"
                         alt={trans('Tim Helpdesk UKPBJ Kemnaker RI', 'UKPBJ MoM RI Helpdesk Team')}
                         fill
                         sizes="(max-width: 640px) 224px, 288px"
                         unoptimized
-                        className="object-contain object-center drop-shadow-[0_14px_24px_rgba(4,20,36,0.45)]"
+                        className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(4,20,36,0.4)]"
                       />
                     </div>
                   </div>

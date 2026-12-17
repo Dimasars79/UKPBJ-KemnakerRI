@@ -141,9 +141,20 @@ export default function BeritaDetailPage() {
     );
   }
 
+  const bodyParagraphs =
+    currentNews.content && currentNews.content.trim().length > 0
+      ? currentNews.content.split('\n\n').filter((p) => p.trim().length > 0)
+      : [
+          trans(
+            'Kementerian Ketenagakerjaan Republik Indonesia melalui Unit Kerja Pengadaan Barang/Jasa (UKPBJ) terus berkomitmen mewujudkan tata kelola pengadaan yang bersih, transparan, dan akuntabel sesuai amanat Peraturan Presiden tentang Pengadaan Barang dan Jasa Pemerintah.',
+            'The Ministry of Manpower of the Republic of Indonesia through the Procurement Service Unit (UKPBJ) remains committed to realizing clean, transparent, and accountable procurement governance in accordance with Presidential Regulations.'
+          ),
+        ];
+
   return (
-    <div className="bg-slate-50 min-h-screen flex flex-col">
-      <Header />
+    <>
+      <div className="bg-slate-50 min-h-screen flex flex-col print:hidden">
+        <Header />
 
       <main className="flex-grow pb-24 -mt-[80px] md:-mt-[88px]">
         {/* HERO ARTICLE BANNER */}
@@ -479,6 +490,144 @@ export default function BeritaDetailPage() {
       </main>
 
       <Footer />
-    </div>
+      </div>
+
+      {/* ================================================================== */}
+      {/* DEDICATED NEWSPAPER / BROADSHEET PRINT PDF EDITION (print:block)   */}
+      {/* ================================================================== */}
+      <article className="hidden print:block bg-white text-slate-950 font-serif w-full max-w-[190mm] mx-auto leading-normal">
+        {/* Classic Newspaper Masthead */}
+        <header className="pb-2 mb-4">
+          <div className="flex items-center justify-between text-[8.5pt] font-sans uppercase tracking-[0.18em] text-slate-600 mb-1.5">
+            <span>{trans('Kementerian Ketenagakerjaan Republik Indonesia', 'Ministry of Manpower of the Republic of Indonesia')}</span>
+            <span>{trans('Publikasi Resmi UKPBJ', 'Official UKPBJ Publication')}</span>
+          </div>
+
+          <div className="border-t-[3px] border-b border-slate-950 py-2 text-center">
+            <p className="text-[22pt] font-black tracking-[0.06em] uppercase text-slate-950 leading-none">
+              {trans('WARTA PENGADAAN UKPBJ', 'UKPBJ PROCUREMENT HERALD')}
+            </p>
+          </div>
+
+          <div className="border-b-2 border-slate-950 py-1.5 px-1 flex items-center justify-between text-[8.5pt] font-sans font-bold uppercase tracking-wider text-slate-800">
+            <span>
+              {trans('Rubrik:', 'Section:')} {currentNews.category}
+            </span>
+            <span>
+              {trans('Edisi:', 'Edition:')} {currentNews.date}
+            </span>
+            <span>{trans('Hal. 1', 'Page 1')}</span>
+          </div>
+        </header>
+
+        {/* Newspaper Headline & Lead Deck */}
+        <div className="mb-4">
+          <h1 className="text-[23pt] font-black text-slate-950 leading-[1.12] tracking-tight mb-2.5">
+            {currentNews.title}
+          </h1>
+
+          {currentNews.excerpt && (
+            <p className="text-[11pt] italic text-slate-700 leading-[1.45] mb-3 border-l-[3px] border-slate-900 pl-3">
+              {currentNews.excerpt}
+            </p>
+          )}
+
+          <div className="flex items-center justify-between text-[8.5pt] font-sans text-slate-600 border-y border-slate-300 py-1.5">
+            <span>
+              <strong className="text-slate-900 uppercase tracking-wide">{trans('Penulis:', 'By:')}</strong>{' '}
+              {currentNews.author || trans('Tim Humas UKPBJ Kemnaker RI', 'UKPBJ Public Relations MoM RI')}
+            </span>
+            <span>{trans('Biro UKPBJ • Jakarta', 'UKPBJ Bureau • Jakarta')}</span>
+          </div>
+        </div>
+
+        {/* Newspaper Featured Photo with Caption */}
+        <figure className="mb-4 break-inside-avoid">
+          <div className="border border-slate-400 p-0.5 bg-white">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={currentNews.imageUrl || '/news/news-1.png'}
+              alt={currentNews.title}
+              className="w-full max-h-[210px] object-cover object-center"
+            />
+          </div>
+          <figcaption className="text-[8pt] font-sans italic text-slate-600 mt-1.5 flex items-center justify-between">
+            <span>
+              {trans(
+                'Foto: Dokumentasi Resmi Kegiatan Pengadaan Barang & Jasa — Biro UKPBJ Kemnaker RI.',
+                'Photo: Official Procurement Activity Documentation — UKPBJ Bureau MoM RI.'
+              )}
+            </span>
+          </figcaption>
+        </figure>
+
+        {/* Two-Column Newspaper Body Text with Drop Cap */}
+        <div
+          className="text-[10pt] text-slate-900 leading-[1.55] text-justify space-y-3"
+          style={{
+            columnCount: 2,
+            columnGap: '22px',
+            columnRule: '1px solid #cbd5e1',
+          }}
+        >
+          {bodyParagraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              className={
+                idx === 0
+                  ? 'first-letter:text-[32pt] first-letter:font-black first-letter:float-left first-letter:mr-2 first-letter:leading-[0.85] first-letter:text-slate-950'
+                  : undefined
+              }
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+
+        {/* Editorial Notice Box (Koran Sidebar Callout) */}
+        <aside className="mt-5 pt-3 border-t-2 border-b-2 border-slate-900 bg-slate-50/70 px-3.5 py-3 break-inside-avoid">
+          <p className="text-[9.5pt] font-sans font-extrabold uppercase tracking-wider text-slate-950 mb-1">
+            {currentNews.noticeTitle || trans('Pemberitahuan Resmi UKPBJ Kemnaker RI', 'Official Notice — UKPBJ MoM RI')}
+          </p>
+          <p className="text-[9pt] text-slate-800 leading-[1.45] mb-2">
+            {currentNews.noticeContent ||
+              trans(
+                'Seluruh proses tender, seleksi, dan pengadaan barang/jasa di lingkungan Kementerian Ketenagakerjaan dilaksanakan secara elektronik dan terpusat melalui Sistem Pengadaan Secara Elektronik (SPSE) dan e-Katalog LKPP.',
+                'All tender, selection, and procurement processes within the Ministry of Manpower are conducted electronically and centrally via the SPSE System and LKPP E-Catalog.'
+              )}
+          </p>
+          <p className="text-[8pt] font-sans font-semibold text-slate-600">
+            {(currentNews.tags && currentNews.tags.length > 0
+              ? currentNews.tags
+              : ['#UKPBJKemnaker', '#TransparansiPengadaan', '#SPSEKemnaker']
+            )
+              .map((tag) => (tag.startsWith('#') ? tag : `#${tag}`))
+              .join('  •  ')}
+          </p>
+        </aside>
+
+        {/* Newspaper Footer */}
+        <footer className="mt-4 pt-2 border-t border-slate-300 flex items-center justify-between text-[8pt] font-sans text-slate-500">
+          <span>
+            © {new Date().getFullYear()} {trans('UKPBJ Kementerian Ketenagakerjaan RI', 'UKPBJ Ministry of Manpower RI')}
+          </span>
+          <span>{trans('Dicetak dari Portal Resmi UKPBJ Kemnaker RI', 'Printed from Official UKPBJ MoM RI Portal')}</span>
+        </footer>
+      </article>
+
+      <style jsx global>{`
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 12mm 14mm;
+          }
+          body {
+            background: #ffffff !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+          }
+        }
+      `}</style>
+    </>
   );
 }

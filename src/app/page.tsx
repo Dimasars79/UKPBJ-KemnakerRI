@@ -177,8 +177,7 @@ export default function Home() {
                       ease: 'easeOut',
                     }}
                   >
-                    <Link
-                      href={pillar.href}
+                    <div
                       className="group relative aspect-[3/4] min-h-[400px] lg:min-h-[440px] w-full rounded-2xl overflow-hidden bg-[#041424] shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col justify-end"
                     >
                     <Image
@@ -207,15 +206,10 @@ export default function Home() {
                           <p className="text-slate-200/90 text-xs sm:text-sm leading-relaxed pt-2.5">
                             {pillar.desc}
                           </p>
-
-                          <div className="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs font-bold text-slate-300">
-                            <span>{trans('Selengkapnya', 'Learn More')}</span>
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                          </div>
                         </div>
                       </div>
                     </div>
-                  </Link>
+                  </div>
                   </motion.div>
                 );
               })}
@@ -405,8 +399,7 @@ export default function Home() {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <Link
-                    href={role.href}
+                  <div
                     className={`group flex flex-col ${
                       idx % 2 === 1 ? 'sm:flex-row-reverse' : 'sm:flex-row'
                     } items-center gap-5 p-3 sm:p-4 rounded-2xl hover:bg-slate-50/80 transition-colors duration-300 h-full`}
@@ -438,7 +431,7 @@ export default function Home() {
                         {role.desc}
                       </p>
                     </div>
-                  </Link>
+                  </div>
                 </motion.div>
               );
 
@@ -572,7 +565,7 @@ export default function Home() {
 
         {/* 2.5 Full-Bleed Editorial Feature Banner (Pengganti Dashboard) */}
         <section
-          className="relative min-h-[460px] sm:min-h-[520px] lg:min-h-[580px] flex items-center overflow-hidden bg-[#0B2C5D] text-white"
+          className="relative min-h-[540px] sm:min-h-[620px] lg:min-h-[680px] flex items-end overflow-hidden bg-[#0B2C5D] text-white"
           id="kinerja"
         >
           <div className="absolute inset-0 z-0 pointer-events-none">
@@ -582,38 +575,26 @@ export default function Home() {
               fill
               sizes="100vw"
               unoptimized
-              className="object-cover object-center brightness-[1.03] contrast-[1.05] saturate-[1.06]"
+              className="object-cover object-[center_55%] brightness-[1.03] contrast-[1.05] saturate-[1.06]"
             />
-            <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B2C5D] to-transparent" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B2C5D]/70 via-[#154692]/25 via-45% to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-72 sm:h-80 bg-gradient-to-t from-[#0B2C5D] via-[#0B2C5D]/70 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0B2C5D]/65 via-[#154692]/20 via-45% to-transparent" />
           </div>
 
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10 py-16 sm:py-20 lg:py-24">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10 pt-48 sm:pt-56 pb-10 sm:pb-12 lg:pb-14">
             <div className="max-w-2xl">
               <motion.h2
                 initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }}
                 whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 viewport={{ once: false, amount: 0.35 }}
                 transition={{ duration: 0.55, delay: 0.05, ease: 'easeOut' }}
-                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white mb-4"
+                className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white mb-5"
               >
                 {trans(
                   'Mengawal Kualitas Pengadaan dari Perencanaan hingga Realisasi',
                   'Safeguarding Procurement Quality from Planning to Delivery'
                 )}
               </motion.h2>
-              <motion.p
-                initial={{ opacity: 0, y: 20, filter: 'blur(8px)' }}
-                whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                viewport={{ once: false, amount: 0.35 }}
-                transition={{ duration: 0.55, delay: 0.25, ease: 'easeOut' }}
-                className="text-sm sm:text-base text-slate-200/90 leading-relaxed mb-7"
-              >
-                {trans(
-                  'Setiap paket pekerjaan dan pengadaan barang/jasa diawasi secara ketat oleh tim profesional UKPBJ Kementerian Ketenagakerjaan RI untuk memastikan ketepatan mutu, waktu, dan akuntabilitas anggaran.',
-                  'Every procurement package is closely overseen by UKPBJ professionals to ensure quality, timeliness, and budget accountability.'
-                )}
-              </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 18, filter: 'blur(8px)' }}
                 whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}

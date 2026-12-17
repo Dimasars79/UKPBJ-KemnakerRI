@@ -939,16 +939,17 @@ export function Header() {
 
                       return (
                         <div key={item.label} className="py-1">
-                          <button
-                            onClick={() => setIsAccordionOpen(!isAccordionOpen)}
-                            className={`w-full py-3 px-2 flex items-center justify-between transition-colors group ${
-                              isCurrentActive
-                                ? 'text-[#0B2C5D] font-bold'
-                                : 'text-slate-700 font-semibold hover:text-[#1D4ED8]'
-                            }`}
-                          >
-                            <div className="flex items-center gap-3">
-                              <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${
+                          <div className="w-full py-1.5 px-2 flex items-center justify-between gap-2">
+                            <Link
+                              href={item.href}
+                              onClick={() => setIsMobileMenuOpen(false)}
+                              className={`flex-1 py-1.5 flex items-center gap-3 transition-colors group ${
+                                isCurrentActive
+                                  ? 'text-[#0B2C5D] font-bold'
+                                  : 'text-slate-700 font-semibold hover:text-[#1D4ED8]'
+                              }`}
+                            >
+                              <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
                                 isCurrentActive
                                   ? 'bg-gradient-to-br from-[#0B2C5D] to-[#1D4ED8] text-white shadow-sm shadow-blue-900/20'
                                   : 'bg-slate-100 text-[#0B2C5D]/75 group-hover:bg-blue-50 group-hover:text-[#1D4ED8]'
@@ -956,15 +957,21 @@ export function Header() {
                                 {item.icon}
                               </div>
                               <span className="text-sm font-semibold">{item.label}</span>
-                            </div>
-                            <div className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all duration-200 ${
-                              isAccordionOpen
-                                ? 'bg-[#1D4ED8] text-white rotate-90 shadow-xs'
-                                : 'bg-blue-50 text-[#0B2C5D] group-hover:bg-[#1D4ED8] group-hover:text-white'
-                            }`}>
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => setIsAccordionOpen(!isAccordionOpen)}
+                              aria-label={`${item.label} submenu`}
+                              aria-expanded={isAccordionOpen}
+                              className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0 ${
+                                isAccordionOpen
+                                  ? 'bg-[#1D4ED8] text-white rotate-90 shadow-xs'
+                                  : 'bg-blue-50 text-[#0B2C5D] hover:bg-[#1D4ED8] hover:text-white'
+                              }`}
+                            >
                               <ChevronRight className="w-4 h-4" />
-                            </div>
-                          </button>
+                            </button>
+                          </div>
 
                           {/* Mobile Submenu Accordion */}
                           <AnimatePresence>

@@ -199,8 +199,8 @@ export default function TentangPage() {
 
           <div className="w-full mx-auto px-5 sm:px-8 lg:px-10 max-w-[1440px] relative z-20">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              {/* Left: Dynamic Value Text & Cardless Metrics */}
-              <div className="max-w-xl lg:max-w-2xl">
+              {/* Left: Dynamic Value Text */}
+              <div className="max-w-xl lg:max-w-2xl pb-6 sm:pb-8 lg:pb-10">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`hero-copy-${activePhoto}`}
@@ -227,28 +227,6 @@ export default function TentangPage() {
                     </motion.p>
                   </motion.div>
                 </AnimatePresence>
-
-                {/* Cardless Key Metrics */}
-                <div className="mt-5 pt-4 border-t border-white/15 grid grid-cols-3 gap-4 divide-x divide-white/20 max-w-sm">
-                  <div>
-                    <p className="text-lg sm:text-xl font-extrabold text-white tabular-nums">44</p>
-                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-0.5">
-                      {trans('Satuan Kerja', 'Work Units')}
-                    </p>
-                  </div>
-                  <div className="pl-4">
-                    <p className="text-lg sm:text-xl font-extrabold text-white tabular-nums">100%</p>
-                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-0.5">e-Procurement</p>
-                  </div>
-                  <div className="pl-4">
-                    <p className="text-lg sm:text-xl font-extrabold text-[#38BDF8]">
-                      {trans('Standar', 'National')}
-                    </p>
-                    <p className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-0.5">
-                      {trans('Nasional', 'Standard')}
-                    </p>
-                  </div>
-                </div>
               </div>
 
               {/* Right: Horizontal Text-Fill Loading Tabs (Center-to-Right) */}

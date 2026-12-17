@@ -393,18 +393,6 @@ export default function InformasiPage() {
                     >
                       {trans(lastUpdatedFormatted.id, lastUpdatedFormatted.en)}
                     </p>
-                    <p className="text-[11px] text-slate-500 flex items-center md:justify-end gap-1.5 mt-0.5">
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          refreshSuccess ? 'bg-[#0284C7] animate-ping' : 'bg-[#0284C7] animate-pulse'
-                        }`}
-                      />
-                      <span>
-                        {refreshSuccess
-                          ? trans('Data berhasil disinkronkan!', 'Data successfully synchronized!')
-                          : trans('Tersambung ke server Supabase UKPBJ', 'Connected to UKPBJ Supabase server')}
-                      </span>
-                    </p>
                   </div>
 
                   <button

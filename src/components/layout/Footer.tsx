@@ -191,10 +191,10 @@ export function Footer() {
             </a>
 
             <a
-              href="https://instagram.com/kemnaker"
+              href="https://www.instagram.com/ukpbj.kemnaker/?hl=en"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Instagram Kemnaker RI"
+              aria-label="Instagram UKPBJ Kemnaker RI"
               title="Instagram"
               className="text-white hover:text-[#38BDF8] transition-colors"
             >
