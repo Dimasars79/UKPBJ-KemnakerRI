@@ -44,10 +44,10 @@ export function Footer() {
               href="https://www.google.com/maps?q=-6.237979865344115,106.82988816160317"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 hover:text-[#38BDF8] transition-colors"
+              className="text-center leading-relaxed hover:text-[#38BDF8] transition-colors max-w-[330px] sm:max-w-none"
               title="Buka Lokasi di Google Maps"
             >
-              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-gold flex-shrink-0" />
+              <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-gold inline-block mr-1.5 -mt-0.5" />
               <span>Gedung B Lantai 3, Jl. Jenderal Gatot Subroto Kav. 51, Jakarta Selatan</span>
             </a>
 
@@ -72,25 +72,25 @@ export function Footer() {
         {/* Horizontal Compact Middle Row: Tautan Terkait */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-6 pb-6">
           {/* Tautan Terkait (Compact Brand Logos Row) */}
-          <div className="flex items-center justify-center">
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+          <div className="flex items-center justify-center w-full">
+            <div className="flex flex-nowrap items-center justify-center gap-2.5 sm:gap-4">
               <a
                 href="https://kemnaker.go.id"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Kementerian Ketenagakerjaan RI"
                 aria-label="Kementerian Ketenagakerjaan RI"
-                className="flex items-center gap-1.5 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
+                className="flex items-center gap-1 sm:gap-1.5 shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
               >
                 <Image
                   src="/logo-kemnaker.png"
                   alt="Logo Kemnaker RI"
-                  width={26}
-                  height={26}
+                  width={24}
+                  height={24}
                   unoptimized
-                  className="h-7 w-auto object-contain brightness-0 invert"
+                  className="h-5 sm:h-7 w-auto object-contain brightness-0 invert"
                 />
-                <span className="text-[11px] font-extrabold tracking-wide text-white">
+                <span className="text-[9px] sm:text-[11px] font-extrabold tracking-wide text-white whitespace-nowrap">
                   KEMNAKER
                 </span>
               </a>
@@ -101,15 +101,15 @@ export function Footer() {
                 rel="noopener noreferrer"
                 title="LKPP RI"
                 aria-label="LKPP RI"
-                className="flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
+                className="flex items-center justify-center shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
               >
                 <Image
                   src="/logos/lkpp.png"
                   alt="Logo LKPP RI"
-                  width={100}
-                  height={36}
+                  width={88}
+                  height={32}
                   unoptimized
-                  className="h-8 w-auto object-contain"
+                  className="h-5 sm:h-7 w-auto object-contain"
                 />
               </a>
 
@@ -119,13 +119,13 @@ export function Footer() {
                 rel="noopener noreferrer"
                 title="INAPROC"
                 aria-label="INAPROC"
-                className="h-8 w-8 rounded-md overflow-hidden flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
+                className="h-5 w-5 sm:h-7 sm:w-7 rounded-md overflow-hidden flex items-center justify-center shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
               >
                 <Image
                   src="/logos/inaproc.png"
                   alt="Logo INAPROC"
-                  width={32}
-                  height={32}
+                  width={28}
+                  height={28}
                   unoptimized
                   className="h-full w-full object-cover"
                 />
@@ -137,15 +137,15 @@ export function Footer() {
                 rel="noopener noreferrer"
                 title="SPSE / LPSE Kemnaker"
                 aria-label="SPSE / LPSE Kemnaker"
-                className="flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
+                className="flex items-center justify-center shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
               >
                 <Image
                   src="/logos/lpse.png"
                   alt="Logo LPSE / SPSE Kemnaker"
-                  width={84}
-                  height={34}
+                  width={74}
+                  height={30}
                   unoptimized
-                  className="h-7 w-auto object-contain"
+                  className="h-5 sm:h-7 w-auto object-contain"
                 />
               </a>
 
@@ -155,15 +155,15 @@ export function Footer() {
                 rel="noopener noreferrer"
                 title="E-Katalog LKPP"
                 aria-label="E-Katalog LKPP"
-                className="flex items-center justify-center opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
+                className="flex items-center justify-center shrink-0 opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-200"
               >
                 <Image
                   src="/logos/ekatalog.png"
                   alt="Logo e-Katalog LKPP"
-                  width={48}
-                  height={36}
+                  width={42}
+                  height={32}
                   unoptimized
-                  className="h-8 w-auto object-contain"
+                  className="h-5 sm:h-7 w-auto object-contain"
                 />
               </a>
             </div>

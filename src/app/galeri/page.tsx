@@ -54,7 +54,7 @@ export default function GaleriPage() {
 
       <main className="flex-grow pb-24">
         {/* CLEAN FULL-WIDTH HD PHOTO BANNER (NO OVERLAY TEXT) */}
-        <section className="relative w-full min-h-[85svh] sm:min-h-[100svh] overflow-hidden bg-[#041424] border-b border-slate-200/80">
+        <section className="relative w-full aspect-[16/9] sm:aspect-auto sm:min-h-[100svh] overflow-hidden bg-[#041424] border-b border-slate-200/80">
           <Image
             src="/galeri-hero-bg.jpg"
             alt={trans('Dokumentasi Pimpinan & Tim UKPBJ Kemnaker RI', 'UKPBJ Kemnaker RI Leadership & Team Documentation')}
@@ -66,7 +66,7 @@ export default function GaleriPage() {
             className="object-cover object-center"
           />
           {/* Subtle Top Navbar Readability Gradient */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#041424]/70 via-[#041424]/30 to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-[#041424]/45 via-[#041424]/15 to-transparent z-10" />
         </section>
 
         {/* EDITORIAL HEADER & TAB SWITCHER BELOW PHOTO */}

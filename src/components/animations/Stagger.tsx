@@ -26,11 +26,11 @@ export function StaggerContainer({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: false, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.08 }}
       variants={{
         visible: {
           transition: {
-            staggerChildren: 0.08,
+            staggerChildren: 0.05,
           },
         },
       }}
@@ -58,15 +58,14 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
+        hidden: { opacity: 0, y: 14 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
-          transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+          transitionEnd: { transform: 'none' },
+          transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
         },
       }}
-      style={{ willChange: "transform, opacity, filter" }}
       className={className}
     >
       {children}

@@ -41,15 +41,19 @@ export function FadeIn({
 
   return (
     <motion.div
-      initial={{ opacity: 0, filter: 'blur(8px)', ...directions[direction] }}
-      whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0 }}
-      viewport={{ once: false, amount: 0.12 }}
+      initial={{ opacity: 0, ...directions[direction] }}
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        y: 0,
+        transitionEnd: { transform: 'none' },
+      }}
+      viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.6,
+        duration: 0.42,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      style={{ willChange: 'transform, opacity, filter' }}
       className={className}
     >
       {children}
